@@ -1,7 +1,13 @@
 "use client";
 
 import React, { createContext, useContext, useState, useCallback } from "react";
-import { CheckCircle2, AlertCircle, Info, X, AlertTriangle } from "lucide-react";
+import {
+  CheckCircle2,
+  AlertCircle,
+  Info,
+  X,
+  AlertTriangle,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type ToastType = "success" | "error" | "info" | "warning";
@@ -36,7 +42,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const showToast = useCallback(
-    ({ type = "info", title, description, duration = 4000 }: Omit<ToastItem, "id">) => {
+    ({
+      type = "info",
+      title,
+      description,
+      duration = 4000,
+    }: Omit<ToastItem, "id">) => {
       const id = Math.random().toString(36).substring(2, 9);
       const newToast: ToastItem = { id, type, title, description, duration };
 
@@ -48,26 +59,30 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         }, duration);
       }
     },
-    [removeToast]
+    [removeToast],
   );
 
   globalShowToast = showToast;
 
   const success = useCallback(
-    (title: string, description?: string) => showToast({ type: "success", title, description }),
-    [showToast]
+    (title: string, description?: string) =>
+      showToast({ type: "success", title, description }),
+    [showToast],
   );
   const error = useCallback(
-    (title: string, description?: string) => showToast({ type: "error", title, description }),
-    [showToast]
+    (title: string, description?: string) =>
+      showToast({ type: "error", title, description }),
+    [showToast],
   );
   const info = useCallback(
-    (title: string, description?: string) => showToast({ type: "info", title, description }),
-    [showToast]
+    (title: string, description?: string) =>
+      showToast({ type: "info", title, description }),
+    [showToast],
   );
   const warning = useCallback(
-    (title: string, description?: string) => showToast({ type: "warning", title, description }),
-    [showToast]
+    (title: string, description?: string) =>
+      showToast({ type: "warning", title, description }),
+    [showToast],
   );
 
   return (
@@ -87,42 +102,42 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               className={cn(
                 "pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-2xl border backdrop-blur-md transition-all duration-200 animate-in fade-in slide-in-from-bottom-5",
                 toast.type === "success" &&
-                  "bg-white border-emerald-300 text-[#1c1611]",
+                  "dark:bg-[#0F172A] dark:border-emerald-500/40 dark:text-slate-100 bg-white border-emerald-300 text-[#1c1611]",
                 toast.type === "error" &&
-                  "bg-white border-rose-300 text-[#1c1611]",
+                  "dark:bg-[#0F172A] dark:border-rose-500/40 dark:text-slate-100 bg-white border-rose-300 text-[#1c1611]",
                 toast.type === "warning" &&
-                  "bg-white border-[#c4b49a] text-[#1c1611]",
+                  "dark:bg-[#0F172A] dark:border-amber-500/40 dark:text-slate-100 bg-white border-amber-300 text-[#1c1611]",
                 toast.type === "info" &&
-                  "bg-white border-[#d8cdb8] text-[#1c1611]"
+                  "dark:bg-[#0F172A] dark:border-slate-800 dark:text-slate-100 bg-white border-[#e8dece] text-[#1c1611]",
               )}
             >
               <div className="shrink-0 mt-0.5">
                 {toast.type === "success" && (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
                 )}
                 {toast.type === "error" && (
-                  <AlertCircle className="w-5 h-5 text-rose-400" />
+                  <AlertCircle className="w-5 h-5 text-rose-500 dark:text-rose-400" />
                 )}
                 {toast.type === "warning" && (
-                  <AlertTriangle className="w-5 h-5 text-[#8c6a47]" />
+                  <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                 )}
                 {toast.type === "info" && (
-                  <Info className="w-5 h-5 text-[#7c5533]" />
+                  <Info className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold text-[#1c1611]">
+                <div className="text-sm font-semibold dark:text-white text-[#1c1611]">
                   {toast.title}
                 </div>
                 {toast.description && (
-                  <div className="text-xs text-[#9c836a] mt-1 break-words">
+                  <div className="text-xs dark:text-slate-400 text-[#6b5744] mt-1 break-words">
                     {toast.description}
                   </div>
                 )}
               </div>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="shrink-0 text-[#9c836a] hover:text-[#1c1611] p-1 transition-colors rounded-lg hover:bg-[#f0ebe2]"
+                className="shrink-0 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800 text-[#8c6a47] hover:text-[#1c1611] p-1 transition-colors rounded-lg hover:bg-[#f5efe6]"
                 aria-label="Close notification"
               >
                 <X className="w-4 h-4" />
@@ -145,7 +160,8 @@ export function useToast() {
 
 export const toast = {
   success: (title: string, description?: string) => {
-    if (globalShowToast) globalShowToast({ type: "success", title, description });
+    if (globalShowToast)
+      globalShowToast({ type: "success", title, description });
   },
   error: (title: string, description?: string) => {
     if (globalShowToast) globalShowToast({ type: "error", title, description });
@@ -154,6 +170,7 @@ export const toast = {
     if (globalShowToast) globalShowToast({ type: "info", title, description });
   },
   warning: (title: string, description?: string) => {
-    if (globalShowToast) globalShowToast({ type: "warning", title, description });
+    if (globalShowToast)
+      globalShowToast({ type: "warning", title, description });
   },
 };

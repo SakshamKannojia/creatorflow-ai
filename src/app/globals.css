@@ -1,52 +1,72 @@
 @import "tailwindcss";
 
 /* ── Tailwind v4 dark-mode via .dark class ── */
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark, .dark *));
 
 @layer base {
   :root {
-    /* ── LIGHT: BEIGE BASE ── */
-    --background: #f2ede4;
-    --foreground: #231a10;
-    --card: #faf7f2;
-    --card-foreground: #231a10;
-    --popover: #faf7f2;
-    --popover-foreground: #231a10;
-    --primary: #7c5533;
-    --primary-foreground: #faf7f2;
-    --secondary: #e8e0d0;
-    --secondary-foreground: #5c3d1e;
-    --muted: #ede7da;
+    /* ── LIGHT: BEIGE / EDITORIAL BASE ── */
+    --background: #faf8f5;
+    --foreground: #1c1611;
+    --card: #ffffff;
+    --card-foreground: #1c1611;
+    --popover: #ffffff;
+    --popover-foreground: #1c1611;
+    --primary: #d97706;
+    --primary-foreground: #ffffff;
+    --secondary: #f5efe6;
+    --secondary-foreground: #6b5744;
+    --muted: #ede5d8;
     --muted-foreground: #8c6a47;
-    --accent: #d9c9b0;
-    --accent-foreground: #3d1f08;
-    --destructive: #b94040;
-    --destructive-foreground: #faf7f2;
-    --border: #d8cdb8;
+    --accent: #f5efe6;
+    --accent-foreground: #1c1611;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: #e8dece;
     --input: #d8cdb8;
-    --ring: #7c5533;
+    --ring: #d97706;
     --radius: 0.75rem;
 
     /* ── APP SHELL (light) ── */
-    --app-bg: #f4f6fb;
+    --app-bg: #faf8f5;
     --app-sidebar-bg: #ffffff;
-    --app-sidebar-border: #e5e7ef;
+    --app-sidebar-border: #e8dece;
     --app-card-bg: #ffffff;
-    --app-card-border: #e5e7ef;
-    --app-text-primary: #0f172a;
-    --app-text-secondary: #64748b;
-    --app-text-muted: #94a3b8;
-    --app-nav-hover-bg: #f1f5f9;
-    --app-nav-active-bg: rgba(99, 102, 241, 0.08);
-    --app-nav-active-text: #4f46e5;
-    --app-divider: #e2e8f0;
-    --app-input-bg: #f8fafc;
-    --app-input-border: #cbd5e1;
-    --app-scrollbar: #cbd5e1;
+    --app-card-border: #e8dece;
+    --app-text-primary: #1c1611;
+    --app-text-secondary: #6b5744;
+    --app-text-muted: #9c836a;
+    --app-nav-hover-bg: #f5efe6;
+    --app-nav-active-bg: rgba(217, 119, 6, 0.12);
+    --app-nav-active-text: #b45309;
+    --app-divider: #e8dece;
+    --app-input-bg: #ffffff;
+    --app-input-border: #d8cdb8;
+    --app-scrollbar: #d8cdb8;
   }
 
   .dark {
     /* ── DARK APP SHELL ── */
+    --background: #090d16;
+    --foreground: #f1f5f9;
+    --card: #0f172a;
+    --card-foreground: #f1f5f9;
+    --popover: #0f172a;
+    --popover-foreground: #f1f5f9;
+    --primary: #d97706;
+    --primary-foreground: #ffffff;
+    --secondary: rgba(30, 41, 59, 0.7);
+    --secondary-foreground: #94a3b8;
+    --muted: rgba(30, 41, 59, 0.6);
+    --muted-foreground: #64748b;
+    --accent: rgba(30, 41, 59, 0.6);
+    --accent-foreground: #f1f5f9;
+    --destructive: #e11d48;
+    --destructive-foreground: #ffffff;
+    --border: rgba(30, 41, 59, 0.8);
+    --input: rgba(30, 41, 59, 0.8);
+    --ring: #d97706;
+
     --app-bg: #090d16;
     --app-sidebar-bg: #0b101d;
     --app-sidebar-border: rgba(30, 41, 59, 0.8);
@@ -56,8 +76,8 @@
     --app-text-secondary: #94a3b8;
     --app-text-muted: #64748b;
     --app-nav-hover-bg: rgba(30, 41, 59, 0.6);
-    --app-nav-active-bg: rgba(99, 102, 241, 0.15);
-    --app-nav-active-text: #a5b4fc;
+    --app-nav-active-bg: rgba(245, 158, 11, 0.15);
+    --app-nav-active-text: #fcd34d;
     --app-divider: rgba(30, 41, 59, 0.8);
     --app-input-bg: rgba(15, 23, 42, 0.8);
     --app-input-border: rgba(30, 41, 59, 1);

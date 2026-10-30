@@ -1,23 +1,27 @@
 import React from "react";
 import Link from "next/link";
+import { Sparkles, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-black text-slate-200 selection:bg-slate-800 selection:text-white">
-      <header className="sticky top-0 z-50 bg-black border-b border-slate-800">
+    <div className="min-h-screen dark:bg-[#090D16] bg-[#faf8f5] dark:text-slate-200 text-[#1c1611] transition-colors duration-200">
+      <header className="sticky top-0 z-50 dark:bg-[#090D16]/85 bg-[#faf8f5]/85 backdrop-blur-md border-b dark:border-slate-800 border-[#e8dece]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-white flex items-center justify-center text-black font-bold text-xs">
-              CF
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
+              <Sparkles className="w-4 h-4" />
             </div>
-            <span className="font-bold text-sm tracking-tight text-white">
-              CreatorFlow
+            <span className="font-bold text-base tracking-tight dark:text-white text-[#1c1611]">
+              CreatorFlow <span className="text-amber-500">AI</span>
             </span>
           </Link>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Link href="/">
               <Button variant="outline" size="sm">
+                <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
                 Back to Home
               </Button>
             </Link>
@@ -25,41 +29,69 @@ export default function PrivacyPolicy() {
         </div>
       </header>
 
-      <main className="py-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
-        <h1 className="text-3xl font-semibold text-white mb-8">Privacy Policy</h1>
-        
-        <div className="space-y-6 text-sm text-slate-400 leading-relaxed">
-          <p>Effective Date: {new Date().toLocaleDateString()}</p>
-          
-          <h2 className="text-lg font-semibold text-white mt-8 mb-4">1. Information Collection</h2>
-          <p>
-            We collect information you provide directly to us when you register for an account, 
-            update your profile, or use our services. This may include your name, email address, 
-            and content you submit for processing.
-          </p>
+      <main className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+        <h1 className="text-3xl font-bold dark:text-white text-[#1c1611] mb-2">
+          Privacy Policy
+        </h1>
+        <p className="text-xs dark:text-slate-500 text-[#8c6a47] mb-8">
+          Effective Date: {new Date().toLocaleDateString()}
+        </p>
 
-          <h2 className="text-lg font-semibold text-white mt-8 mb-4">2. Use of Information</h2>
-          <p>
-            The information we collect is used strictly to provide, maintain, and improve our services, 
-            to communicate with you, and to ensure technical functionality.
-          </p>
+        <div className="space-y-6 text-sm dark:text-slate-300 text-[#6b5744] leading-relaxed">
+          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+              1. Information Collection
+            </h2>
+            <p>
+              We collect information you provide directly to us when you
+              register for an account, update your profile, or use our services.
+              This may include your name, email address, and content you submit
+              for processing.
+            </p>
+          </section>
 
-          <h2 className="text-lg font-semibold text-white mt-8 mb-4">3. Data Sharing</h2>
-          <p>
-            We do not sell your personal data. We may share data with third-party service providers 
-            solely for the purpose of operating our infrastructure, subject to strict confidentiality agreements.
-          </p>
+          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+              2. Use of Information
+            </h2>
+            <p>
+              The information we collect is used strictly to provide, maintain,
+              and improve our services, to communicate with you, and to ensure
+              technical functionality.
+            </p>
+          </section>
 
-          <h2 className="text-lg font-semibold text-white mt-8 mb-4">4. Security</h2>
-          <p>
-            We implement industry-standard security measures to protect your data. However, no electronic 
-            transmission is entirely secure, and we cannot guarantee absolute security.
-          </p>
+          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+              3. Data Sharing
+            </h2>
+            <p>
+              We do not sell your personal data. We may share data with
+              third-party service providers solely for the purpose of operating
+              our infrastructure, subject to strict confidentiality agreements.
+            </p>
+          </section>
 
-          <h2 className="text-lg font-semibold text-white mt-8 mb-4">5. Contact</h2>
-          <p>
-            If you have questions regarding this Privacy Policy, please contact our support team.
-          </p>
+          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+              4. Security
+            </h2>
+            <p>
+              We implement industry-standard security measures to protect your
+              data. However, no electronic transmission is entirely secure, and
+              we cannot guarantee absolute security.
+            </p>
+          </section>
+
+          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+              5. Contact
+            </h2>
+            <p>
+              If you have questions regarding this Privacy Policy, please
+              contact our support team.
+            </p>
+          </section>
         </div>
       </main>
     </div>

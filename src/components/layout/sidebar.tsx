@@ -14,7 +14,6 @@ import {
   LogOut,
   Menu,
   X,
-  ChevronRight,
 } from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
@@ -71,7 +70,8 @@ export function Sidebar() {
     router.push("/login");
   };
 
-  const displayName = profile?.display_name || user?.email?.split("@")[0] || "Creator";
+  const displayName =
+    profile?.display_name || user?.email?.split("@")[0] || "Creator";
   const userEmail = user?.email || "creator@creatorflow.ai";
 
   const renderNavLinks = () => (
@@ -84,15 +84,16 @@ export function Sidebar() {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-600/20 group-hover:scale-105 transition-transform duration-200">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-bold text-base tracking-tight dark:text-white text-slate-800 flex items-center gap-1">
-                CreatorFlow<span className="text-indigo-400">.ai</span>
+              <span className="font-bold text-base tracking-tight dark:text-white text-[#1c1611] flex items-center gap-1">
+                CreatorFlow
+                <span className="dark:text-amber-400 text-amber-700"> AI</span>
               </span>
-              <span className="text-[10px] dark:text-slate-400 text-slate-500 block tracking-wider uppercase font-medium">
-                SaaS Workspace
+              <span className="text-[10px] dark:text-slate-400 text-[#8c6a47] block tracking-wider uppercase font-medium">
+                Creator Workspace
               </span>
             </div>
           </Link>
@@ -100,7 +101,7 @@ export function Sidebar() {
 
         {/* Primary Navigation */}
         <nav className="space-y-1">
-          <p className="px-3 text-[10px] font-semibold dark:text-slate-400 text-slate-500 uppercase tracking-wider mb-2">
+          <p className="px-3 text-[10px] font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider mb-2">
             Workspace
           </p>
           {navItems.map((item) => {
@@ -114,8 +115,8 @@ export function Sidebar() {
                 className={cn(
                   "flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group",
                   isActive
-                    ? "bg-indigo-600/15 text-indigo-300 border border-indigo-500/30 shadow-sm shadow-indigo-500/10 dark:text-indigo-300 dark:border-indigo-500/30 text-indigo-700 border-indigo-300 bg-indigo-50"
-                    : "dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/60 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                    ? "dark:bg-amber-600/15 dark:text-amber-300 dark:border-amber-500/30 dark:shadow-amber-500/10 bg-amber-50 text-amber-700 border border-amber-200 shadow-sm font-semibold"
+                    : "dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/60 text-[#6b5744] hover:text-[#1c1611] hover:bg-[#f5efe6] border border-transparent",
                 )}
               >
                 <div className="flex items-center gap-3">
@@ -123,19 +124,19 @@ export function Sidebar() {
                     className={cn(
                       "w-4 h-4 transition-colors",
                       isActive
-                        ? "dark:text-indigo-400 text-indigo-600"
-                        : "dark:text-slate-400 dark:group-hover:text-slate-200 text-slate-500 group-hover:text-slate-800"
+                        ? "dark:text-amber-400 text-amber-600"
+                        : "dark:text-slate-400 dark:group-hover:text-slate-200 text-[#8c6a47] group-hover:text-[#1c1611]",
                     )}
                   />
                   <span>{item.name}</span>
                 </div>
                 {item.badge && (
-                  <span className="px-1.5 py-0.2 rounded-md bg-indigo-500/20 text-indigo-300 dark:text-indigo-300 text-indigo-600 text-[10px] font-bold tracking-wider">
+                  <span className="px-1.5 py-0.5 rounded-md dark:bg-amber-500/20 dark:text-amber-400 bg-amber-100 text-amber-700 text-[10px] font-bold tracking-wider">
                     {item.badge}
                   </span>
                 )}
                 {item.highlight && !isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 )}
               </Link>
             );
@@ -144,7 +145,7 @@ export function Sidebar() {
       </div>
 
       {/* Footer Navigation & Profile */}
-      <div className="space-y-4 pt-4 border-t dark:border-slate-800/80 border-slate-200">
+      <div className="space-y-4 pt-4 border-t dark:border-slate-800/80 border-[#e8dece]">
         <nav className="space-y-1">
           {secondaryNav.map((item) => {
             const isActive = pathname === item.href;
@@ -157,24 +158,24 @@ export function Sidebar() {
                 className={cn(
                   "flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors",
                   isActive
-                    ? "dark:bg-slate-800 dark:text-white bg-slate-100 text-slate-900"
-                    : "dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/50 text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                    ? "dark:bg-slate-800 dark:text-white bg-[#f5efe6] text-[#1c1611]"
+                    : "dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/50 text-[#6b5744] hover:text-[#1c1611] hover:bg-[#f5efe6]",
                 )}
               >
-                <Icon className="w-4 h-4 dark:text-slate-400 text-slate-500" />
+                <Icon className="w-4 h-4 dark:text-slate-400 text-[#8c6a47]" />
                 <span>{item.name}</span>
               </Link>
             );
           })}
 
           {/* Theme Toggle row */}
-          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium dark:text-slate-400 text-slate-500">
+          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium dark:text-slate-400 text-[#6b5744]">
             <ThemeToggle variant="full" className="w-full justify-start" />
           </div>
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-500/10 text-[#6b5744] hover:text-rose-600 hover:bg-rose-50 transition-colors"
           >
             <LogOut className="w-4 h-4" />
             <span>Logout</span>
@@ -182,16 +183,16 @@ export function Sidebar() {
         </nav>
 
         {/* User Card */}
-        <div className="p-2.5 rounded-xl dark:bg-slate-900/90 dark:border-slate-800/80 bg-slate-50 border border-slate-200 flex items-center justify-between">
+        <div className="p-2.5 rounded-xl dark:bg-slate-900/90 dark:border-slate-800/80 bg-[#fbf9f6] border border-[#e8dece] flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg dark:bg-indigo-950/80 dark:border-indigo-500/30 dark:text-indigo-300 bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center text-xs font-semibold shrink-0">
+            <div className="w-8 h-8 rounded-lg dark:bg-amber-950/60 dark:border-amber-600/30 dark:text-amber-300 bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center text-xs font-semibold shrink-0">
               {displayName.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold dark:text-slate-200 text-slate-800 truncate">
+              <p className="text-xs font-semibold dark:text-slate-200 text-[#1c1611] truncate">
                 {displayName}
               </p>
-              <p className="text-[11px] dark:text-slate-400 text-slate-500 truncate">
+              <p className="text-[11px] dark:text-slate-400 text-[#8c6a47] truncate">
                 {userEmail}
               </p>
             </div>
@@ -204,23 +205,28 @@ export function Sidebar() {
   return (
     <>
       {/* Mobile Top Header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-40 h-16 dark:bg-[#090D16]/90 dark:border-slate-800 bg-white/95 border-slate-200 backdrop-blur-md border-b flex items-center justify-between px-4">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-40 h-16 dark:bg-[#090D16]/90 dark:border-slate-800 bg-[#faf8f5]/95 border-[#e8dece] backdrop-blur-md border-b flex items-center justify-between px-4">
         <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-sm shadow-amber-600/20">
             <Sparkles className="w-3.5 h-3.5" />
           </div>
-          <span className="font-bold text-sm tracking-tight dark:text-white text-slate-900">
-            CreatorFlow<span className="text-indigo-400">.ai</span>
+          <span className="font-bold text-sm tracking-tight dark:text-white text-[#1c1611]">
+            CreatorFlow
+            <span className="dark:text-amber-400 text-amber-700"> AI</span>
           </span>
         </Link>
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2 rounded-lg dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+            className="p-2 rounded-lg dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 text-[#6b5744] hover:text-[#1c1611] hover:bg-[#f5efe6]"
             aria-label="Toggle navigation menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
@@ -236,15 +242,15 @@ export function Sidebar() {
       {/* Mobile Drawer */}
       <aside
         className={cn(
-          "md:hidden fixed inset-y-0 left-0 z-50 w-64 dark:bg-[#0B101D] dark:border-slate-800 bg-white border-slate-200 border-r transition-transform duration-200 flex flex-col pt-4",
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
+          "md:hidden fixed inset-y-0 left-0 z-50 w-64 dark:bg-[#0B101D] dark:border-slate-800 bg-white border-[#e8dece] border-r transition-transform duration-200 flex flex-col pt-4",
+          mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         {renderNavLinks()}
       </aside>
 
       {/* Desktop Permanent Sidebar */}
-      <aside className="hidden md:flex flex-col w-64 shrink-0 dark:bg-[#0B101D] dark:border-slate-800/80 bg-white border-slate-200 border-r min-h-screen sticky top-0 h-screen overflow-y-auto">
+      <aside className="hidden md:flex flex-col w-64 shrink-0 dark:bg-[#0B101D] dark:border-slate-800/80 bg-white border-[#e8dece] border-r min-h-screen sticky top-0 h-screen overflow-y-auto">
         {renderNavLinks()}
       </aside>
     </>

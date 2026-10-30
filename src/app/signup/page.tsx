@@ -3,7 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Sparkles, ArrowRight, Lock, User, AlertCircle, CheckCircle2 } from "lucide-react";
+import {
+  Sparkles,
+  ArrowRight,
+  Lock,
+  AlertCircle,
+  CheckCircle2,
+} from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,7 +18,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default function SignUpPage() {
   const router = useRouter();
-  const { signUp, isConfigured } = useAuth();
+  const { signUp } = useAuth();
 
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
@@ -22,7 +28,8 @@ export default function SignUpPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const isPasswordLong = password.length >= 6;
-  const isPasswordMatching = password.length > 0 && password === confirmPassword;
+  const isPasswordMatching =
+    password.length > 0 && password === confirmPassword;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +61,7 @@ export default function SignUpPage() {
       } else {
         toast.success(
           "Account created!",
-          "Welcome to CreatorFlow AI. Redirecting to your dashboard..."
+          "Welcome to CreatorFlow AI. Redirecting to your dashboard...",
         );
         router.push("/dashboard");
       }
@@ -72,8 +79,8 @@ export default function SignUpPage() {
         <ThemeToggle />
       </div>
       {/* Background glowing ambient orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-72 h-72 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-72 h-72 bg-amber-500/8 rounded-full blur-3xl pointer-events-none" />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
         {/* Brand Header */}
@@ -82,11 +89,12 @@ export default function SignUpPage() {
             href="/"
             className="group inline-flex items-center gap-2.5 px-3 py-1.5 rounded-2xl dark:bg-slate-900/80 dark:border-slate-800 dark:hover:border-slate-700 bg-white border border-[#e8dece] hover:border-[#c4b49a] transition-all mb-4"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-amber-600/20 group-hover:scale-105 transition-transform">
               <Sparkles className="w-4 h-4" />
             </div>
             <span className="font-bold text-base tracking-tight dark:text-white text-[#1c1611]">
-              CreatorFlow<span className="text-indigo-400">.ai</span>
+              CreatorFlow
+              <span className="dark:text-amber-400 text-amber-700"> AI</span>
             </span>
           </Link>
           <h2 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611]">
@@ -158,20 +166,36 @@ export default function SignUpPage() {
               <div className="flex items-center gap-1.5 text-[11px]">
                 <CheckCircle2
                   className={`w-3.5 h-3.5 ${
-                    isPasswordLong ? "text-emerald-400" : "text-slate-600"
+                    isPasswordLong
+                      ? "text-emerald-400"
+                      : "dark:text-slate-600 text-[#c4b49a]"
                   }`}
                 />
-                <span className={isPasswordLong ? "text-slate-300" : "text-slate-500"}>
+                <span
+                  className={
+                    isPasswordLong
+                      ? "dark:text-slate-300 text-[#6b5744]"
+                      : "dark:text-slate-500 text-[#9c836a]"
+                  }
+                >
                   Minimum 6 characters
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-[11px]">
                 <CheckCircle2
                   className={`w-3.5 h-3.5 ${
-                    isPasswordMatching ? "text-emerald-400" : "text-slate-600"
+                    isPasswordMatching
+                      ? "text-emerald-400"
+                      : "dark:text-slate-600 text-[#c4b49a]"
                   }`}
                 />
-                <span className={isPasswordMatching ? "text-slate-300" : "text-slate-500"}>
+                <span
+                  className={
+                    isPasswordMatching
+                      ? "dark:text-slate-300 text-[#6b5744]"
+                      : "dark:text-slate-500 text-[#9c836a]"
+                  }
+                >
                   Passwords match
                 </span>
               </div>
@@ -193,7 +217,7 @@ export default function SignUpPage() {
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-medium text-indigo-400 hover:text-indigo-300 underline underline-offset-4"
+              className="font-medium dark:text-amber-400 dark:hover:text-amber-300 text-amber-700 hover:text-amber-600 underline underline-offset-4 transition-colors"
             >
               Sign in here
             </Link>

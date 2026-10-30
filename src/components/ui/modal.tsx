@@ -55,7 +55,7 @@ export function Modal({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#1c1611]/50 backdrop-blur-sm transition-opacity animate-in fade-in"
+        className="fixed inset-0 dark:bg-[#090d16]/70 bg-[#1c1611]/40 backdrop-blur-sm transition-opacity animate-in fade-in"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -63,25 +63,27 @@ export function Modal({
       {/* Modal Content */}
       <div
         className={cn(
-          "relative w-full rounded-2xl bg-white border border-[#e8dece] shadow-[0_24px_60px_-20px_rgba(107,66,38,0.18)] p-6 z-10 overflow-hidden text-[#1c1611] max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-150",
+          "relative w-full rounded-2xl dark:bg-[#0F172A] dark:border-slate-800/80 bg-white border border-[#e8dece] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] shadow-[0_24px_60px_-20px_rgba(107,66,38,0.18)] p-6 z-10 overflow-hidden dark:text-slate-100 text-[#1c1611] max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-150",
           sizeClasses[size],
-          className
+          className,
         )}
       >
-        <div className="flex items-center justify-between pb-3 border-b border-[#f0ebe2] shrink-0">
+        <div className="flex items-center justify-between pb-3 border-b dark:border-slate-800 border-[#f0ebe2] shrink-0">
           <div>
             {title && (
-              <h2 className="text-lg font-semibold text-[#1c1611] tracking-tight">
+              <h2 className="text-lg font-semibold dark:text-white text-[#1c1611] tracking-tight">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="text-xs text-[#9c836a] mt-0.5">{description}</p>
+              <p className="text-xs dark:text-slate-400 text-[#9c836a] mt-0.5">
+                {description}
+              </p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#9c836a] hover:text-[#1c1611] hover:bg-[#f0ebe2] transition-colors"
+            className="p-1.5 rounded-lg dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800 text-[#9c836a] hover:text-[#1c1611] hover:bg-[#f0ebe2] transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />

@@ -141,9 +141,14 @@ function LibraryContent() {
           const matchesHook = item.hook?.toLowerCase().includes(q);
           const matchesContent = item.content?.toLowerCase().includes(q);
           const matchesTags = item.hashtags?.some((t) =>
-            t.toLowerCase().includes(q)
+            t.toLowerCase().includes(q),
           );
-          if (!matchesTitle && !matchesHook && !matchesContent && !matchesTags) {
+          if (
+            !matchesTitle &&
+            !matchesHook &&
+            !matchesContent &&
+            !matchesTags
+          ) {
             return false;
           }
         }
@@ -173,7 +178,9 @@ function LibraryContent() {
     e.stopPropagation();
     // Optimistic update
     setItems((prev) =>
-      prev.map((i) => (i.id === id ? { ...i, is_favorite: !i.is_favorite } : i))
+      prev.map((i) =>
+        i.id === id ? { ...i, is_favorite: !i.is_favorite } : i,
+      ),
     );
     const newStatus = await toggleFavorite(id);
     toast.info(newStatus ? "Added to Favorites" : "Removed from Favorites");
@@ -232,14 +239,17 @@ function LibraryContent() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-slate-800/80">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b dark:border-slate-800/80 border-[#e8dece]">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <FolderKanban className="w-6 h-6 text-indigo-400" />
+          <h1 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611] flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-600/20">
+              <FolderKanban className="w-4 h-4" />
+            </div>
             Content Library
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Organize, search, edit, and plan all your generated social media assets.
+          <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1">
+            Organize, search, edit, and plan all your generated social media
+            assets.
           </p>
         </div>
 
@@ -262,13 +272,13 @@ function LibraryContent() {
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
         {/* Search */}
         <div className="sm:col-span-6 relative">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 dark:text-slate-500 text-[#8c6a47] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search by title, hook, text or tags..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl bg-slate-900/80 pl-9 pr-4 py-2 text-xs text-slate-100 placeholder:text-slate-500 border border-slate-800 focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-xl dark:bg-slate-900/80 dark:border-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 bg-white border border-[#d8cdb8] text-[#1c1611] placeholder:text-[#9c836a] pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-500/20 transition-colors"
           />
         </div>
 
@@ -278,7 +288,7 @@ function LibraryContent() {
             value={platformFilter}
             onChange={(e) => setPlatformFilter(e.target.value)}
             aria-label="Filter by Platform"
-            className="w-full rounded-xl bg-slate-900/80 px-3 py-2 text-xs text-slate-200 border border-slate-800 focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-xl dark:bg-slate-900/80 dark:border-slate-800 dark:text-slate-200 bg-white border border-[#d8cdb8] text-[#1c1611] px-3 py-2 text-xs focus:outline-none focus:border-amber-600 transition-colors"
           >
             <option value="all">All Platforms</option>
             <option value="Instagram">Instagram</option>
@@ -294,7 +304,7 @@ function LibraryContent() {
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
             aria-label="Filter by Content Type"
-            className="w-full rounded-xl bg-slate-900/80 px-3 py-2 text-xs text-slate-200 border border-slate-800 focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-xl dark:bg-slate-900/80 dark:border-slate-800 dark:text-slate-200 bg-white border border-[#d8cdb8] text-[#1c1611] px-3 py-2 text-xs focus:outline-none focus:border-amber-600 transition-colors"
           >
             <option value="all">All Formats</option>
             <option value="Caption">Caption</option>
@@ -312,7 +322,7 @@ function LibraryContent() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
             aria-label="Sort Content By"
-            className="w-full rounded-xl bg-slate-900/80 px-3 py-2 text-xs text-slate-200 border border-slate-800 focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-xl dark:bg-slate-900/80 dark:border-slate-800 dark:text-slate-200 bg-white border border-[#d8cdb8] text-[#1c1611] px-3 py-2 text-xs focus:outline-none focus:border-amber-600 transition-colors"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -330,18 +340,22 @@ function LibraryContent() {
         </div>
       ) : filteredItems.length === 0 ? (
         /* Empty State */
-        <div className="rounded-2xl bg-slate-900/40 border border-dashed border-slate-800 p-12 text-center flex flex-col items-center">
-          <div className="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400 mb-3">
-            <FolderKanban className="w-6 h-6 text-indigo-400" />
+        <div className="rounded-2xl dark:bg-slate-900/40 dark:border-slate-800 bg-[#fbf9f6] border border-dashed border-[#e8dece] p-12 text-center flex flex-col items-center">
+          <div className="w-12 h-12 rounded-2xl dark:bg-slate-800/80 dark:border-slate-700 bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-3">
+            <FolderKanban className="w-6 h-6 dark:text-amber-400 text-amber-600" />
           </div>
-          <h3 className="text-sm font-semibold text-white">No content found</h3>
-          <p className="text-xs text-slate-400 mt-1 max-w-sm">
+          <h3 className="text-sm font-semibold dark:text-white text-[#1c1611]">
+            No content found
+          </h3>
+          <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1 max-w-sm">
             {searchQuery || platformFilter !== "all" || typeFilter !== "all"
               ? "No items match your selected filters. Try resetting the search or filter options."
               : "Your library is empty. Generate content to start building your creator catalog."}
           </p>
           <div className="mt-4 flex gap-2">
-            {(searchQuery || platformFilter !== "all" || typeFilter !== "all") && (
+            {(searchQuery ||
+              platformFilter !== "all" ||
+              typeFilter !== "all") && (
               <Button
                 variant="outline"
                 size="sm"
@@ -369,7 +383,7 @@ function LibraryContent() {
             <div
               key={item.id}
               onClick={() => setEditingItem(item)}
-              className="group cursor-pointer rounded-2xl bg-[#0F172A]/70 border border-slate-800/80 p-5 hover:border-indigo-500/40 hover:bg-[#0F172A]/90 transition-all duration-200 flex flex-col justify-between space-y-4 hover:shadow-xl hover:shadow-black/30"
+              className="group cursor-pointer rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 dark:hover:border-amber-500/40 dark:hover:bg-[#0F172A]/90 bg-white border border-[#e8dece] hover:border-amber-400 p-5 transition-all duration-200 flex flex-col justify-between space-y-4 hover:shadow-lg shadow-sm"
             >
               <div className="space-y-3">
                 {/* Badges + Favorite */}
@@ -384,10 +398,10 @@ function LibraryContent() {
                         item.status === "published"
                           ? "success"
                           : item.status === "ready"
-                          ? "purple"
-                          : item.status === "idea"
-                          ? "warning"
-                          : "outline"
+                            ? "purple"
+                            : item.status === "idea"
+                              ? "warning"
+                              : "outline"
                       }
                     >
                       {item.status}
@@ -397,27 +411,27 @@ function LibraryContent() {
                   <button
                     type="button"
                     onClick={(e) => handleToggleFavorite(item.id, e)}
-                    className="p-1 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-amber-400 transition-colors"
+                    className="p-1 rounded-lg dark:hover:bg-slate-800 hover:bg-[#f5efe6] text-slate-500 hover:text-amber-500 transition-colors"
                   >
                     <Star
                       className={`w-4 h-4 ${
                         item.is_favorite
                           ? "fill-amber-400 text-amber-400"
-                          : "text-slate-600"
+                          : "text-slate-400 dark:text-slate-600"
                       }`}
                     />
                   </button>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-sm font-semibold text-white group-hover:text-indigo-200 transition-colors line-clamp-2">
+                <h3 className="text-sm font-semibold dark:text-white text-[#1c1611] dark:group-hover:text-amber-300 group-hover:text-amber-700 transition-colors line-clamp-2">
                   {item.title}
                 </h3>
 
                 {/* Hook / Content Snippet */}
-                <p className="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                <p className="text-xs dark:text-slate-400 text-[#6b5744] line-clamp-3 leading-relaxed">
                   {item.hook ? (
-                    <strong className="text-slate-300 font-medium">
+                    <strong className="dark:text-slate-300 text-[#1c1611] font-medium">
                       &ldquo;{truncate(item.hook, 90)}&rdquo;
                     </strong>
                   ) : (
@@ -431,13 +445,13 @@ function LibraryContent() {
                     {item.hashtags.slice(0, 3).map((tag, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800"
+                        className="text-[10px] dark:text-slate-400 dark:bg-slate-900 dark:border-slate-800 text-[#8c6a47] bg-[#f5efe6] px-1.5 py-0.5 rounded border border-[#e8dece]"
                       >
                         {tag}
                       </span>
                     ))}
                     {item.hashtags.length > 3 && (
-                      <span className="text-[10px] text-slate-400 self-center">
+                      <span className="text-[10px] dark:text-slate-400 text-[#8c6a47] self-center">
                         +{item.hashtags.length - 3}
                       </span>
                     )}
@@ -446,8 +460,8 @@ function LibraryContent() {
               </div>
 
               {/* Card Footer: Date & Quick Actions */}
-              <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                <span className="text-[11px] text-slate-400">
+              <div className="pt-3 border-t dark:border-slate-800/80 border-[#e8dece] flex items-center justify-between text-xs dark:text-slate-400 text-[#8c6a47]">
+                <span className="text-[11px] dark:text-slate-400 text-[#8c6a47]">
                   {formatDate(item.created_at)}
                 </span>
 
@@ -456,7 +470,7 @@ function LibraryContent() {
                   <button
                     type="button"
                     onClick={(e) => handleCopy(item, e)}
-                    className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-[#f5efe6] text-[#8c6a47] hover:text-[#1c1611] transition-colors"
                     title="Copy full content"
                   >
                     {copiedId === item.id ? (
@@ -470,7 +484,7 @@ function LibraryContent() {
                   <button
                     type="button"
                     onClick={(e) => handleDuplicate(item, e)}
-                    className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-[#f5efe6] text-[#8c6a47] hover:text-[#1c1611] transition-colors"
                     title="Duplicate as draft"
                   >
                     <CopyPlus className="w-3.5 h-3.5" />
@@ -483,7 +497,7 @@ function LibraryContent() {
                       e.stopPropagation();
                       setEditingItem(item);
                     }}
-                    className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-indigo-400 transition-colors"
+                    className="p-1.5 rounded-lg dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-amber-400 hover:bg-[#f5efe6] text-[#8c6a47] hover:text-amber-700 transition-colors"
                     title="Open editor"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -493,7 +507,7 @@ function LibraryContent() {
                   <button
                     type="button"
                     onClick={(e) => handleDelete(item.id, e)}
-                    className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-rose-400 transition-colors"
+                    className="p-1.5 rounded-lg dark:hover:bg-slate-800 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-50 text-[#8c6a47] hover:text-rose-600 transition-colors"
                     title="Delete item"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -523,7 +537,13 @@ function LibraryContent() {
 export default function LibraryPage() {
   return (
     <AppLayout>
-      <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading Library...</div>}>
+      <Suspense
+        fallback={
+          <div className="p-8 text-center text-slate-400">
+            Loading Library...
+          </div>
+        }
+      >
         <LibraryContent />
       </Suspense>
     </AppLayout>

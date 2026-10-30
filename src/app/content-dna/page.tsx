@@ -67,10 +67,10 @@ export default function ContentDnaPage() {
             setEditLanguage(data.language || "");
             setEditPersonality(data.personality || "");
             setEditBannedWords(
-              data.content_preferences?.banned_words?.join(", ") || ""
+              data.content_preferences?.banned_words?.join(", ") || "",
             );
             setEditPreferredTopics(
-              data.content_preferences?.preferred_topics?.join(", ") || ""
+              data.content_preferences?.preferred_topics?.join(", ") || "",
             );
           }
         } catch (err) {
@@ -111,10 +111,12 @@ export default function ContentDnaPage() {
   };
 
   const handleAnalyzeStyle = async () => {
-    const validSamples = samples.map((s) => s.trim()).filter((s) => s.length >= 10);
+    const validSamples = samples
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 10);
     if (validSamples.length < 2) {
       toast.warning(
-        "Please provide at least 2 substantive writing samples (captions, posts or scripts)"
+        "Please provide at least 2 substantive writing samples (captions, posts or scripts)",
       );
       return;
     }
@@ -155,15 +157,15 @@ export default function ContentDnaPage() {
       setEditLanguage(saved.language || "");
       setEditPersonality(saved.personality || "");
       setEditBannedWords(
-        saved.content_preferences?.banned_words?.join(", ") || ""
+        saved.content_preferences?.banned_words?.join(", ") || "",
       );
       setEditPreferredTopics(
-        saved.content_preferences?.preferred_topics?.join(", ") || ""
+        saved.content_preferences?.preferred_topics?.join(", ") || "",
       );
 
       toast.success(
         "Content DNA calibrated successfully!",
-        `Tone: ${saved.tone}`
+        `Tone: ${saved.tone}`,
       );
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Error analyzing style";
@@ -176,7 +178,7 @@ export default function ContentDnaPage() {
   const handleDeleteDna = async () => {
     if (
       confirm(
-        "Are you sure you want to delete your Content DNA? Future AI generations will use default tone parameters."
+        "Are you sure you want to delete your Content DNA? Future AI generations will use default tone parameters.",
       )
     ) {
       if (user?.id) {
@@ -214,341 +216,367 @@ export default function ContentDnaPage() {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="pb-3 border-b border-slate-800/80">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
-                <Dna className="w-4 h-4" />
-              </div>
-              Content DNA
-            </h1>
-            <p className="text-xs text-slate-400 mt-1">
-              Extract and calibrate your unique creator voice. The AI automatically incorporates your DNA into every generated script and post.
-            </p>
-          </div>
-
-          {dna && (
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setIsEditingPreferences(true)}
-              >
-                <Sliders className="w-3.5 h-3.5 mr-1.5" />
-                Edit Preferences
-              </Button>
-              <Button
-                variant="danger"
-                size="sm"
-                onClick={handleDeleteDna}
-                title="Delete DNA"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </Button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Main Display: Active DNA vs Calibration Workspace */}
-      {dna ? (
-        /* Visual DNA Profile Display */
-        <div className="space-y-6">
-          {/* Top Banner Card */}
-          <div className="rounded-2xl bg-gradient-to-br from-indigo-950/40 via-purple-950/20 to-[#0F172A] border border-indigo-500/30 p-6 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-              <Dna className="w-64 h-64 text-indigo-400" />
-            </div>
-
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    DNA Voice Active
-                  </span>
-                  <span className="text-xs text-slate-400">
-                    Auto-injected into AI Generator
-                  </span>
+    <AppLayout>
+      <div className="space-y-8 animate-in fade-in duration-300">
+        {/* Header */}
+        <div className="pb-3 border-b dark:border-slate-800/80 border-[#e8dece]">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611] flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-600/20">
+                  <Dna className="w-4 h-4" />
                 </div>
-                <h2 className="text-2xl font-bold text-white tracking-tight">
-                  {dna.personality}
-                </h2>
-                <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
-                  Your content communicates with a <strong>{dna.tone}</strong> tone, utilizing <strong>{dna.language}</strong> vernacular and <strong>{dna.average_length}</strong> structure.
+                Content DNA
+              </h1>
+              <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1">
+                Extract and calibrate your unique creator voice. The AI
+                automatically incorporates your DNA into every generated script
+                and post.
+              </p>
+            </div>
+
+            {dna && (
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsEditingPreferences(true)}
+                >
+                  <Sliders className="w-3.5 h-3.5 mr-1.5" />
+                  Edit Preferences
+                </Button>
+                <Button
+                  variant="danger"
+                  size="sm"
+                  onClick={handleDeleteDna}
+                  title="Delete DNA"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Main Display: Active DNA vs Calibration Workspace */}
+        {dna ? (
+          /* Visual DNA Profile Display */
+          <div className="space-y-6">
+            {/* Top Banner Card */}
+            <div className="rounded-2xl dark:bg-[#0F172A] dark:border-amber-500/30 dark:shadow-none bg-gradient-to-br from-amber-50/90 via-white to-amber-50/50 border border-amber-200 p-6 shadow-sm relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+                <Dna className="w-64 h-64 text-amber-500" />
+              </div>
+
+              <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+                      DNA Voice Active
+                    </span>
+                    <span className="text-xs dark:text-slate-400 text-[#8c6a47]">
+                      Auto-injected into AI Generator
+                    </span>
+                  </div>
+                  <h2 className="text-2xl font-bold dark:text-white text-[#1c1611] tracking-tight">
+                    {dna.personality}
+                  </h2>
+                  <p className="text-xs dark:text-slate-300 text-[#6b5744] max-w-2xl leading-relaxed">
+                    Your content communicates with a{" "}
+                    <strong className="dark:text-white text-[#1c1611]">
+                      {dna.tone}
+                    </strong>{" "}
+                    tone, utilizing{" "}
+                    <strong className="dark:text-white text-[#1c1611]">
+                      {dna.language}
+                    </strong>{" "}
+                    vernacular and{" "}
+                    <strong className="dark:text-white text-[#1c1611]">
+                      {dna.average_length}
+                    </strong>{" "}
+                    structure.
+                  </p>
+                </div>
+
+                <div className="shrink-0 flex gap-2">
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => {
+                      if (
+                        confirm(
+                          "Re-analyze style? You will be prompted to paste writing samples again.",
+                        )
+                      ) {
+                        setDna(null);
+                      }
+                    }}
+                  >
+                    <RefreshCw className="w-4 h-4 mr-1.5" />
+                    Analyze Again
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* DNA Attributes Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* Tone & Vibe */}
+              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+                  Tone & Cadence
+                </span>
+                <p className="text-base font-bold dark:text-white text-[#1c1611]">
+                  {dna.tone}
+                </p>
+                <p className="text-xs dark:text-slate-400 text-[#6b5744] leading-relaxed">
+                  Vocabulary Style: <em>{dna.vocabulary_style}</em>
                 </p>
               </div>
 
-              <div className="shrink-0 flex gap-2">
-                <Button
-                  variant="secondary"
-                  size="md"
-                  onClick={() => {
-                    if (
-                      confirm(
-                        "Re-analyze style? You will be prompted to paste writing samples again."
-                      )
-                    ) {
-                      setDna(null);
-                    }
-                  }}
+              {/* Language & Length */}
+              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+                  Language & Density
+                </span>
+                <div className="flex items-center gap-2">
+                  <Badge variant="purple">{dna.language}</Badge>
+                  <Badge variant="secondary">{dna.average_length}</Badge>
+                  <Badge variant="outline">Emoji: {dna.emoji_usage}</Badge>
+                </div>
+                <p className="text-xs dark:text-slate-400 text-[#6b5744] leading-relaxed pt-1">
+                  Formatting habit: {dna.formatting_style}
+                </p>
+              </div>
+
+              {/* Hook Style */}
+              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+                  Hook Methodology
+                </span>
+                <p className="text-sm font-semibold dark:text-amber-400 text-amber-800">
+                  {dna.hook_style}
+                </p>
+                <p className="text-xs dark:text-slate-400 text-[#6b5744]">
+                  Opening sentences prioritize curiosity and immediate pattern
+                  interrupts.
+                </p>
+              </div>
+
+              {/* CTA Style */}
+              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+                  CTA Conversion Formula
+                </span>
+                <p className="text-sm font-semibold dark:text-emerald-400 text-emerald-800">
+                  {dna.cta_style}
+                </p>
+                <p className="text-xs dark:text-slate-400 text-[#6b5744]">
+                  Naturally guides audience toward engagement or bookmarking
+                  without sounding pushy.
+                </p>
+              </div>
+
+              {/* Preferred Topics */}
+              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+                  Core Themes & Topics
+                </span>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {dna.content_preferences?.preferred_topics?.length ? (
+                    dna.content_preferences.preferred_topics.map((t, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-0.5 rounded-lg dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-400 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium"
+                      >
+                        {t}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-xs dark:text-slate-500 text-[#8c6a47]">
+                      None specified
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Banned Words / Clichés */}
+              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+                  Banned Clichés
+                </span>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {dna.content_preferences?.banned_words?.length ? (
+                    dna.content_preferences.banned_words.map((w, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-0.5 rounded-lg dark:bg-rose-500/10 dark:border-rose-500/20 dark:text-rose-400 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium line-through"
+                      >
+                        {w}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-xs dark:text-slate-500 text-[#8c6a47]">
+                      None filtered
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Calibration Form */
+          <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-6 sm:p-8 space-y-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b dark:border-slate-800 border-[#e8dece]">
+              <div>
+                <h2 className="text-lg font-bold dark:text-white text-[#1c1611]">
+                  Train Your Content DNA
+                </h2>
+                <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1 max-w-xl">
+                  Paste 3 to 10 examples of your previous captions, LinkedIn
+                  posts, or video scripts. Our AI engine will inspect your
+                  vocabulary, rhythm, hook construction, and personality.
+                </p>
+              </div>
+
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleLoadPresetSamples}
+                className="shrink-0"
+              >
+                <BookOpen className="w-4 h-4 mr-1.5" />
+                Load Realistic Demo Samples
+              </Button>
+            </div>
+
+            {/* Sample Input Boxes */}
+            <div className="space-y-4">
+              {samples.map((sample, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl dark:bg-[#090D16] dark:border-slate-800 bg-[#fbf9f6] border border-[#e8dece] p-4 space-y-2"
                 >
-                  <RefreshCw className="w-4 h-4 mr-1.5" />
-                  Analyze Again
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-semibold dark:text-slate-300 text-[#6b5744]">
+                      Sample Post #{idx + 1}
+                    </label>
+                    {samples.length > 2 && (
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveSample(idx)}
+                        className="text-[#8c6a47] dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded transition-colors"
+                        title="Remove sample"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                  <textarea
+                    value={sample}
+                    onChange={(e) => handleUpdateSample(idx, e.target.value)}
+                    placeholder={`Paste sample post #${idx + 1} here (e.g. caption, reel script, LinkedIn post)...`}
+                    className="w-full h-24 p-3 rounded-lg dark:bg-[#0F172A] dark:border-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500 bg-white border border-[#d8cdb8] text-xs text-[#1c1611] placeholder:text-[#9c836a] focus:outline-none focus:border-amber-600 resize-y font-sans transition-colors"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleAddSampleBox}
+                disabled={samples.length >= 10}
+              >
+                <Plus className="w-4 h-4 mr-1" />
+                Add Another Sample Box ({samples.length}/10)
+              </Button>
+
+              <Button
+                type="button"
+                variant="primary"
+                size="lg"
+                isLoading={isAnalyzing}
+                onClick={handleAnalyzeStyle}
+                className="w-full sm:w-auto shadow-amber-600/20"
+              >
+                <Sparkles className="w-4 h-4 mr-2" />
+                Analyze My Style with AI
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* Edit Preferences Modal */}
+        {dna && (
+          <Modal
+            isOpen={isEditingPreferences}
+            onClose={() => setIsEditingPreferences(false)}
+            title="Edit Content DNA Preferences"
+            description="Manually fine-tune tone attributes, vocabulary bans, or preferred topics"
+            size="lg"
+          >
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <Input
+                  label="Tone"
+                  value={editTone}
+                  onChange={(e) => setEditTone(e.target.value)}
+                  placeholder="e.g. Casual + Cinematic"
+                />
+                <Input
+                  label="Primary Language"
+                  value={editLanguage}
+                  onChange={(e) => setEditLanguage(e.target.value)}
+                  placeholder="e.g. English, Hinglish"
+                />
+              </div>
+
+              <Input
+                label="Personality Persona"
+                value={editPersonality}
+                onChange={(e) => setEditPersonality(e.target.value)}
+                placeholder="e.g. Pragmatic builder, relatable mentor"
+              />
+
+              <Input
+                label="Banned Words & Clichés (comma-separated)"
+                value={editBannedWords}
+                onChange={(e) => setEditBannedWords(e.target.value)}
+                placeholder="e.g. synergy, unlock, 10x guru, game changer"
+                hint="The AI will avoid using these words in your generations"
+              />
+
+              <Input
+                label="Preferred Topics & Themes (comma-separated)"
+                value={editPreferredTopics}
+                onChange={(e) => setEditPreferredTopics(e.target.value)}
+                placeholder="e.g. Productivity, AI workflows, Solopreneurship"
+              />
+
+              <div className="flex items-center justify-end gap-2 pt-4 border-t dark:border-slate-800 border-[#f0ebe2]">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsEditingPreferences(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={handleSavePreferences}
+                >
+                  Save Preferences
                 </Button>
               </div>
             </div>
-          </div>
-
-          {/* DNA Attributes Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {/* Tone & Vibe */}
-            <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-5 space-y-2">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
-                Tone & Cadence
-              </span>
-              <p className="text-base font-bold text-white">{dna.tone}</p>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Vocabulary Style: <em>{dna.vocabulary_style}</em>
-              </p>
-            </div>
-
-            {/* Language & Length */}
-            <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-5 space-y-2">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
-                Language & Density
-              </span>
-              <div className="flex items-center gap-2">
-                <Badge variant="purple">{dna.language}</Badge>
-                <Badge variant="secondary">{dna.average_length}</Badge>
-                <Badge variant="outline">Emoji: {dna.emoji_usage}</Badge>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed pt-1">
-                Formatting habit: {dna.formatting_style}
-              </p>
-            </div>
-
-            {/* Hook Style */}
-            <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-5 space-y-2">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
-                Hook Methodology
-              </span>
-              <p className="text-sm font-semibold text-indigo-300">
-                {dna.hook_style}
-              </p>
-              <p className="text-xs text-slate-400">
-                Opening sentences prioritize curiosity and immediate pattern interrupts.
-              </p>
-            </div>
-
-            {/* CTA Style */}
-            <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-5 space-y-2">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
-                CTA Conversion Formula
-              </span>
-              <p className="text-sm font-semibold text-emerald-300">
-                {dna.cta_style}
-              </p>
-              <p className="text-xs text-slate-400">
-                Naturally guides audience toward engagement or bookmarking without sounding pushy.
-              </p>
-            </div>
-
-            {/* Preferred Topics */}
-            <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-5 space-y-2">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
-                Core Themes & Topics
-              </span>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {dna.content_preferences?.preferred_topics?.length ? (
-                  dna.content_preferences.preferred_topics.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium"
-                    >
-                      {t}
-                    </span>
-                  ))
-                ) : (
-                  <span className="text-xs text-slate-500">None specified</span>
-                )}
-              </div>
-            </div>
-
-            {/* Banned Words / Clichés */}
-            <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-5 space-y-2">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">
-                Banned Clichés
-              </span>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {dna.content_preferences?.banned_words?.length ? (
-                  dna.content_preferences.banned_words.map((w, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-medium line-through"
-                    >
-                      {w}
-                    </span>
-                  ))
-                ) : (
-                  <span className="text-xs text-slate-500">None filtered</span>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        /* Calibration Form */
-        <div className="rounded-2xl bg-[#0F172A]/80 border border-slate-800 p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-            <div>
-              <h2 className="text-lg font-bold text-white">
-                Train Your Content DNA
-              </h2>
-              <p className="text-xs text-slate-400 mt-1 max-w-xl">
-                Paste 3 to 10 examples of your previous captions, LinkedIn posts, or video scripts. Our AI engine will inspect your vocabulary, rhythm, hook construction, and personality.
-              </p>
-            </div>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={handleLoadPresetSamples}
-              className="shrink-0"
-            >
-              <BookOpen className="w-4 h-4 mr-1.5" />
-              Load Realistic Demo Samples
-            </Button>
-          </div>
-
-          {/* Sample Input Boxes */}
-          <div className="space-y-4">
-            {samples.map((sample, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl bg-slate-900/60 border border-slate-800 p-4 space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-slate-300">
-                    Sample Post #{idx + 1}
-                  </label>
-                  {samples.length > 2 && (
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveSample(idx)}
-                      className="text-slate-500 hover:text-rose-400 p-1 rounded transition-colors"
-                      title="Remove sample"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-                <textarea
-                  value={sample}
-                  onChange={(e) => handleUpdateSample(idx, e.target.value)}
-                  placeholder={`Paste sample post #${idx + 1} here (e.g. caption, reel script, LinkedIn post)...`}
-                  className="w-full h-24 p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 resize-y font-sans"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={handleAddSampleBox}
-              disabled={samples.length >= 10}
-            >
-              <Plus className="w-4 h-4 mr-1" />
-              Add Another Sample Box ({samples.length}/10)
-            </Button>
-
-            <Button
-              type="button"
-              variant="primary"
-              size="lg"
-              isLoading={isAnalyzing}
-              onClick={handleAnalyzeStyle}
-              className="w-full sm:w-auto shadow-indigo-500/20"
-            >
-              <Sparkles className="w-4 h-4 mr-2" />
-              Analyze My Style with AI
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Edit Preferences Modal */}
-      {dna && (
-        <Modal
-          isOpen={isEditingPreferences}
-          onClose={() => setIsEditingPreferences(false)}
-          title="Edit Content DNA Preferences"
-          description="Manually fine-tune tone attributes, vocabulary bans, or preferred topics"
-          size="lg"
-        >
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Input
-                label="Tone"
-                value={editTone}
-                onChange={(e) => setEditTone(e.target.value)}
-                placeholder="e.g. Casual + Cinematic"
-              />
-              <Input
-                label="Primary Language"
-                value={editLanguage}
-                onChange={(e) => setEditLanguage(e.target.value)}
-                placeholder="e.g. English, Hinglish"
-              />
-            </div>
-
-            <Input
-              label="Personality Persona"
-              value={editPersonality}
-              onChange={(e) => setEditPersonality(e.target.value)}
-              placeholder="e.g. Pragmatic builder, relatable mentor"
-            />
-
-            <Input
-              label="Banned Words & Clichés (comma-separated)"
-              value={editBannedWords}
-              onChange={(e) => setEditBannedWords(e.target.value)}
-              placeholder="e.g. synergy, unlock, 10x guru, game changer"
-              hint="The AI will avoid using these words in your generations"
-            />
-
-            <Input
-              label="Preferred Topics & Themes (comma-separated)"
-              value={editPreferredTopics}
-              onChange={(e) => setEditPreferredTopics(e.target.value)}
-              placeholder="e.g. Productivity, AI workflows, Solopreneurship"
-            />
-
-            <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-800">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setIsEditingPreferences(false)}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                size="md"
-                onClick={handleSavePreferences}
-              >
-                Save Preferences
-              </Button>
-            </div>
-          </div>
-        </Modal>
-      )}
-    </div>
+          </Modal>
+        )}
+      </div>
+    </AppLayout>
   );
 }

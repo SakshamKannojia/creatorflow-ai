@@ -1,21 +1,21 @@
-'use client'
+"use client";
 // ────────────────────────────────────────────────────────────────────────────
 // Global Error Boundary — catches errors in the root layout/template.
 // Must include its own <html> + <body> tags per Next.js 13+ spec.
 // ────────────────────────────────────────────────────────────────────────────
-import { useEffect } from 'react'
+import { useEffect } from "react";
 
 export default function GlobalError({
   error,
   retry,
 }: {
-  error: Error & { digest?: string }
-  retry: () => void
+  error: Error & { digest?: string };
+  retry: () => void;
 }) {
   useEffect(() => {
     // TODO: replace with Sentry.captureException(error) in Phase 1.2 Sentry integration
-    console.error('[GlobalError]', error)
-  }, [error])
+    console.error("[GlobalError]", error);
+  }, [error]);
 
   return (
     <html lang="en">
@@ -37,7 +37,7 @@ export default function GlobalError({
             max-width:520px;
             width:100%;
             background:rgba(15,23,42,0.85);
-            border:1px solid rgba(239,68,68,0.25);
+            border:1px solid rgba(217,119,6,0.3);
             border-radius:1rem;
             padding:2.5rem;
             backdrop-filter:blur(16px);
@@ -49,7 +49,7 @@ export default function GlobalError({
           .digest{
             font-family:monospace;
             font-size:.75rem;
-            color:#475569;
+            color:#94a3b8;
             background:rgba(15,23,42,0.6);
             border:1px solid rgba(255,255,255,0.06);
             border-radius:.5rem;
@@ -70,8 +70,8 @@ export default function GlobalError({
             border:none;
             transition:all .2s ease;
           }
-          .btn-primary{background:#6366f1;color:#fff}
-          .btn-primary:hover{background:#4f46e5;transform:translateY(-1px)}
+          .btn-primary{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,0.25)}
+          .btn-primary:hover{background:linear-gradient(135deg,#b45309,#d97706);transform:translateY(-1px)}
           .btn-secondary{
             background:transparent;
             color:#94a3b8;
@@ -85,8 +85,8 @@ export default function GlobalError({
           <div className="icon">⚠️</div>
           <h1>Something went wrong</h1>
           <p>
-            An unexpected error occurred. Our team has been notified and is working on it.
-            You can try again or reload the page.
+            An unexpected error occurred. Our team has been notified and is
+            working on it. You can try again or reload the page.
           </p>
           {error.digest && (
             <div className="digest">Error ID: {error.digest}</div>
@@ -97,7 +97,7 @@ export default function GlobalError({
             </button>
             <button
               className="btn-secondary"
-              onClick={() => (window.location.href = '/')}
+              onClick={() => (window.location.href = "/")}
             >
               ← Go Home
             </button>
@@ -105,5 +105,5 @@ export default function GlobalError({
         </div>
       </body>
     </html>
-  )
+  );
 }

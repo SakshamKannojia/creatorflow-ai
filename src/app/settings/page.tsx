@@ -44,26 +44,32 @@ export default function SettingsPage() {
     <AppLayout>
       <div className="max-w-4xl space-y-8 animate-in fade-in duration-300">
         {/* Header */}
-        <div className="pb-3 border-b border-slate-800/80">
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Settings className="w-6 h-6 text-indigo-400" />
+        <div className="pb-3 border-b dark:border-slate-800/80 border-[#e8dece]">
+          <h1 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611] flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-600/20">
+              <Settings className="w-4 h-4" />
+            </div>
             Workspace Settings
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Manage your creator profile, API integrations, and workspace preferences.
+          <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1">
+            Manage your creator profile, API integrations, and workspace
+            preferences.
           </p>
         </div>
 
         {/* Profile Details */}
-        <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-6 space-y-5">
-          <div className="flex items-center gap-3 pb-4 border-b border-slate-800">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center">
+        <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800 bg-white border border-[#e8dece] p-6 space-y-5 shadow-sm">
+          <div className="flex items-center gap-3 pb-4 border-b dark:border-slate-800 border-[#f0ebe2]">
+            <div className="w-10 h-10 rounded-xl dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
               <User className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Creator Profile</h2>
-              <p className="text-xs text-slate-400">
-                Your creator identifier used across prompts and workspace headers
+              <h2 className="text-base font-bold dark:text-white text-[#1c1611]">
+                Creator Profile
+              </h2>
+              <p className="text-xs dark:text-slate-400 text-[#6b5744]">
+                Your creator identifier used across prompts and workspace
+                headers
               </p>
             </div>
           </div>
@@ -85,7 +91,12 @@ export default function SettingsPage() {
             </div>
 
             <div className="flex justify-end pt-2">
-              <Button type="submit" variant="primary" size="sm" isLoading={isSaving}>
+              <Button
+                type="submit"
+                variant="primary"
+                size="sm"
+                isLoading={isSaving}
+              >
                 <Save className="w-3.5 h-3.5 mr-1" />
                 Save Profile
               </Button>
@@ -94,14 +105,16 @@ export default function SettingsPage() {
         </div>
 
         {/* Environment & Integration Status */}
-        <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-6 space-y-5">
-          <div className="flex items-center gap-3 pb-4 border-b border-slate-800">
-            <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 flex items-center justify-center">
+        <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800 bg-white border border-[#e8dece] p-6 space-y-5 shadow-sm">
+          <div className="flex items-center gap-3 pb-4 border-b dark:border-slate-800 border-[#f0ebe2]">
+            <div className="w-10 h-10 rounded-xl dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
               <Key className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Service Architecture & API Health</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-base font-bold dark:text-white text-[#1c1611]">
+                Service Architecture & API Health
+              </h2>
+              <p className="text-xs dark:text-slate-400 text-[#6b5744]">
                 Current connection status of your cloud database and AI engines
               </p>
             </div>
@@ -109,7 +122,7 @@ export default function SettingsPage() {
 
           <div className="space-y-3">
             {/* Supabase Status */}
-            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+            <div className="p-4 rounded-xl dark:bg-slate-900/80 dark:border-slate-800 bg-[#fbf9f6] border border-[#e8dece] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div
                   className={`w-3 h-3 rounded-full ${
@@ -117,10 +130,10 @@ export default function SettingsPage() {
                   }`}
                 />
                 <div>
-                  <h3 className="text-xs font-semibold text-white">
+                  <h3 className="text-xs font-semibold dark:text-white text-[#1c1611]">
                     Supabase PostgreSQL & Auth
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] dark:text-slate-400 text-[#6b5744]">
                     {isSupabaseConfigured
                       ? "Connected with live cloud database and RLS policies"
                       : "Running in local resilient offline storage mode (add NEXT_PUBLIC_SUPABASE_URL to connect live project)"}
@@ -130,8 +143,8 @@ export default function SettingsPage() {
               <span
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                   isSupabaseConfigured
-                    ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                    : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
+                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                    : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20"
                 }`}
               >
                 {isSupabaseConfigured ? "Active" : "Sandbox"}
@@ -139,19 +152,20 @@ export default function SettingsPage() {
             </div>
 
             {/* AI Generation Engine Status */}
-            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+            <div className="p-4 rounded-xl dark:bg-slate-900/80 dark:border-slate-800 bg-[#fbf9f6] border border-[#e8dece] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-3 h-3 rounded-full bg-emerald-400" />
                 <div>
-                  <h3 className="text-xs font-semibold text-white">
+                  <h3 className="text-xs font-semibold dark:text-white text-[#1c1611]">
                     AI Content Generation Engine
                   </h3>
-                  <p className="text-[11px] text-slate-400">
-                    Server-side prompt synthesis with structured JSON parsing &amp; Content DNA adapter
+                  <p className="text-[11px] dark:text-slate-400 text-[#6b5744]">
+                    Server-side prompt synthesis with structured JSON parsing
+                    &amp; Content DNA adapter
                   </p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 Ready
               </span>
             </div>
@@ -159,14 +173,16 @@ export default function SettingsPage() {
         </div>
 
         {/* Security & Sessions */}
-        <div className="rounded-2xl bg-[#0F172A]/70 border border-slate-800 p-6 space-y-4">
-          <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 flex items-center justify-center">
+        <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800 bg-white border border-[#e8dece] p-6 space-y-4 shadow-sm">
+          <div className="flex items-center gap-3 pb-3 border-b dark:border-slate-800 border-[#f0ebe2]">
+            <div className="w-10 h-10 rounded-xl dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Account & Session</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-base font-bold dark:text-white text-[#1c1611]">
+                Account & Session
+              </h2>
+              <p className="text-xs dark:text-slate-400 text-[#6b5744]">
                 Sign out or terminate current workspace sessions
               </p>
             </div>
@@ -174,8 +190,10 @@ export default function SettingsPage() {
 
           <div className="flex items-center justify-between pt-2">
             <div>
-              <h3 className="text-xs font-semibold text-white">End Session</h3>
-              <p className="text-[11px] text-slate-400">
+              <h3 className="text-xs font-semibold dark:text-white text-[#1c1611]">
+                End Session
+              </h3>
+              <p className="text-[11px] dark:text-slate-400 text-[#6b5744]">
                 Sign out of CreatorFlow AI on this device
               </p>
             </div>

@@ -16,7 +16,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { ContentItem, ContentStatus, Platform, ContentType } from "@/types/database";
+import {
+  ContentItem,
+  ContentStatus,
+  Platform,
+  ContentType,
+} from "@/types/database";
 import { toast } from "@/components/ui/toast";
 import { RewriteModal } from "@/components/generator/rewrite-modal";
 
@@ -125,7 +130,7 @@ export function ContentEditorModal({
       >
         <div className="space-y-4">
           {/* Top metadata & quick actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b dark:border-slate-800 border-[#e8dece]">
             <div className="flex items-center gap-2">
               <Badge variant="platform" platform={item.platform}>
                 {item.platform}
@@ -136,13 +141,13 @@ export function ContentEditorModal({
                 onClick={() => setIsFavorite(!isFavorite)}
                 className={`p-1.5 rounded-lg border transition-colors ${
                   isFavorite
-                    ? "bg-amber-500/20 text-amber-400 border-amber-500/30"
-                    : "bg-slate-900 text-slate-500 border-slate-800 hover:text-slate-300"
+                    ? "bg-amber-500/20 text-amber-500 border-amber-500/30"
+                    : "dark:bg-slate-900 dark:text-slate-400 dark:border-slate-800 dark:hover:text-slate-200 bg-[#f5efe6] text-[#8c6a47] border-[#e8dece] hover:text-[#1c1611]"
                 }`}
                 title={isFavorite ? "Favorited" : "Mark as Favorite"}
               >
                 <Star
-                  className={`w-3.5 h-3.5 ${isFavorite ? "fill-amber-400" : ""}`}
+                  className={`w-3.5 h-3.5 ${isFavorite ? "fill-amber-500" : ""}`}
                 />
               </button>
             </div>
@@ -151,7 +156,7 @@ export function ContentEditorModal({
               {/* Copy */}
               <Button variant="ghost" size="sm" onClick={handleCopy}>
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-emerald-500" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
@@ -203,16 +208,20 @@ export function ContentEditorModal({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium dark:text-slate-300 text-[#1c1611] mb-1.5">
                   Pipeline Status
                 </label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ContentStatus)}
-                  className="w-full rounded-xl bg-slate-900/80 px-3 py-2.5 text-xs text-slate-100 border border-slate-800 focus:outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl dark:bg-slate-900/80 bg-white px-3 py-2.5 text-xs dark:text-slate-100 text-[#1c1611] border dark:border-slate-800 border-[#d8cdb8] focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 shadow-sm"
                 >
                   {STATUS_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value} className="bg-slate-900 text-white">
+                    <option
+                      key={opt.value}
+                      value={opt.value}
+                      className="dark:bg-slate-900 dark:text-white bg-white text-[#1c1611]"
+                    >
                       {opt.label}
                     </option>
                   ))}
@@ -258,7 +267,7 @@ export function ContentEditorModal({
           </div>
 
           {/* Bottom Save Footer */}
-          <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-800">
+          <div className="flex items-center justify-end gap-2 pt-4 border-t dark:border-slate-800 border-[#e8dece]">
             <Button variant="ghost" size="sm" onClick={onClose}>
               Cancel
             </Button>
