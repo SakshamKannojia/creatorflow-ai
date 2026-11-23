@@ -1,21 +1,17 @@
 import React from "react";
 import Link from "next/link";
-import { Sparkles, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Logo } from "@/components/ui/logo";
 
 export default function TermsAndConditions() {
   return (
     <div className="min-h-screen dark:bg-[#090D16] bg-[#faf8f5] dark:text-slate-200 text-[#1c1611] transition-colors duration-200">
       <header className="sticky top-0 z-50 dark:bg-[#090D16]/85 bg-[#faf8f5]/85 backdrop-blur-md border-b dark:border-slate-800 border-[#e8dece]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <span className="font-bold text-base tracking-tight dark:text-white text-[#1c1611]">
-              CreatorFlow <span className="text-amber-500">AI</span>
-            </span>
+          <Link href="/" className="group">
+            <Logo size={32} textSize="base" />
           </Link>
           <div className="flex items-center gap-3">
             <ThemeToggle />

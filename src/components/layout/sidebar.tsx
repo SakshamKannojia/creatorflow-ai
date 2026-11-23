@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Sparkles,
   LayoutDashboard,
   Wand2,
   FolderKanban,
@@ -15,6 +14,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 import { useAuth } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/ui/toast";
@@ -82,20 +82,9 @@ export function Sidebar() {
           <Link
             href="/dashboard"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2.5 group"
+            className="group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-600/20 group-hover:scale-105 transition-transform duration-200">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="font-bold text-base tracking-tight dark:text-white text-[#1c1611] flex items-center gap-1">
-                CreatorFlow
-                <span className="dark:text-amber-400 text-amber-700"> AI</span>
-              </span>
-              <span className="text-[10px] dark:text-slate-400 text-[#8c6a47] block tracking-wider uppercase font-medium">
-                Creator Workspace
-              </span>
-            </div>
+            <Logo size={36} textSize="base" subtext="Creator Workspace" />
           </Link>
         </div>
 
@@ -206,14 +195,8 @@ export function Sidebar() {
     <>
       {/* Mobile Top Header */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-40 h-16 dark:bg-[#090D16]/90 dark:border-slate-800 bg-[#faf8f5]/95 border-[#e8dece] backdrop-blur-md border-b flex items-center justify-between px-4">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-sm shadow-amber-600/20">
-            <Sparkles className="w-3.5 h-3.5" />
-          </div>
-          <span className="font-bold text-sm tracking-tight dark:text-white text-[#1c1611]">
-            CreatorFlow
-            <span className="dark:text-amber-400 text-amber-700"> AI</span>
-          </span>
+        <Link href="/dashboard">
+          <Logo size={28} textSize="sm" />
         </Link>
         <div className="flex items-center gap-1">
           <ThemeToggle />

@@ -35,6 +35,11 @@ export const metadata: Metadata = {
     "Content DNA",
   ],
   authors: [{ name: "CreatorFlow AI" }],
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({

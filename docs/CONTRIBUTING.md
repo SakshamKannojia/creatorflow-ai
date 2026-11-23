@@ -97,6 +97,28 @@ _AI Agents must also update `AGENTS.md` (Agent Work Log) concurrently._
 
 ---
 
+## Documentation & Change Tracking Rule
+
+> ⚠️ **MANDATORY FOR ALL CONTRIBUTORS & AI AGENTS:**
+> **Every single change — whether a new feature, bug fix, UI tweak, text copy adjustment, or minor cleanup — MUST be documented immediately in this file (`docs/CONTRIBUTING.md`) under [Change Log & Contribution History](#change-log--contribution-history).**
+
+### Why this rule exists:
+
+- Keeps a transparent, human-readable record of how the project evolves across different sessions, contributors, and AI agents.
+- Ensures zero context loss between agent handoffs or developer shifts.
+- Eliminates mystery regressions by mapping every commit/PR directly to an entry in the log.
+
+### What to record for every change:
+
+1. **Date & Author / Agent**
+2. **Scope / File(s) affected**
+3. **Exact summary of what was added, modified, or removed**
+4. **Reason / context for the change**
+
+_AI Agents must also update `AGENTS.md` (Agent Work Log) concurrently._
+
+---
+
 ## Code Standards
 
 ### TypeScript
@@ -203,12 +225,13 @@ test: add unit tests for rate-limit utility
 
 > All historical and ongoing contributions are tracked here chronologically (newest entries first). Every contributor or agent must add a row before finalizing their work.
 
-| Date       | Contributor / Agent | Scope / Target                      | Summary of Changes                                                                                                                                                                                                            | Reason / Impact                                                                                                                       |
-| ---------- | ------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-11-23 | Antigravity (AI)    | `docs/CONTRIBUTING.md`, `AGENTS.md` | Established strict mandatory documentation rule: all changes (even minor ones) must be recorded concurrently in `docs/CONTRIBUTING.md` and `AGENTS.md`.                                                                       | Maintain seamless continuity and zero context loss across all contributors and AI agents.                                             |
-| 2026-11-03 | Antigravity (AI)    | `src/app/page.tsx`                  | Cleaned up marketing landing page: removed all gradients, emojis, 4-card metric section, comparison table section, platform ticker section, trust badges, and green status dots. Humanized copy across headers, CTA, and FAQ. | Shift landing page aesthetic to an uncluttered, distraction-free, and natural conversational tone to boost conversion and user focus. |
-| 2026-11-03 | Antigravity (AI)    | `AGENTS.md`                         | Populated full agent context file including project identity, architecture gotchas, directory tree, testing commands, known gaps, and handoff protocols.                                                                      | Provide incoming AI agents with complete architecture and operational ground truth.                                                   |
-| 2026-10-13 | Team                | Core Application                    | Shipped v0.1.0 MVP: AI generator, Content DNA, Library, Calendar, Supabase Auth + RLS, and initial testing setup.                                                                                                             | Initial project release.                                                                                                              |
+| Date       | Contributor / Agent | Scope / Target                                                                                                   | Summary of Changes                                                                                                                                                                                                                                                                         | Reason / Impact                                                                                                                       |
+| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-23 | Antigravity (AI)    | Branding & UI (`src/components/ui/logo.tsx`, `public/logo.png`, `src/app/`, `src/components/layout/sidebar.tsx`) | Integrated new official brand logo (phone frame with dynamic lavender flow mark): added `/public/logo.png`, `/public/logo.jpg`, and `/src/app/icon.png`; created unified `<Logo />` & `<LogoIcon />` components; updated Navbar, Footer, Sidebar, Login, Signup, Privacy, and Terms pages. | Establish cohesive, distinctive visual identity across entire platform.                                                               |
+| 2026-11-23 | Antigravity (AI)    | `docs/CONTRIBUTING.md`, `AGENTS.md`                                                                              | Established strict mandatory documentation rule: all changes (even minor ones) must be recorded concurrently in `docs/CONTRIBUTING.md` and `AGENTS.md`.                                                                                                                                    | Maintain seamless continuity and zero context loss across all contributors and AI agents.                                             |
+| 2026-11-03 | Antigravity (AI)    | `src/app/page.tsx`                                                                                               | Cleaned up marketing landing page: removed all gradients, emojis, 4-card metric section, comparison table section, platform ticker section, trust badges, and green status dots. Humanized copy across headers, CTA, and FAQ.                                                              | Shift landing page aesthetic to an uncluttered, distraction-free, and natural conversational tone to boost conversion and user focus. |
+| 2026-11-03 | Antigravity (AI)    | `AGENTS.md`                                                                                                      | Populated full agent context file including project identity, architecture gotchas, directory tree, testing commands, known gaps, and handoff protocols.                                                                                                                                   | Provide incoming AI agents with complete architecture and operational ground truth.                                                   |
+| 2026-10-13 | Team                | Core Application                                                                                                 | Shipped v0.1.0 MVP: AI generator, Content DNA, Library, Calendar, Supabase Auth + RLS, and initial testing setup.                                                                                                                                                                          | Initial project release.                                                                                                              |
 
 ---
 

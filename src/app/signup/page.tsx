@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Sparkles,
   ArrowRight,
   Lock,
   AlertCircle,
@@ -15,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Logo } from "@/components/ui/logo";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -87,15 +87,9 @@ export default function SignUpPage() {
         <div className="flex flex-col items-center text-center">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2.5 px-3 py-1.5 rounded-2xl dark:bg-slate-900/80 dark:border-slate-800 dark:hover:border-slate-700 bg-white border border-[#e8dece] hover:border-[#c4b49a] transition-all mb-4"
+            className="group mb-4"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-amber-600/20 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <span className="font-bold text-base tracking-tight dark:text-white text-[#1c1611]">
-              CreatorFlow
-              <span className="dark:text-amber-400 text-amber-700"> AI</span>
-            </span>
+            <Logo size={36} textSize="base" />
           </Link>
           <h2 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611]">
             Create your CreatorFlow account
