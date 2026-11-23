@@ -6,10 +6,12 @@
 
 1. [Getting Started](#getting-started)
 2. [Development Workflow](#development-workflow)
-3. [Code Standards](#code-standards)
-4. [Testing Requirements](#testing-requirements)
-5. [PR Process](#pr-process)
-6. [Commit Messages](#commit-messages)
+3. [Documentation & Change Tracking Rule](#documentation--change-tracking-rule)
+4. [Code Standards](#code-standards)
+5. [Testing Requirements](#testing-requirements)
+6. [PR Process](#pr-process)
+7. [Commit Messages](#commit-messages)
+8. [Change Log & Contribution History](#change-log--contribution-history)
 
 ---
 
@@ -48,6 +50,7 @@ fix/<name>    → Bug/hotfix branches (e.g. fix/calendar-timezone)
 ### Making Changes
 
 1. Branch from `dev`:
+
    ```bash
    git checkout dev && git pull
    git checkout -b feat/your-feature
@@ -56,17 +59,41 @@ fix/<name>    → Bug/hotfix branches (e.g. fix/calendar-timezone)
 2. Make your changes following the [Code Standards](#code-standards) below.
 
 3. Add/update tests:
+
    ```bash
    npm run test:watch           # unit tests in watch mode
    npm run test:e2e:ui          # E2E with Playwright UI
    ```
 
 4. Ensure CI passes locally:
+
    ```bash
    npm run lint && npm run type-check && npm run test:ci
    ```
 
 5. Open a PR targeting `dev`.
+
+---
+
+## Documentation & Change Tracking Rule
+
+> ⚠️ **MANDATORY FOR ALL CONTRIBUTORS & AI AGENTS:**
+> **Every single change — whether a new feature, bug fix, UI tweak, text copy adjustment, or minor cleanup — MUST be documented immediately in this file (`docs/CONTRIBUTING.md`) under [Change Log & Contribution History](#change-log--contribution-history).**
+
+### Why this rule exists:
+
+- Keeps a transparent, human-readable record of how the project evolves across different sessions, contributors, and AI agents.
+- Ensures zero context loss between agent handoffs or developer shifts.
+- Eliminates mystery regressions by mapping every commit/PR directly to an entry in the log.
+
+### What to record for every change:
+
+1. **Date & Author / Agent**
+2. **Scope / File(s) affected**
+3. **Exact summary of what was added, modified, or removed**
+4. **Reason / context for the change**
+
+_AI Agents must also update `AGENTS.md` (Agent Work Log) concurrently._
 
 ---
 
@@ -116,12 +143,12 @@ e2e/                → Playwright E2E tests
 
 ## Testing Requirements
 
-| Layer | Tool | Coverage Gate |
-|-------|------|---------------|
-| Unit | Vitest + Testing Library | ≥ 80% on `src/lib/` |
-| Integration | Vitest + MSW | API route mocking |
-| E2E | Playwright | Auth, generate, library, calendar |
-| Visual Regression | _Planned (Phase 1.3 Chromatic)_ | — |
+| Layer             | Tool                            | Coverage Gate                     |
+| ----------------- | ------------------------------- | --------------------------------- |
+| Unit              | Vitest + Testing Library        | ≥ 80% on `src/lib/`               |
+| Integration       | Vitest + MSW                    | API route mocking                 |
+| E2E               | Playwright                      | Auth, generate, library, calendar |
+| Visual Regression | _Planned (Phase 1.3 Chromatic)_ | —                                 |
 
 Every new `src/lib/` file **must** have a corresponding test in `src/__tests__/lib/`.
 
@@ -169,6 +196,19 @@ fix: resolve calendar timezone offset on DST change
 chore: upgrade lucide-react to v1.48
 test: add unit tests for rate-limit utility
 ```
+
+---
+
+## Change Log & Contribution History
+
+> All historical and ongoing contributions are tracked here chronologically (newest entries first). Every contributor or agent must add a row before finalizing their work.
+
+| Date       | Contributor / Agent | Scope / Target                      | Summary of Changes                                                                                                                                                                                                            | Reason / Impact                                                                                                                       |
+| ---------- | ------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-23 | Antigravity (AI)    | `docs/CONTRIBUTING.md`, `AGENTS.md` | Established strict mandatory documentation rule: all changes (even minor ones) must be recorded concurrently in `docs/CONTRIBUTING.md` and `AGENTS.md`.                                                                       | Maintain seamless continuity and zero context loss across all contributors and AI agents.                                             |
+| 2026-11-03 | Antigravity (AI)    | `src/app/page.tsx`                  | Cleaned up marketing landing page: removed all gradients, emojis, 4-card metric section, comparison table section, platform ticker section, trust badges, and green status dots. Humanized copy across headers, CTA, and FAQ. | Shift landing page aesthetic to an uncluttered, distraction-free, and natural conversational tone to boost conversion and user focus. |
+| 2026-11-03 | Antigravity (AI)    | `AGENTS.md`                         | Populated full agent context file including project identity, architecture gotchas, directory tree, testing commands, known gaps, and handoff protocols.                                                                      | Provide incoming AI agents with complete architecture and operational ground truth.                                                   |
+| 2026-10-13 | Team                | Core Application                    | Shipped v0.1.0 MVP: AI generator, Content DNA, Library, Calendar, Supabase Auth + RLS, and initial testing setup.                                                                                                             | Initial project release.                                                                                                              |
 
 ---
 
