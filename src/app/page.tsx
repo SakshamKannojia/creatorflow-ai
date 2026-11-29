@@ -274,14 +274,14 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
             <Link
               href="/signup"
-              className="w-full sm:w-auto px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold rounded-xl transition-all shadow-lg shadow-amber-600/25 hover:shadow-xl hover:shadow-amber-600/35 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-xl transition-all shadow-sm hover:shadow hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-2"
             >
               Start for free
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="#simulator"
-              className="w-full sm:w-auto px-6 py-3 dark:bg-slate-800/90 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 bg-white hover:bg-amber-50/60 text-[#4a3525] text-sm font-semibold rounded-xl border border-[#e8dece] transition-all flex items-center justify-center gap-2 shadow-sm hover:-translate-y-0.5 active:translate-y-0"
+              className="w-full sm:w-auto px-6 py-3 dark:bg-slate-800/70 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700/80 bg-white hover:bg-[#fbf9f6] text-[#4a3525] text-sm font-semibold rounded-xl border border-[#e8dece] transition-all flex items-center justify-center gap-2 shadow-xs hover:-translate-y-0.5 active:scale-[0.99]"
             >
               <Play className="w-4 h-4 text-amber-600 fill-amber-600" />
               See it in action
@@ -302,7 +302,7 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full dark:bg-amber-950/50 dark:border-amber-800/50 dark:text-amber-300 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-slate-800/80 dark:border-slate-700/80 dark:text-slate-300 bg-white border border-[#e8dece] text-xs font-medium text-[#6b5744] shadow-xs">
               <Cpu className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               Try it live
             </div>
@@ -325,7 +325,7 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full dark:bg-slate-800 dark:border-slate-700 dark:text-amber-400 bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-slate-800/80 dark:border-slate-700/80 dark:text-slate-300 bg-white border border-[#e8dece] text-xs font-medium text-[#6b5744] shadow-xs">
               <Layers className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               What&apos;s inside
             </div>
@@ -348,7 +348,7 @@ export default function Home() {
       >
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full dark:bg-amber-950/50 dark:border-amber-800/50 dark:text-amber-300 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-slate-800/80 dark:border-slate-700/80 dark:text-slate-300 bg-white border border-[#e8dece] text-xs font-medium text-[#6b5744] shadow-xs">
               <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               Three steps
             </div>
@@ -365,17 +365,17 @@ export default function Home() {
             {workflowSteps.map((ws) => (
               <div
                 key={ws.step}
-                className="p-7 rounded-2xl dark:bg-slate-900 dark:border-slate-800 bg-[#faf8f5] border border-[#e8dece] shadow-sm flex flex-col space-y-4 hover:-translate-y-1 transition-transform"
+                className="p-7 rounded-2xl dark:bg-slate-900/60 dark:border-slate-800/80 bg-white border border-[#e8dece] shadow-xs flex flex-col space-y-4 hover:-translate-y-0.5 dark:hover:border-slate-700 hover:border-[#d4bea0] transition-all duration-200"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-black text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-lg dark:bg-amber-950/50 bg-amber-100 border border-amber-200">
+                  <span className="font-mono text-xs font-semibold dark:text-amber-400 text-amber-700 px-2 py-0.5 rounded-md dark:bg-slate-800/80 dark:border-slate-700/60 bg-[#f5efe6] border border-[#e8dece]">
                     {ws.step}
                   </span>
-                  <span className="text-[11px] font-semibold dark:text-slate-500 text-[#b09a88]">
+                  <span className="text-[11px] font-semibold dark:text-slate-400 text-[#8c6a47]">
                     {ws.tag}
                   </span>
                 </div>
-                <div className="w-10 h-10 rounded-xl dark:bg-slate-800 bg-white border dark:border-slate-700 border-[#e8dece] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl dark:bg-slate-800/80 bg-[#fbf9f6] border dark:border-slate-700/80 border-[#e8dece] flex items-center justify-center">
                   {ws.icon}
                 </div>
                 <h3 className="text-lg font-bold dark:text-white text-[#1c1611] tracking-tight">
@@ -458,7 +458,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href="/signup"
-              className="w-full sm:w-auto px-7 py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm rounded-xl transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-7 py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm rounded-xl transition-all shadow-sm hover:shadow hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-2"
             >
               Start for free
               <ArrowRight className="w-4 h-4" />

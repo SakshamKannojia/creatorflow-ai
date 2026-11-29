@@ -55,7 +55,7 @@ export default function Error({
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <button
               onClick={retry}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-px shadow-md shadow-amber-500/20"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-px shadow-sm"
               id="error-retry-btn"
             >
               <RefreshCw className="w-4 h-4" />

@@ -122,7 +122,6 @@ export default function InteractiveWorkflowSimulator() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b dark:border-slate-800 border-[#f0ebe2]">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs font-semibold uppercase tracking-wider dark:text-amber-400 text-amber-800">
               Interactive Workflow Engine
             </span>
@@ -146,7 +145,7 @@ export default function InteractiveWorkflowSimulator() {
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 activeScenarioIndex === i
-                  ? "dark:bg-amber-600 dark:text-white bg-[#1c1611] text-amber-200 font-semibold shadow-xs"
+                  ? "bg-amber-600 text-white font-semibold shadow-xs"
                   : "dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200 bg-[#f0ebe2] text-[#6b5744] hover:bg-[#e8dece] hover:text-[#1c1611]"
               }`}
             >

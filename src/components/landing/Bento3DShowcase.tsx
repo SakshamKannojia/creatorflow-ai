@@ -33,7 +33,7 @@ export default function Bento3DShowcase() {
                 <div className="w-10 h-10 rounded-xl bg-amber-600 flex items-center justify-center text-white shadow-sm">
                   <Dna className="w-5 h-5" />
                 </div>
-                <span className="text-[11px] font-medium px-2.5 py-1 rounded-full dark:bg-amber-950/50 dark:border-amber-800/50 dark:text-amber-300 bg-[#f5f0e8] border border-[#d8cdb8] text-[#6b4226]">
+                <span className="text-[11px] font-medium px-2.5 py-1 rounded-full dark:bg-slate-800/80 dark:border-slate-700/80 dark:text-slate-300 bg-[#f5efe6] border border-[#e8dece] text-[#6b5744]">
                   Adaptive Persona
                 </span>
               </div>
@@ -102,23 +102,23 @@ export default function Bento3DShowcase() {
                     onClick={() => setActiveHookIndex(i)}
                     className={`w-full p-3 text-left rounded-xl border transition-all ${
                       isActive
-                        ? "dark:bg-amber-950/40 dark:border-amber-700/50 bg-[#2a1a08] border-[#5c3d22]/30 text-white"
+                        ? "dark:bg-slate-800/90 dark:border-amber-500/50 dark:text-white bg-amber-50/90 border-amber-300 text-amber-950 shadow-xs"
                         : "dark:bg-slate-800/50 dark:border-slate-700/60 dark:hover:border-slate-600 bg-[#faf8f5] border-[#e8dece] hover:border-[#d4bea0] dark:text-slate-300 text-[#6b5744]"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className={`text-[11px] font-bold uppercase tracking-wide ${isActive ? "text-amber-300 dark:text-amber-300" : "dark:text-slate-400 text-[#9c836a]"}`}>
+                      <span className={`text-[11px] font-bold uppercase tracking-wide ${isActive ? "text-amber-700 dark:text-amber-300" : "dark:text-slate-400 text-[#9c836a]"}`}>
                         {h.type}
                       </span>
                       <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                         isActive
-                          ? "bg-emerald-900/60 text-emerald-400 border border-emerald-800/40"
+                          ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
                           : "dark:bg-slate-700 dark:text-slate-300 dark:border-slate-600 bg-[#f0ebe2] text-[#6b5744] border border-[#e8dece]"
                       }`}>
                         {h.score}% Retention
                       </span>
                     </div>
-                    <div className={`text-xs font-medium line-clamp-2 ${isActive ? "text-amber-100 dark:text-amber-100" : "dark:text-slate-200 text-[#1c1611]"}`}>
+                    <div className={`text-xs font-medium line-clamp-2 ${isActive ? "text-amber-950 dark:text-amber-100" : "dark:text-slate-200 text-[#1c1611]"}`}>
                       &quot;{h.text}&quot;
                     </div>
                   </button>

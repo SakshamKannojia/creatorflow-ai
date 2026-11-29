@@ -70,8 +70,8 @@ export default function GlobalError({
             border:none;
             transition:all .2s ease;
           }
-          .btn-primary{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,0.25)}
-          .btn-primary:hover{background:linear-gradient(135deg,#b45309,#d97706);transform:translateY(-1px)}
+          .btn-primary{background:#d97706;color:#fff;box-shadow:0 2px 8px rgba(217,119,6,0.25)}
+          .btn-primary:hover{background:#b45309;transform:translateY(-1px)}
           .btn-secondary{
             background:transparent;
             color:#94a3b8;
@@ -82,7 +82,13 @@ export default function GlobalError({
       </head>
       <body>
         <div className="card">
-          <div className="icon">⚠️</div>
+          <div className="icon" style={{display:'flex',justifyContent:'center',marginBottom:'1rem'}}>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
           <h1>Something went wrong</h1>
           <p>
             An unexpected error occurred. Our team has been notified and is

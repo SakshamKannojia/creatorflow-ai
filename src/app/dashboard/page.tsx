@@ -87,7 +87,7 @@ export default function DashboardPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b dark:border-slate-800/60 border-[#e8dece]">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-medium dark:text-amber-400 dark:bg-amber-500/10 dark:border-amber-500/20 text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-medium dark:text-slate-400 dark:bg-slate-800/80 dark:border-slate-700/60 text-[#6b5744] bg-[#f5efe6] border border-[#e8dece] px-2.5 py-0.5 rounded-full">
                 {currentDate}
               </span>
             </div>
@@ -265,10 +265,10 @@ export default function DashboardPage() {
         </div>
 
         {/* Content DNA Status Banner */}
-        <div className="rounded-2xl dark:bg-gradient-to-r dark:from-amber-950/30 dark:via-amber-950/10 dark:to-slate-900/60 dark:border-amber-600/20 bg-gradient-to-r from-amber-50 via-white to-amber-50/50 border border-amber-200 p-5 backdrop-blur-md shadow-sm">
+        <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-5 backdrop-blur-sm shadow-xs">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30 bg-amber-100 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
                 <Dna className="w-5 h-5" />
               </div>
               <div>
@@ -277,12 +277,11 @@ export default function DashboardPage() {
                     Content DNA Engine
                   </h3>
                   {dna ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                       Active Voice Profile
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
                       Not Calibrated Yet
                     </span>
                   )}
