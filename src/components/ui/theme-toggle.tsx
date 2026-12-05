@@ -23,10 +23,10 @@ export function ThemeToggle({
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
-        "relative inline-flex items-center gap-2 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500",
+        "relative inline-flex items-center gap-2 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500",
         variant === "compact"
-          ? "p-2 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/60 text-[#6b5744] hover:text-[#1c1611] hover:bg-[#f0ebe2]"
-          : "px-3 py-2 text-sm font-medium dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/60 text-[#6b5744] hover:text-[#1c1611] hover:bg-[#f0ebe2]",
+          ? "p-2 dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:bg-zinc-800/60 text-[#475569] hover:text-[#0f172a] hover:bg-[#f1f5f9]"
+          : "px-3 py-2 text-sm font-medium dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:bg-zinc-800/60 text-[#475569] hover:text-[#0f172a] hover:bg-[#f1f5f9]",
         className,
       )}
     >

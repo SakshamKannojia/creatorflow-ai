@@ -102,18 +102,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               className={cn(
                 "pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-2xl border backdrop-blur-md transition-all duration-200 animate-in fade-in slide-in-from-bottom-5",
                 toast.type === "success" &&
-                  "dark:bg-[#0F172A] dark:border-emerald-500/40 dark:text-slate-100 bg-white border-emerald-300 text-[#1c1611]",
+                  "dark:bg-[#121215] dark:border-violet-500/40 dark:text-zinc-100 bg-white border-violet-300 text-[#0f172a]",
                 toast.type === "error" &&
-                  "dark:bg-[#0F172A] dark:border-rose-500/40 dark:text-slate-100 bg-white border-rose-300 text-[#1c1611]",
+                  "dark:bg-[#121215] dark:border-rose-500/40 dark:text-zinc-100 bg-white border-rose-300 text-[#0f172a]",
                 toast.type === "warning" &&
-                  "dark:bg-[#0F172A] dark:border-amber-500/40 dark:text-slate-100 bg-white border-amber-300 text-[#1c1611]",
+                  "dark:bg-[#121215] dark:border-amber-500/40 dark:text-zinc-100 bg-white border-amber-300 text-[#0f172a]",
                 toast.type === "info" &&
-                  "dark:bg-[#0F172A] dark:border-slate-800 dark:text-slate-100 bg-white border-[#e8dece] text-[#1c1611]",
+                  "dark:bg-[#121215] dark:border-zinc-800 dark:text-zinc-100 bg-white border-[#e2e8f0] text-[#0f172a]",
               )}
             >
               <div className="shrink-0 mt-0.5">
                 {toast.type === "success" && (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
+                  <CheckCircle2 className="w-5 h-5 text-violet-600 dark:text-violet-400" />
                 )}
                 {toast.type === "error" && (
                   <AlertCircle className="w-5 h-5 text-rose-500 dark:text-rose-400" />
@@ -122,22 +122,22 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                 )}
                 {toast.type === "info" && (
-                  <Info className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <Info className="w-5 h-5 text-violet-600 dark:text-violet-400" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold dark:text-white text-[#1c1611]">
+                <div className="text-sm font-semibold dark:text-white text-[#0f172a]">
                   {toast.title}
                 </div>
                 {toast.description && (
-                  <div className="text-xs dark:text-slate-400 text-[#6b5744] mt-1 break-words">
+                  <div className="text-xs dark:text-zinc-400 text-[#475569] mt-1 break-words">
                     {toast.description}
                   </div>
                 )}
               </div>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="shrink-0 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800 text-[#8c6a47] hover:text-[#1c1611] p-1 transition-colors rounded-lg hover:bg-[#f5efe6]"
+                className="shrink-0 dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:bg-zinc-800 text-[#64748b] hover:text-[#0f172a] p-1 transition-colors rounded-lg hover:bg-[#f1f5f9]"
                 aria-label="Close notification"
               >
                 <X className="w-4 h-4" />

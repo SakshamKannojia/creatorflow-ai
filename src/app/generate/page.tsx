@@ -287,25 +287,25 @@ function GeneratorContent() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="pb-3 border-b dark:border-slate-800/80 border-[#e8dece]">
+      <div className="pb-3 border-b dark:border-zinc-800/80 border-[#e2e8f0]">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611] flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-600/20">
+            <h1 className="text-2xl font-bold tracking-tight dark:text-white text-[#0f172a] flex items-center gap-2">
+              <div className="w-8 h-8 rounded-xl bg-violet-600 flex items-center justify-center text-white shadow-sm shadow-violet-600/20">
                 <Wand2 className="w-4 h-4" />
               </div>
-              AI Content Generator
+              Draft Studio
             </h1>
-            <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1">
-              Create high-retention captions, viral reel blueprints, and post
-              concepts tailored to your voice.
+            <p className="text-xs dark:text-zinc-400 text-[#475569] mt-1">
+              Turn a rough idea into a caption, reel script, or thread in your
+              own words.
             </p>
           </div>
 
           {dna && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl dark:bg-amber-950/30 dark:border-amber-600/30 bg-amber-50 border border-amber-200 text-xs">
-              <Dna className="w-4 h-4 dark:text-amber-400 text-amber-600" />
-              <span className="dark:text-slate-300 text-[#6b5744] text-[11px]">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl dark:bg-violet-950/30 dark:border-violet-600/30 bg-violet-50 border border-violet-200 text-xs">
+              <Dna className="w-4 h-4 dark:text-violet-400 text-violet-600" />
+              <span className="dark:text-zinc-300 text-[#475569] text-[11px]">
                 DNA: <strong>{dna.tone}</strong>
               </span>
               <label className="flex items-center gap-1.5 ml-2 cursor-pointer">
@@ -313,9 +313,9 @@ function GeneratorContent() {
                   type="checkbox"
                   checked={useDna}
                   onChange={(e) => setUseDna(e.target.checked)}
-                  className="rounded dark:border-slate-700 dark:text-amber-600 dark:focus:ring-amber-500 border-[#d8cdb8] text-amber-600 focus:ring-amber-500/50 w-3.5 h-3.5"
+                  className="rounded dark:border-zinc-700 dark:text-violet-600 dark:focus:ring-violet-500 border-[#cbd5e1] text-violet-600 focus:ring-violet-500/50 w-3.5 h-3.5"
                 />
-                <span className="text-[11px] dark:text-amber-300 text-amber-700 font-medium">
+                <span className="text-[11px] dark:text-violet-300 text-violet-700 font-medium">
                   Use Voice
                 </span>
               </label>
@@ -327,12 +327,12 @@ function GeneratorContent() {
       {/* Main Grid: Left Controls / Right Output */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Generator Form (5 Cols) */}
-        <div className="lg:col-span-5 rounded-2xl dark:bg-[#0F172A]/80 dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-5 shadow-sm">
+        <div className="lg:col-span-5 rounded-2xl dark:bg-[#121215]/80 dark:border-zinc-800 bg-white border border-[#e2e8f0] p-5 space-y-5 shadow-sm">
           {/* 1. Topic */}
           <div>
             <Textarea
               label="Topic, Product, or Story Idea"
-              placeholder="e.g. 5 AI workflows that save creators 15 hours every week..."
+              placeholder="e.g. What I wish I knew before filming my first 20 videos..."
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               rows={3}
@@ -342,7 +342,7 @@ function GeneratorContent() {
 
           {/* 2. Platform Selector */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium dark:text-slate-300 text-[#6b5744]">
+            <label className="block text-xs font-medium dark:text-zinc-300 text-[#475569]">
               Target Platform
             </label>
             <div className="grid grid-cols-4 gap-1.5">
@@ -355,8 +355,8 @@ function GeneratorContent() {
                     onClick={() => setPlatform(p)}
                     className={`py-2 px-2 rounded-xl text-xs font-medium border text-center transition-all ${
                       isSelected
-                        ? "dark:bg-amber-600/20 dark:border-amber-500 dark:text-white bg-amber-100/90 border-amber-500 text-amber-900 font-semibold shadow-sm"
-                        : "dark:bg-slate-900/60 dark:border-slate-800 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/40 bg-[#f5efe6] border border-[#e8dece] text-[#6b5744] hover:text-[#1c1611] hover:bg-[#ede5d8]"
+                        ? "dark:bg-violet-600/20 dark:border-violet-500 dark:text-white bg-violet-100/90 border-violet-500 text-violet-900 font-semibold shadow-sm"
+                        : "dark:bg-zinc-900/60 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:bg-zinc-800/40 bg-[#f1f5f9] border border-[#e2e8f0] text-[#475569] hover:text-[#0f172a] hover:bg-[#e2e8f0]"
                     }`}
                   >
                     {p}
@@ -368,7 +368,7 @@ function GeneratorContent() {
 
           {/* 3. Content Type */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium dark:text-slate-300 text-[#6b5744]">
+            <label className="block text-xs font-medium dark:text-zinc-300 text-[#475569]">
               Content Type
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
@@ -381,8 +381,8 @@ function GeneratorContent() {
                     onClick={() => setContentType(t)}
                     className={`py-2 px-2 rounded-xl text-xs font-medium border text-center truncate transition-all ${
                       isSelected
-                        ? "dark:bg-amber-600/20 dark:border-amber-500 dark:text-white bg-amber-100/90 border-amber-500 text-amber-900 font-semibold shadow-sm"
-                        : "dark:bg-slate-900/60 dark:border-slate-800 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/40 bg-[#f5efe6] border border-[#e8dece] text-[#6b5744] hover:text-[#1c1611] hover:bg-[#ede5d8]"
+                        ? "dark:bg-violet-600/20 dark:border-violet-500 dark:text-white bg-violet-100/90 border-violet-500 text-violet-900 font-semibold shadow-sm"
+                        : "dark:bg-zinc-900/60 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:bg-zinc-800/40 bg-[#f1f5f9] border border-[#e2e8f0] text-[#475569] hover:text-[#0f172a] hover:bg-[#e2e8f0]"
                     }`}
                   >
                     {t}
@@ -394,14 +394,14 @@ function GeneratorContent() {
 
           {/* Reel Specific Options */}
           {contentType === "Reel Script" && (
-            <div className="p-3.5 rounded-xl dark:bg-amber-950/20 dark:border-amber-500/20 bg-amber-50/70 border border-amber-200 space-y-3">
-              <div className="flex items-center gap-1.5 text-xs font-bold dark:text-amber-400 text-amber-700 uppercase tracking-wider">
+            <div className="p-3.5 rounded-xl dark:bg-violet-950/20 dark:border-violet-500/20 bg-violet-50/70 border border-violet-200 space-y-3">
+              <div className="flex items-center gap-1.5 text-xs font-bold dark:text-violet-400 text-violet-700 uppercase tracking-wider">
                 <Video className="w-3.5 h-3.5" />
-                <span>Reel Script Blueprint Specs</span>
+                <span>Reel Breakdown Settings</span>
               </div>
 
               <div>
-                <label className="text-[11px] dark:text-slate-400 text-[#8c6a47] block mb-1">
+                <label className="text-[11px] dark:text-zinc-400 text-[#64748b] block mb-1">
                   Target Duration
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -412,8 +412,8 @@ function GeneratorContent() {
                       onClick={() => setReelDuration(d)}
                       className={`py-1.5 text-[11px] rounded-lg border font-medium ${
                         reelDuration === d
-                          ? "dark:bg-amber-600/30 dark:border-amber-500 dark:text-white bg-amber-200/90 border-amber-600 text-amber-950 font-semibold"
-                          : "dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400 bg-white border border-[#d8cdb8] text-[#6b5744] hover:text-[#1c1611]"
+                          ? "dark:bg-violet-600/30 dark:border-violet-500 dark:text-white bg-violet-200/90 border-violet-600 text-violet-950 font-semibold"
+                          : "dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 bg-white border border-[#cbd5e1] text-[#475569] hover:text-[#0f172a]"
                       }`}
                     >
                       {d}
@@ -423,7 +423,7 @@ function GeneratorContent() {
               </div>
 
               <div>
-                <label className="text-[11px] dark:text-slate-400 text-[#8c6a47] block mb-1">
+                <label className="text-[11px] dark:text-zinc-400 text-[#64748b] block mb-1">
                   Production Format
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
@@ -434,8 +434,8 @@ function GeneratorContent() {
                       onClick={() => setReelFormat(f)}
                       className={`py-1.5 text-[11px] rounded-lg border font-medium truncate ${
                         reelFormat === f
-                          ? "dark:bg-amber-600/30 dark:border-amber-500 dark:text-white bg-amber-200/90 border-amber-600 text-amber-950 font-semibold"
-                          : "dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400 bg-white border border-[#d8cdb8] text-[#6b5744] hover:text-[#1c1611]"
+                          ? "dark:bg-violet-600/30 dark:border-violet-500 dark:text-white bg-violet-200/90 border-violet-600 text-violet-950 font-semibold"
+                          : "dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 bg-white border border-[#cbd5e1] text-[#475569] hover:text-[#0f172a]"
                       }`}
                     >
                       {f}
@@ -449,19 +449,19 @@ function GeneratorContent() {
           {/* 4. Tone & Language */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium dark:text-slate-300 text-[#6b5744]">
+              <label className="block text-xs font-medium dark:text-zinc-300 text-[#475569]">
                 Tone
               </label>
               <select
                 value={tone}
                 onChange={(e) => setTone(e.target.value as Tone)}
-                className="w-full rounded-xl dark:bg-slate-900/80 dark:border-slate-800 dark:text-slate-100 bg-white border border-[#d8cdb8] text-[#1c1611] px-3 py-2 text-xs focus:outline-none focus:border-amber-600 transition-colors"
+                className="w-full rounded-xl dark:bg-zinc-900/80 dark:border-zinc-800 dark:text-zinc-100 bg-white border border-[#cbd5e1] text-[#0f172a] px-3 py-2 text-xs focus:outline-none focus:border-violet-600 transition-colors"
               >
                 {TONES.map((t) => (
                   <option
                     key={t}
                     value={t}
-                    className="dark:bg-slate-900 bg-white text-[#1c1611] dark:text-white"
+                    className="dark:bg-zinc-900 bg-white text-[#0f172a] dark:text-white"
                   >
                     {t}
                   </option>
@@ -470,19 +470,19 @@ function GeneratorContent() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium dark:text-slate-300 text-[#6b5744]">
+              <label className="block text-xs font-medium dark:text-zinc-300 text-[#475569]">
                 Language
               </label>
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as Language)}
-                className="w-full rounded-xl dark:bg-slate-900/80 dark:border-slate-800 dark:text-slate-100 bg-white border border-[#d8cdb8] text-[#1c1611] px-3 py-2 text-xs focus:outline-none focus:border-amber-600 transition-colors"
+                className="w-full rounded-xl dark:bg-zinc-900/80 dark:border-zinc-800 dark:text-zinc-100 bg-white border border-[#cbd5e1] text-[#0f172a] px-3 py-2 text-xs focus:outline-none focus:border-violet-600 transition-colors"
               >
                 {LANGUAGES.map((l) => (
                   <option
                     key={l}
                     value={l}
-                    className="dark:bg-slate-900 bg-white text-[#1c1611] dark:text-white"
+                    className="dark:bg-zinc-900 bg-white text-[#0f172a] dark:text-white"
                   >
                     {l}
                   </option>
@@ -494,7 +494,7 @@ function GeneratorContent() {
           {/* 5. Length & CTA */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium dark:text-slate-300 text-[#6b5744]">
+              <label className="block text-xs font-medium dark:text-zinc-300 text-[#475569]">
                 Length
               </label>
               <div className="grid grid-cols-3 gap-1">
@@ -505,8 +505,8 @@ function GeneratorContent() {
                     onClick={() => setLength(len)}
                     className={`py-1.5 text-xs rounded-lg border font-medium ${
                       length === len
-                        ? "dark:bg-amber-600/30 dark:border-amber-500 dark:text-white bg-amber-200/90 border-amber-600 text-amber-950 font-semibold"
-                        : "dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400 bg-[#f5efe6] border border-[#e8dece] text-[#6b5744] hover:text-[#1c1611]"
+                        ? "dark:bg-violet-600/30 dark:border-violet-500 dark:text-white bg-violet-200/90 border-violet-600 text-violet-950 font-semibold"
+                        : "dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 bg-[#f1f5f9] border border-[#e2e8f0] text-[#475569] hover:text-[#0f172a]"
                     }`}
                   >
                     {len}
@@ -516,7 +516,7 @@ function GeneratorContent() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium dark:text-slate-300 text-[#6b5744]">
+              <label className="block text-xs font-medium dark:text-zinc-300 text-[#475569]">
                 CTA Preference
               </label>
               <div className="grid grid-cols-3 gap-1">
@@ -527,8 +527,8 @@ function GeneratorContent() {
                     onClick={() => setCta(c)}
                     className={`py-1.5 text-xs rounded-lg border font-medium ${
                       cta === c
-                        ? "dark:bg-amber-600/30 dark:border-amber-500 dark:text-white bg-amber-200/90 border-amber-600 text-amber-950 font-semibold"
-                        : "dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400 bg-[#f5efe6] border border-[#e8dece] text-[#6b5744] hover:text-[#1c1611]"
+                        ? "dark:bg-violet-600/30 dark:border-violet-500 dark:text-white bg-violet-200/90 border-violet-600 text-violet-950 font-semibold"
+                        : "dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 bg-[#f1f5f9] border border-[#e2e8f0] text-[#475569] hover:text-[#0f172a]"
                     }`}
                   >
                     {c}
@@ -549,7 +549,7 @@ function GeneratorContent() {
 
             <Input
               label="Keywords (Optional, comma-separated)"
-              placeholder="e.g. AI tools, productivity, time management"
+              placeholder="e.g. storytelling, filming, weekly habits"
               value={keywords}
               onChange={(e) => setKeywords(e.target.value)}
             />
@@ -573,14 +573,14 @@ function GeneratorContent() {
         <div className="lg:col-span-7 space-y-4">
           {!output && !isGenerating && (
             /* Empty State */
-            <div className="rounded-2xl dark:bg-[#0F172A]/50 dark:border-slate-800 bg-[#fbf9f6] border border-dashed border-[#e8dece] p-12 text-center flex flex-col items-center justify-center min-h-[460px]">
-              <div className="w-14 h-14 rounded-2xl dark:bg-amber-950/60 dark:border-amber-500/30 bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-3 shadow-lg shadow-amber-600/10">
+            <div className="rounded-2xl dark:bg-[#121215]/50 dark:border-zinc-800 bg-[#f8fafc] border border-dashed border-[#e2e8f0] p-12 text-center flex flex-col items-center justify-center min-h-[460px]">
+              <div className="w-14 h-14 rounded-2xl dark:bg-violet-950/60 dark:border-violet-500/30 bg-violet-100 border border-violet-200 flex items-center justify-center text-violet-600 dark:text-violet-400 mb-3 shadow-lg shadow-violet-600/10">
                 <Sparkles className="w-7 h-7" />
               </div>
-              <h3 className="text-base font-semibold dark:text-white text-[#1c1611]">
-                Content Engine Ready
+              <h3 className="text-base font-semibold dark:text-white text-[#0f172a]">
+                Ready to write
               </h3>
-              <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1.5 max-w-sm">
+              <p className="text-xs dark:text-zinc-400 text-[#475569] mt-1.5 max-w-sm">
                 Enter your topic, select your platform, and CreatorFlow will
                 generate an optimized hook, body, and CTA.
               </p>
@@ -589,34 +589,34 @@ function GeneratorContent() {
 
           {isGenerating && (
             /* Shimmer Loading State */
-            <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-6 space-y-5 animate-pulse min-h-[460px] shadow-sm">
-              <div className="flex items-center justify-between pb-3 border-b dark:border-slate-800 border-[#f0ebe2]">
-                <div className="h-6 dark:bg-slate-800 bg-[#e8dece] rounded-md w-1/3" />
-                <div className="h-6 dark:bg-slate-800 bg-[#e8dece] rounded-full w-24" />
+            <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-6 space-y-5 animate-pulse min-h-[460px] shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b dark:border-zinc-800 border-[#f1f5f9]">
+                <div className="h-6 dark:bg-zinc-800 bg-[#e2e8f0] rounded-md w-1/3" />
+                <div className="h-6 dark:bg-zinc-800 bg-[#e2e8f0] rounded-full w-24" />
               </div>
-              <div className="h-16 dark:bg-amber-950/30 dark:border-amber-500/20 bg-amber-50 border border-amber-200 rounded-xl" />
+              <div className="h-16 dark:bg-violet-950/30 dark:border-violet-500/20 bg-violet-50 border border-violet-200 rounded-xl" />
               <div className="space-y-3">
-                <div className="h-4 dark:bg-slate-800 bg-[#e8dece] rounded w-full" />
-                <div className="h-4 dark:bg-slate-800 bg-[#e8dece] rounded w-5/6" />
-                <div className="h-4 dark:bg-slate-800 bg-[#e8dece] rounded w-4/6" />
-                <div className="h-4 dark:bg-slate-800 bg-[#e8dece] rounded w-full" />
+                <div className="h-4 dark:bg-zinc-800 bg-[#e2e8f0] rounded w-full" />
+                <div className="h-4 dark:bg-zinc-800 bg-[#e2e8f0] rounded w-5/6" />
+                <div className="h-4 dark:bg-zinc-800 bg-[#e2e8f0] rounded w-4/6" />
+                <div className="h-4 dark:bg-zinc-800 bg-[#e2e8f0] rounded w-full" />
               </div>
-              <div className="h-12 dark:bg-slate-800/60 bg-[#e8dece] rounded-xl" />
+              <div className="h-12 dark:bg-zinc-800/60 bg-[#e2e8f0] rounded-xl" />
             </div>
           )}
 
           {output && !isGenerating && (
             /* Result Card */
-            <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-6 space-y-6 shadow-md">
+            <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-6 space-y-6 shadow-md">
               {/* Output Actions Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b dark:border-slate-800 border-[#f0ebe2]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b dark:border-zinc-800 border-[#f1f5f9]">
                 <div className="flex items-center gap-2">
                   <Badge variant="platform" platform={platform}>
                     {platform}
                   </Badge>
                   <Badge variant="secondary">{contentType}</Badge>
                   {isSaved && (
-                    <span className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                    <span className="flex items-center gap-1 text-[11px] text-violet-600 dark:text-violet-400 font-medium">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Saved
                     </span>
@@ -632,7 +632,7 @@ function GeneratorContent() {
                     title="Copy full content"
                   >
                     {copied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <Check className="w-3.5 h-3.5 text-violet-500" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -694,7 +694,7 @@ function GeneratorContent() {
                   onChange={(e) => setEditedTitle(e.target.value)}
                 />
               ) : (
-                <h2 className="text-lg font-bold dark:text-white text-[#1c1611] tracking-tight">
+                <h2 className="text-lg font-bold dark:text-white text-[#0f172a] tracking-tight">
                   {editedTitle}
                 </h2>
               )}
@@ -713,34 +713,34 @@ function GeneratorContent() {
                 /* Standard Post / Caption / Carousel View */
                 <div className="space-y-4">
                   {/* Hook */}
-                  <div className="rounded-xl dark:bg-gradient-to-r dark:from-amber-950/40 dark:to-slate-900 dark:border-amber-500/30 bg-amber-50/90 border border-amber-200 p-4">
-                    <span className="text-[10px] font-bold dark:text-amber-400 text-amber-700 uppercase tracking-wider block mb-1">
+                  <div className="rounded-xl dark:bg-violet-950/25 dark:border-violet-500/30 bg-violet-50/90 border border-violet-200 p-4">
+                    <span className="text-[10px] font-bold dark:text-violet-400 text-violet-700 uppercase tracking-wider block mb-1">
                       Hook (Scroll Stopper)
                     </span>
                     {isEditing ? (
                       <textarea
                         value={editedHook}
                         onChange={(e) => setEditedHook(e.target.value)}
-                        className="w-full dark:bg-slate-900 dark:border-amber-500/50 dark:text-white bg-white border border-[#d8cdb8] text-[#1c1611] rounded-lg p-2 text-xs focus:outline-none focus:border-amber-600"
+                        className="w-full dark:bg-zinc-900 dark:border-violet-500/50 dark:text-white bg-white border border-[#cbd5e1] text-[#0f172a] rounded-lg p-2 text-xs focus:outline-none focus:border-violet-600"
                         rows={2}
                       />
                     ) : (
-                      <p className="text-xs sm:text-sm font-semibold dark:text-white text-[#1c1611] leading-relaxed">
+                      <p className="text-xs sm:text-sm font-semibold dark:text-white text-[#0f172a] leading-relaxed">
                         &ldquo;{editedHook}&rdquo;
                       </p>
                     )}
                   </div>
 
                   {/* Main Body */}
-                  <div className="rounded-xl dark:bg-slate-900/60 dark:border-slate-800 dark:text-slate-200 bg-[#faf8f5] border border-[#e8dece] text-[#1c1611] p-4">
-                    <span className="text-[10px] font-bold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block mb-2">
+                  <div className="rounded-xl dark:bg-zinc-900/60 dark:border-zinc-800 dark:text-zinc-200 bg-[#fafafc] border border-[#e2e8f0] text-[#0f172a] p-4">
+                    <span className="text-[10px] font-bold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider block mb-2">
                       Main Content
                     </span>
                     {isEditing ? (
                       <textarea
                         value={editedContent}
                         onChange={(e) => setEditedContent(e.target.value)}
-                        className="w-full dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 bg-white border border-[#d8cdb8] text-[#1c1611] rounded-lg p-3 text-xs focus:outline-none focus:border-amber-600"
+                        className="w-full dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100 bg-white border border-[#cbd5e1] text-[#0f172a] rounded-lg p-3 text-xs focus:outline-none focus:border-violet-600"
                         rows={8}
                       />
                     ) : (
@@ -752,18 +752,18 @@ function GeneratorContent() {
 
                   {/* CTA */}
                   {editedCta && (
-                    <div className="rounded-xl dark:bg-slate-900/60 dark:border-slate-800 bg-[#faf8f5] border border-[#e8dece] p-3.5">
-                      <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
+                    <div className="rounded-xl dark:bg-zinc-900/60 dark:border-zinc-800 bg-[#fafafc] border border-[#e2e8f0] p-3.5">
+                      <span className="text-[10px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider block mb-1">
                         Call to Action (CTA)
                       </span>
                       {isEditing ? (
                         <input
                           value={editedCta}
                           onChange={(e) => setEditedCta(e.target.value)}
-                          className="w-full dark:bg-slate-900 dark:border-slate-700 dark:text-white bg-white border border-[#d8cdb8] text-[#1c1611] rounded-lg p-2 text-xs focus:outline-none focus:border-amber-600"
+                          className="w-full dark:bg-zinc-900 dark:border-zinc-700 dark:text-white bg-white border border-[#cbd5e1] text-[#0f172a] rounded-lg p-2 text-xs focus:outline-none focus:border-violet-600"
                         />
                       ) : (
-                        <p className="text-xs sm:text-sm dark:text-slate-200 text-[#1c1611] font-medium">
+                        <p className="text-xs sm:text-sm dark:text-zinc-200 text-[#0f172a] font-medium">
                           {editedCta}
                         </p>
                       )}
@@ -773,13 +773,13 @@ function GeneratorContent() {
                   {/* Hashtags */}
                   {editedHashtags.length > 0 && (
                     <div className="pt-2 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10px] font-bold dark:text-slate-500 text-[#8c6a47] uppercase tracking-wider mr-1">
+                      <span className="text-[10px] font-bold dark:text-zinc-500 text-[#64748b] uppercase tracking-wider mr-1">
                         Tags:
                       </span>
                       {editedHashtags.map((tag, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-md dark:bg-slate-800 dark:border-slate-700 dark:text-amber-300 bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium"
+                          className="px-2 py-0.5 rounded-md dark:bg-zinc-800 dark:border-zinc-700 dark:text-violet-300 bg-violet-50 border border-violet-200 text-violet-800 text-[11px] font-medium"
                         >
                           {tag}
                         </span>
@@ -790,8 +790,8 @@ function GeneratorContent() {
               )}
 
               {/* Bottom Save Actions Drawer */}
-              <div className="pt-4 border-t dark:border-slate-800/80 border-[#e8dece] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs dark:text-slate-400 text-[#6b5744]">
+              <div className="pt-4 border-t dark:border-zinc-800/80 border-[#e2e8f0] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs dark:text-zinc-400 text-[#475569]">
                   Ready to store or plan for publishing?
                 </span>
                 <div className="flex items-center gap-2">
@@ -837,7 +837,7 @@ export default function GeneratePage() {
     <AppLayout>
       <Suspense
         fallback={
-          <div className="p-8 text-center text-slate-400">
+          <div className="p-8 text-center text-zinc-400">
             Loading Generator...
           </div>
         }

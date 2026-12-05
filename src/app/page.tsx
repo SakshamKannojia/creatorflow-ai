@@ -11,24 +11,27 @@ import {
   Menu,
   X,
   ChevronDown,
-  Cpu,
-  Clock,
-  Video,
-  Dna,
-  Share2,
+  Feather,
 } from "lucide-react";
 
-import Hero3DStudio from "@/components/landing/Hero3DStudio";
+import { HeroStudioVisual } from "@/components/landing/StudioVisuals";
 import InteractiveWorkflowSimulator from "@/components/landing/InteractiveWorkflowSimulator";
 import Bento3DShowcase from "@/components/landing/Bento3DShowcase";
+import {
+  ScrollProgressBar,
+  ScrollScaleSection,
+  MaskedReveal,
+  ScrollParallaxGlow,
+  ScrollDrawnWave,
+} from "@/components/landing/ScrollMotion";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "@/components/ui/logo";
 
 const ROTATING_WORDS = [
-  "content operations.",
-  "video retention.",
-  "script blueprints.",
-  "creative pipelines.",
+  "on camera.",
+  "in your voice.",
+  "without the friction.",
+  "every single week.",
 ];
 
 export default function Home() {
@@ -55,96 +58,63 @@ export default function Home() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen dark:bg-[#090d16] bg-[#faf8f5] flex items-center justify-center">
-        <div className="w-5 h-5 border-[1.5px] border-amber-200 border-t-amber-600 rounded-full animate-spin" />
+      <div className="min-h-screen dark:bg-[#09090b] bg-[#fafafc] flex items-center justify-center">
+        <div className="w-5 h-5 border-[1.5px] border-violet-200 border-t-violet-600 rounded-full animate-spin" />
       </div>
     );
   }
 
   const faqs = [
     {
-      q: "How does CreatorFlow's Content DNA differ from generic AI copywriters?",
-      a: "Generic AI chatbots output repetitive, robotic copy identical across every user. CreatorFlow's Content DNA extracts your exact sentence cadence, vocabulary rules, banned clichés, and storytelling structure — ensuring every generated script sounds indistinguishable from your own writing.",
+      q: "Why doesn't this sound like generic chatbots?",
+      a: "CreatorFlow learns your sentence length, phrasing, and words you never say — so drafts sound like your own notes instead of stiff templates.",
     },
     {
-      q: "Can I export directly into my production and editing workflows?",
-      a: "Yes. Export scripts, visual blueprints, and shot lists directly to Notion, Markdown, Google Docs, or copy them formatted with one click for recording and teleprompter apps.",
+      q: "Which video formats does it work best for?",
+      a: "Instagram Reels, Carousels, YouTube Shorts, and Longform outlines, complete with simple cutaway reminders.",
     },
     {
-      q: "What video formats are supported?",
-      a: "CreatorFlow is built for Instagram and YouTube: Reels, Carousels, Shorts, and Longform blueprints with B-roll cues and chapter breakdowns.",
-    },
-    {
-      q: "How does the hook engine structure opening lines?",
-      a: "It formats your opening 0–3 seconds using proven retention structures: curiosity gaps, contrarian statements, and pattern interrupts — all tailored to video delivery.",
-    },
-    {
-      q: "Is there a free tier?",
-      a: "Yes. Sign up and start generating right away, no credit card needed. You get instant access to the Script Generator, Content DNA calibration, and production pipeline.",
-    },
-  ];
-
-  const workflowSteps = [
-    {
-      step: "01",
-      title: "Calibrate Your Content DNA",
-      desc: "Tell CreatorFlow how you write — your sentence cadence, the words you avoid, your storytelling rhythm. Once it knows your style, every script sounds like you, not a bot.",
-      icon: <Dna className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-      tag: "Voice Alignment",
-    },
-    {
-      step: "02",
-      title: "Generate Scripts & Shot Plans",
-      desc: "Drop in your idea and get back a complete script with a strong opening hook, natural pacing cues, and a camera plan you can actually shoot from.",
-      icon: <Video className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-      tag: "Production Blueprint",
-    },
-    {
-      step: "03",
-      title: "Record, Export, and Move On",
-      desc: "Read your script with the built-in teleprompter and send everything — script, shot list, calendar slot — straight to Notion or Docs when you're done.",
-      icon: <Share2 className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
-      tag: "Frictionless Delivery",
+      q: "Can I start for free?",
+      a: "Yes. Create a free workspace right away, set up your voice profile, and start drafting with no credit card needed.",
     },
   ];
 
   return (
-    <div className="min-h-screen dark:bg-[#0d1117] dark:text-[#e2e8f0] bg-[#faf8f5] text-[#1c1611] font-sans selection:bg-amber-200 selection:text-amber-900 dark:selection:bg-amber-950 dark:selection:text-amber-200 overflow-x-hidden transition-colors duration-200">
+    <div className="min-h-screen dark:bg-[#09090b] dark:text-zinc-100 bg-[#fafafc] text-[#0f172a] font-sans selection:bg-violet-200 selection:text-violet-950 dark:selection:bg-violet-950 dark:selection:text-violet-200 overflow-x-hidden transition-colors duration-200">
+      <ScrollProgressBar />
+
       {/* ── NAV ── */}
-      <nav
+      <motion.nav
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
           scrolled
-            ? "dark:bg-[#0d1117]/95 dark:border-slate-800/80 dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)] bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#e8dece] shadow-[0_1px_10px_rgba(162,100,40,0.06)]"
-            : "dark:bg-[#0d1117]/80 bg-[#faf8f5]/80 backdrop-blur-sm"
+            ? "dark:bg-[#09090b]/90 dark:border-zinc-800/80 dark:shadow-[0_4px_24px_rgba(0,0,0,0.65)] bg-[#fafafc]/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_10px_rgba(15,23,42,0.05)]"
+            : "dark:bg-[#09090b]/70 bg-[#fafafc]/80 backdrop-blur-sm"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 h-15 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="group">
             <Logo size={32} textSize="base" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-7 text-sm font-medium dark:text-slate-400 text-[#6b5744]">
+          <div className="hidden md:flex items-center gap-7 text-sm font-medium dark:text-zinc-400 text-[#475569]">
             <a
               href="#simulator"
-              className="dark:hover:text-amber-400 hover:text-amber-700 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-700 transition-colors"
             >
-              Simulator
+              Walkthrough
             </a>
             <a
               href="#features"
-              className="dark:hover:text-amber-400 hover:text-amber-700 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-700 transition-colors"
             >
               Features
             </a>
             <a
-              href="#workflow"
-              className="dark:hover:text-amber-400 hover:text-amber-700 transition-colors"
-            >
-              How It Works
-            </a>
-            <a
               href="#faq"
-              className="dark:hover:text-amber-400 hover:text-amber-700 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-700 transition-colors"
             >
               FAQ
             </a>
@@ -154,13 +124,13 @@ export default function Home() {
             <ThemeToggle />
             <Link
               href="/login"
-              className="text-sm font-medium dark:text-slate-300 dark:hover:text-white text-[#6b5744] hover:text-[#1c1611] transition-colors px-3 py-1.5"
+              className="text-sm font-medium dark:text-zinc-300 dark:hover:text-white text-[#475569] hover:text-[#0f172a] transition-colors px-3 py-1.5"
             >
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-amber-600 hover:bg-amber-700 text-white transition-all shadow-md shadow-amber-600/20 hover:shadow-lg hover:shadow-amber-600/30 hover:-translate-y-0.5 active:translate-y-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-violet-600 hover:bg-violet-500 text-white transition-all shadow-md shadow-violet-600/20 hover:shadow-[0_0_24px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 active:translate-y-0"
             >
               Get started free
               <ArrowRight className="w-3.5 h-3.5" />
@@ -170,9 +140,10 @@ export default function Home() {
           <div className="md:hidden flex items-center gap-2">
             <ThemeToggle />
             <button
-              className="dark:text-slate-300 text-[#6b5744] p-1.5 rounded-lg border dark:border-slate-800 border-[#e8dece]"
+              className="dark:text-zinc-300 text-[#475569] p-1.5 rounded-lg border dark:border-zinc-800 border-[#e2e8f0] cursor-pointer"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -189,48 +160,42 @@ export default function Home() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden dark:border-slate-800 dark:bg-[#0d1117] border-t border-[#e8dece] bg-[#faf8f5] px-6 py-5 shadow-lg"
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="md:hidden dark:border-zinc-800 dark:bg-[#09090b] border-t border-[#e2e8f0] bg-[#fafafc] px-6 py-5 shadow-lg overflow-hidden"
             >
-              <div className="flex flex-col gap-2.5 text-sm dark:text-slate-300 text-[#6b5744] font-medium">
+              <div className="flex flex-col gap-2.5 text-sm dark:text-zinc-300 text-[#475569] font-medium">
                 <a
                   href="#simulator"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-1 dark:hover:text-amber-400 hover:text-amber-700"
+                  className="py-1 dark:hover:text-violet-400 hover:text-violet-700"
                 >
-                  Simulator
+                  Walkthrough
                 </a>
                 <a
                   href="#features"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-1 dark:hover:text-amber-400 hover:text-amber-700"
+                  className="py-1 dark:hover:text-violet-400 hover:text-violet-700"
                 >
                   Features
                 </a>
                 <a
-                  href="#workflow"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1 dark:hover:text-amber-400 hover:text-amber-700"
-                >
-                  How It Works
-                </a>
-                <a
                   href="#faq"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-1 dark:hover:text-amber-400 hover:text-amber-700"
+                  className="py-1 dark:hover:text-violet-400 hover:text-violet-700"
                 >
                   FAQ
                 </a>
               </div>
-              <div className="pt-4 dark:border-slate-800 border-t border-[#e8dece] flex flex-col gap-2.5 mt-3">
+              <div className="pt-4 dark:border-zinc-800 border-t border-[#e2e8f0] flex flex-col gap-2.5 mt-3">
                 <Link
                   href="/login"
-                  className="w-full text-center py-2.5 rounded-xl dark:border-slate-700 dark:text-slate-200 dark:bg-slate-800/80 border border-[#e8dece] text-[#6b5744] text-sm font-semibold bg-white"
+                  className="w-full text-center py-2.5 rounded-xl dark:border-zinc-800 dark:text-zinc-200 dark:bg-[#121215] border border-[#e2e8f0] text-[#475569] text-sm font-semibold bg-white"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/signup"
-                  className="w-full text-center py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold"
+                  className="w-full text-center py-2.5 rounded-xl bg-violet-600 text-white text-sm font-semibold"
                 >
                   Get started free
                 </Link>
@@ -238,23 +203,27 @@ export default function Home() {
             </motion.div>
           )}
         </AnimatePresence>
-      </nav>
+      </motion.nav>
 
       {/* ── HERO ── */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 px-6 overflow-hidden dark:bg-[#0d1117]">
-        <div className="max-w-4xl mx-auto text-center space-y-7 relative z-10">
-          {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.03em] dark:text-white text-[#1c1611] leading-[1.08]">
-            Standardize your
-            <br />
-            <span className="relative inline-block min-w-[280px] sm:min-w-[420px] text-amber-600 dark:text-amber-400">
+      <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 px-6 overflow-hidden dark:bg-[#09090b] bg-[#fafafc]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-grid-pattern bg-grid-masked opacity-90"
+        />
+        <ScrollParallaxGlow className="top-10" />
+
+        <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.03em] dark:text-white text-[#0f172a] leading-[1.08]">
+            <MaskedReveal>Write like you talk</MaskedReveal>
+            <span className="relative inline-block min-w-[280px] sm:min-w-[440px] text-violet-600 dark:text-violet-400 mt-1">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={wordIndex}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  initial={{ opacity: 0, y: 24, filter: "blur(6px)", scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
+                  exit={{ opacity: 0, y: -24, filter: "blur(6px)", scale: 0.96 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                 >
                   {ROTATING_WORDS[wordIndex]}
@@ -263,255 +232,214 @@ export default function Home() {
             </span>
           </h1>
 
-          {/* Subtext */}
-          <p className="text-base sm:text-lg dark:text-slate-300 text-[#6b5744] max-w-2xl mx-auto leading-relaxed">
-            Stop letting scattered notes slow down your uploads. Turn raw ideas
-            into structured, ready-to-shoot video scripts built for Instagram
-            Reels, YouTube Shorts, and Longform.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base sm:text-lg dark:text-zinc-400 text-[#475569] max-w-xl mx-auto leading-relaxed"
+          >
+            Turn rough voice notes and scattered ideas into ready-to-film video
+            scripts that sound genuinely like you.
+          </motion.p>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1"
+          >
             <Link
               href="/signup"
-              className="w-full sm:w-auto px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-xl transition-all shadow-sm hover:shadow hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-2"
+              className="group w-full sm:w-auto px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2"
             >
-              Start for free
-              <ArrowRight className="w-4 h-4" />
+              <span>Start writing free</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
             <a
               href="#simulator"
-              className="w-full sm:w-auto px-6 py-3 dark:bg-slate-800/70 dark:hover:bg-slate-800 dark:text-slate-200 dark:border-slate-700/80 bg-white hover:bg-[#fbf9f6] text-[#4a3525] text-sm font-semibold rounded-xl border border-[#e8dece] transition-all flex items-center justify-center gap-2 shadow-xs hover:-translate-y-0.5 active:scale-[0.99]"
+              className="w-full sm:w-auto px-6 py-3 dark:bg-[#121215] dark:hover:bg-[#18181c] dark:text-zinc-200 dark:border-zinc-800 dark:hover:border-violet-500/40 bg-white hover:bg-[#f8fafc] text-[#334155] text-sm font-semibold rounded-xl border border-[#e2e8f0] transition-all flex items-center justify-center gap-2 shadow-xs hover:-translate-y-0.5 active:scale-[0.98]"
             >
-              <Play className="w-4 h-4 text-amber-600 fill-amber-600" />
-              See it in action
+              <Play className="w-4 h-4 text-violet-600 dark:text-violet-400 fill-violet-600 dark:fill-violet-400" />
+              See a live walkthrough
             </a>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Studio Preview */}
+        {/* Bespoke Animated Studio Visual */}
         <div className="relative z-10">
-          <Hero3DStudio />
+          <HeroStudioVisual />
+        </div>
+
+        {/* Scroll-drawn studio SVG wave */}
+        <div className="max-w-5xl mx-auto mt-12">
+          <ScrollDrawnWave />
         </div>
       </section>
 
-      {/* ── SIMULATOR ── */}
+      {/* ── INTERACTIVE WALKTHROUGH ── */}
       <section
         id="simulator"
-        className="py-20 px-6 dark:bg-slate-950/40 dark:border-t dark:border-slate-800 bg-white border-t border-[#e8dece]"
+        className="py-20 px-6 dark:bg-[#0d0d10] dark:border-t dark:border-zinc-800/70 bg-white border-t border-[#e2e8f0] overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto space-y-10">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-slate-800/80 dark:border-slate-700/80 dark:text-slate-300 bg-white border border-[#e8dece] text-xs font-medium text-[#6b5744] shadow-xs">
-              <Cpu className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              Try it live
+        <ScrollScaleSection>
+          <div className="max-w-6xl mx-auto space-y-10">
+            <div className="space-y-3 max-w-xl">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-[#18181c] dark:border-zinc-800 dark:text-zinc-300 bg-white border border-[#e2e8f0] text-xs font-medium text-[#475569] shadow-xs">
+                <Feather className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+                Walkthrough
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-[-0.02em] dark:text-white text-[#0f172a]">
+                <MaskedReveal>From rough note to ready-to-shoot.</MaskedReveal>
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-[-0.02em] dark:text-white text-[#1c1611]">
-              See what it actually produces.
-            </h2>
-            <p className="dark:text-slate-400 text-[#6b5744] text-sm sm:text-base leading-relaxed">
-              Pick a creator type and watch CreatorFlow turn a rough idea into a
-              hook, a shot list, and a calendar slot — in seconds.
-            </p>
+            <InteractiveWorkflowSimulator />
           </div>
-          <InteractiveWorkflowSimulator />
-        </div>
+        </ScrollScaleSection>
       </section>
 
-      {/* ── FEATURES ── */}
+      {/* ── VISUAL CRAFT GRID ── */}
       <section
         id="features"
-        className="py-20 px-6 dark:bg-[#0d1117] dark:border-t dark:border-slate-800 bg-[#faf8f5] border-t border-[#e8dece]"
+        className="py-20 px-6 dark:bg-[#09090b] dark:border-t dark:border-zinc-800/70 bg-[#fafafc] border-t border-[#e2e8f0] overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto space-y-10">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-slate-800/80 dark:border-slate-700/80 dark:text-slate-300 bg-white border border-[#e8dece] text-xs font-medium text-[#6b5744] shadow-xs">
-              <Layers className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              What&apos;s inside
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-[-0.02em] dark:text-white text-[#1c1611]">
-              Everything you need to go from idea to upload.
-            </h2>
-            <p className="dark:text-slate-400 text-[#6b5744] text-sm sm:text-base leading-relaxed">
-              No more bouncing between Notion, ChatGPT, and a notes app.
-              CreatorFlow puts the whole pipeline in one place.
-            </p>
-          </div>
-          <Bento3DShowcase />
-        </div>
-      </section>
-
-      {/* ── HOW IT WORKS ── */}
-      <section
-        id="workflow"
-        className="py-20 px-6 dark:bg-slate-950/60 dark:border-t dark:border-slate-800 bg-white border-t border-[#e8dece]"
-      >
-        <div className="max-w-5xl mx-auto space-y-12">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-slate-800/80 dark:border-slate-700/80 dark:text-slate-300 bg-white border border-[#e8dece] text-xs font-medium text-[#6b5744] shadow-xs">
-              <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              Three steps
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-[-0.02em] dark:text-white text-[#1c1611]">
-              From idea to ready-to-shoot in minutes.
-            </h2>
-            <p className="dark:text-slate-400 text-[#6b5744] text-sm sm:text-base leading-relaxed">
-              A simple, repeatable process that replaces the chaos of scattered
-              notes with something you can actually rely on.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {workflowSteps.map((ws) => (
-              <div
-                key={ws.step}
-                className="p-7 rounded-2xl dark:bg-slate-900/60 dark:border-slate-800/80 bg-white border border-[#e8dece] shadow-xs flex flex-col space-y-4 hover:-translate-y-0.5 dark:hover:border-slate-700 hover:border-[#d4bea0] transition-all duration-200"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold dark:text-amber-400 text-amber-700 px-2 py-0.5 rounded-md dark:bg-slate-800/80 dark:border-slate-700/60 bg-[#f5efe6] border border-[#e8dece]">
-                    {ws.step}
-                  </span>
-                  <span className="text-[11px] font-semibold dark:text-slate-400 text-[#8c6a47]">
-                    {ws.tag}
-                  </span>
-                </div>
-                <div className="w-10 h-10 rounded-xl dark:bg-slate-800/80 bg-[#fbf9f6] border dark:border-slate-700/80 border-[#e8dece] flex items-center justify-center">
-                  {ws.icon}
-                </div>
-                <h3 className="text-lg font-bold dark:text-white text-[#1c1611] tracking-tight">
-                  {ws.title}
-                </h3>
-                <p className="text-xs sm:text-sm dark:text-slate-400 text-[#6b5744] leading-relaxed">
-                  {ws.desc}
-                </p>
+        <ScrollScaleSection>
+          <div className="max-w-6xl mx-auto space-y-10">
+            <div className="space-y-3 max-w-xl">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full dark:bg-[#18181c] dark:border-zinc-800 dark:text-zinc-300 bg-white border border-[#e2e8f0] text-xs font-medium text-[#475569] shadow-xs">
+                <Layers className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+                What&apos;s inside
               </div>
-            ))}
+              <h2 className="text-3xl sm:text-4xl font-black tracking-[-0.02em] dark:text-white text-[#0f172a]">
+                <MaskedReveal>Everything in one calm workspace.</MaskedReveal>
+              </h2>
+            </div>
+            <Bento3DShowcase />
           </div>
-        </div>
+        </ScrollScaleSection>
       </section>
 
       {/* ── FAQ ── */}
       <section
         id="faq"
-        className="py-20 px-6 dark:border-t dark:border-slate-800 dark:bg-[#0d1117] border-t border-[#e8dece] bg-[#faf8f5]"
+        className="py-20 px-6 dark:border-t dark:border-zinc-800/70 dark:bg-[#0d0d10] border-t border-[#e2e8f0] bg-white overflow-hidden"
       >
-        <div className="max-w-3xl mx-auto space-y-10">
-          <div className="text-center space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-[-0.02em] dark:text-white text-[#1c1611]">
-              Things people usually ask.
+        <ScrollScaleSection>
+          <div className="max-w-3xl mx-auto space-y-8">
+            <h2 className="text-3xl sm:text-4xl font-black tracking-[-0.02em] dark:text-white text-[#0f172a] text-center">
+              <MaskedReveal>Quick answers.</MaskedReveal>
             </h2>
-            <p className="dark:text-slate-400 text-[#6b5744] text-sm sm:text-base">
-              If you don&apos;t see your question here, just reach out.
-            </p>
-          </div>
 
-          <div className="divide-y dark:divide-slate-800 divide-[#e8dece]">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={idx}>
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full py-5 text-left flex items-center justify-between gap-4 group"
-                  >
-                    <span className="text-sm sm:text-base font-semibold dark:text-slate-200 dark:group-hover:text-amber-400 text-[#1c1611] group-hover:text-amber-700 transition-colors">
-                      {faq.q}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${
-                        isOpen
-                          ? "rotate-180 text-amber-600 dark:text-amber-400"
-                          : "dark:text-slate-600 text-[#c4b09a]"
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="pb-5 text-sm dark:text-slate-400 text-[#6b5744] leading-relaxed"
-                      >
-                        {faq.a}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+            <div className="divide-y dark:divide-zinc-800/80 divide-[#e2e8f0]">
+              {faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={idx}>
+                    <button
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full py-5 text-left flex items-center justify-between gap-4 group cursor-pointer"
+                    >
+                      <span className="text-sm sm:text-base font-semibold dark:text-zinc-200 dark:group-hover:text-violet-400 text-[#0f172a] group-hover:text-violet-700 transition-colors">
+                        {faq.q}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${
+                          isOpen
+                            ? "rotate-180 text-violet-600 dark:text-violet-400"
+                            : "dark:text-zinc-500 text-[#94a3b8]"
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{
+                            duration: 0.25,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pb-5 text-sm dark:text-zinc-400 text-[#475569] leading-relaxed">
+                            {faq.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </ScrollScaleSection>
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-24 sm:py-32 px-6 dark:bg-slate-900 bg-[#1c1611]">
-        <div className="max-w-2xl mx-auto text-center space-y-6">
-          <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.03em] text-[#faf8f5] dark:text-white leading-tight">
-            Ready to stop winging it?
-          </h2>
-          <p className="text-[#c4b49a] dark:text-slate-400 text-sm sm:text-base leading-relaxed">
-            Your best ideas deserve more than a notes app. Get a free workspace
-            and start publishing with a process that actually works.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <Link
-              href="/signup"
-              className="w-full sm:w-auto px-7 py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm rounded-xl transition-all shadow-sm hover:shadow hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-2"
-            >
-              Start for free
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/login"
-              className="w-full sm:w-auto px-7 py-3.5 dark:text-slate-400 text-[#c4b49a] font-semibold text-sm transition-colors hover:text-white dark:hover:text-white flex items-center justify-center"
-            >
-              Already have an account →
-            </Link>
+      <section className="relative py-24 sm:py-28 px-6 dark:bg-[#09090b] dark:border-t dark:border-zinc-800/70 bg-[#0f172a] overflow-hidden">
+        <ScrollParallaxGlow intensity="subtle" className="top-10" />
+        <ScrollScaleSection>
+          <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
+            <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.03em] text-[#fafafc] dark:text-white leading-tight">
+              <MaskedReveal>Ready to film with less friction?</MaskedReveal>
+            </h2>
+            <p className="text-[#94a3b8] dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Open a free workspace and turn your next rough thought into a
+              clean, natural script.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <Link
+                href="/signup"
+                className="w-full sm:w-auto px-7 py-3.5 bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm rounded-xl transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2"
+              >
+                Start writing free
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/login"
+                className="w-full sm:w-auto px-7 py-3.5 dark:text-zinc-400 text-[#94a3b8] font-semibold text-sm transition-colors hover:text-white dark:hover:text-white flex items-center justify-center"
+              >
+                Sign in →
+              </Link>
+            </div>
           </div>
-        </div>
+        </ScrollScaleSection>
       </section>
 
       {/* ── FOOTER ── */}
-      <footer className="dark:bg-slate-950 bg-[#140f0c] border-t dark:border-slate-800/80 border-[#2e2416] py-10 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs dark:text-slate-500 text-[#8c745f]">
+      <footer className="dark:bg-[#060608] bg-[#09090b] border-t dark:border-zinc-800/70 border-[#27272a] py-10 px-6">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs dark:text-zinc-500 text-[#71717a]">
           <Logo size={26} textSize="sm" />
 
           <div className="flex flex-wrap items-center justify-center gap-6 font-medium">
             <a
               href="#simulator"
-              className="dark:hover:text-amber-400 hover:text-amber-200 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-300 transition-colors"
             >
-              Simulator
+              Walkthrough
             </a>
             <a
               href="#features"
-              className="dark:hover:text-amber-400 hover:text-amber-200 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-300 transition-colors"
             >
               Features
             </a>
             <a
-              href="#workflow"
-              className="dark:hover:text-amber-400 hover:text-amber-200 transition-colors"
-            >
-              How It Works
-            </a>
-            <a
               href="#faq"
-              className="dark:hover:text-amber-400 hover:text-amber-200 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-300 transition-colors"
             >
               FAQ
             </a>
             <Link
               href="/privacy"
-              className="dark:hover:text-amber-400 hover:text-amber-200 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-300 transition-colors"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="dark:hover:text-amber-400 hover:text-amber-200 transition-colors"
+              className="dark:hover:text-violet-400 hover:text-violet-300 transition-colors"
             >
               Terms
             </Link>

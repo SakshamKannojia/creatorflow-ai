@@ -24,7 +24,7 @@ export default function GlobalError({
         <style>{`
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
           body{
-            background:#090d16;
+            background:#09090b;
             color:#f8fafc;
             font-family:'Inter',system-ui,sans-serif;
             min-height:100vh;
@@ -36,7 +36,7 @@ export default function GlobalError({
           .card{
             max-width:520px;
             width:100%;
-            background:rgba(15,23,42,0.85);
+            background:rgba(18, 18, 21,0.85);
             border:1px solid rgba(217,119,6,0.3);
             border-radius:1rem;
             padding:2.5rem;
@@ -50,7 +50,7 @@ export default function GlobalError({
             font-family:monospace;
             font-size:.75rem;
             color:#94a3b8;
-            background:rgba(15,23,42,0.6);
+            background:rgba(18, 18, 21,0.6);
             border:1px solid rgba(255,255,255,0.06);
             border-radius:.5rem;
             padding:.5rem .75rem;
@@ -70,8 +70,8 @@ export default function GlobalError({
             border:none;
             transition:all .2s ease;
           }
-          .btn-primary{background:#d97706;color:#fff;box-shadow:0 2px 8px rgba(217,119,6,0.25)}
-          .btn-primary:hover{background:#b45309;transform:translateY(-1px)}
+          .btn-primary{background:#7c3aed;color:#fff;box-shadow:0 2px 8px rgba(124,58,237,0.28)}
+          .btn-primary:hover{background:#6d28d9;transform:translateY(-1px)}
           .btn-secondary{
             background:transparent;
             color:#94a3b8;
@@ -83,7 +83,7 @@ export default function GlobalError({
       <body>
         <div className="card">
           <div className="icon" style={{display:'flex',justifyContent:'center',marginBottom:'1rem'}}>
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
               <line x1="12" y1="16" x2="12.01" y2="16" />

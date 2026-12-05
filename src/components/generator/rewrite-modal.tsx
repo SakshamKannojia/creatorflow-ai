@@ -120,15 +120,15 @@ export function RewriteModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="AI Content Rewrite & Transformation"
-      description="Select a stylistic transformation to enhance engagement, clarity, or tone."
+      title="Rewrite & Polish Draft"
+      description="Pick a tone or style adjustment to sharpen clarity, pacing, or flow."
       size="xl"
     >
       <div className="space-y-5">
         {!rewrittenText ? (
           <>
             <div>
-              <label className="text-xs font-semibold dark:text-slate-300 text-[#1c1611] uppercase tracking-wider block mb-2">
+              <label className="text-xs font-semibold dark:text-zinc-300 text-[#0f172a] uppercase tracking-wider block mb-2">
                 Select Transformation
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -139,14 +139,14 @@ export function RewriteModal({
                     onClick={() => setSelectedInstruction(opt.label)}
                     className={`text-left p-3 rounded-xl border transition-all text-xs flex flex-col justify-between ${
                       selectedInstruction === opt.label
-                        ? "bg-amber-500/15 border-amber-500 text-[#1c1611] dark:text-white shadow-sm shadow-amber-500/10"
-                        : "dark:bg-slate-900/60 dark:border-slate-800 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800/40 bg-white border-[#e8dece] text-[#6b5744] hover:border-amber-500/40 hover:bg-[#fbf9f6]"
+                        ? "bg-violet-500/15 border-violet-500 text-[#0f172a] dark:text-white shadow-sm shadow-violet-500/10"
+                        : "dark:bg-zinc-900/60 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/40 bg-white border-[#e2e8f0] text-[#475569] hover:border-violet-500/40 hover:bg-[#f8fafc]"
                     }`}
                   >
-                    <span className="font-semibold dark:text-white text-[#1c1611]">
+                    <span className="font-semibold dark:text-white text-[#0f172a]">
                       {opt.label}
                     </span>
-                    <span className="text-[11px] dark:text-slate-400 text-[#8c6a47] mt-1">
+                    <span className="text-[11px] dark:text-zinc-400 text-[#64748b] mt-1">
                       {opt.description}
                     </span>
                   </button>
@@ -155,15 +155,15 @@ export function RewriteModal({
             </div>
 
             <div>
-              <label className="text-xs font-semibold dark:text-slate-300 text-[#1c1611] uppercase tracking-wider block mb-1.5">
+              <label className="text-xs font-semibold dark:text-zinc-300 text-[#0f172a] uppercase tracking-wider block mb-1.5">
                 Current Text to Transform
               </label>
-              <div className="p-3 rounded-xl dark:bg-slate-900/90 dark:border-slate-800 dark:text-slate-300 bg-[#fbf9f6] border border-[#e8dece] text-xs text-[#1c1611] max-h-36 overflow-y-auto whitespace-pre-wrap">
+              <div className="p-3 rounded-xl dark:bg-zinc-900/90 dark:border-zinc-800 dark:text-zinc-300 bg-[#f8fafc] border border-[#e2e8f0] text-xs text-[#0f172a] max-h-36 overflow-y-auto whitespace-pre-wrap">
                 {originalContent}
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t dark:border-slate-800 border-[#e8dece]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t dark:border-zinc-800 border-[#e2e8f0]">
               <Button variant="ghost" size="sm" onClick={onClose}>
                 Cancel
               </Button>
@@ -174,7 +174,7 @@ export function RewriteModal({
                 isLoading={isLoading}
               >
                 <Wand2 className="w-4 h-4 mr-1.5" />
-                Transform with AI
+                Rewrite Draft
               </Button>
             </div>
           </>
@@ -182,10 +182,10 @@ export function RewriteModal({
           /* Side by side / Rewritten Preview */
           <div className="space-y-4">
             {explanation && (
-              <div className="p-3 rounded-xl dark:bg-amber-950/40 dark:border-amber-500/30 dark:text-amber-200 bg-amber-500/10 border border-amber-500/30 text-xs text-amber-900 flex items-start gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl dark:bg-violet-950/40 dark:border-violet-500/30 dark:text-violet-200 bg-violet-500/10 border border-violet-500/30 text-xs text-violet-900 flex items-start gap-2">
+                <Sparkles className="w-4 h-4 text-violet-500 dark:text-violet-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong className="dark:text-amber-300 text-amber-800">
+                  <strong className="dark:text-violet-300 text-violet-800">
                     Transformation Applied:
                   </strong>{" "}
                   {explanation}
@@ -195,28 +195,28 @@ export function RewriteModal({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] block mb-1.5 uppercase tracking-wider">
+                <span className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] block mb-1.5 uppercase tracking-wider">
                   Original
                 </span>
-                <div className="p-3 rounded-xl dark:bg-slate-900/60 dark:border-slate-800/80 dark:text-slate-400 bg-[#fbf9f6] border border-[#e8dece] text-xs text-[#6b5744] h-64 overflow-y-auto whitespace-pre-wrap">
+                <div className="p-3 rounded-xl dark:bg-zinc-900/60 dark:border-zinc-800/80 dark:text-zinc-400 bg-[#f8fafc] border border-[#e2e8f0] text-xs text-[#475569] h-64 overflow-y-auto whitespace-pre-wrap">
                   {originalContent}
                 </div>
               </div>
 
               <div>
-                <span className="text-xs font-semibold dark:text-amber-400 text-amber-700 block mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-semibold dark:text-violet-400 text-violet-700 block mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   Rewritten Version ({selectedInstruction})
                 </span>
                 <textarea
                   value={rewrittenText}
                   onChange={(e) => setRewrittenText(e.target.value)}
-                  className="w-full h-64 p-3 rounded-xl dark:bg-slate-900 dark:border-amber-500/40 dark:text-slate-100 bg-white border border-[#d8cdb8] text-xs text-[#1c1611] focus:outline-none focus:ring-1 focus:ring-amber-500 resize-none shadow-sm"
+                  className="w-full h-64 p-3 rounded-xl dark:bg-zinc-900 dark:border-violet-500/40 dark:text-zinc-100 bg-white border border-[#cbd5e1] text-xs text-[#0f172a] focus:outline-none focus:ring-1 focus:ring-violet-500 resize-none shadow-sm"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t dark:border-slate-800 border-[#e8dece]">
+            <div className="flex items-center justify-between pt-3 border-t dark:border-zinc-800 border-[#e2e8f0]">
               <Button variant="ghost" size="sm" onClick={handleReset}>
                 <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
                 Try Another Style

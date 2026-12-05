@@ -5,83 +5,83 @@
 
 @layer base {
   :root {
-    /* ── LIGHT: BEIGE / EDITORIAL BASE ── */
-    --background: #faf8f5;
-    --foreground: #1c1611;
+    /* ── LIGHT: PORCELAIN STUDIO (60% Neutral · 30% Layered · 10% Violet Accent) ── */
+    --background: #fafafc;
+    --foreground: #0f172a;
     --card: #ffffff;
-    --card-foreground: #1c1611;
+    --card-foreground: #0f172a;
     --popover: #ffffff;
-    --popover-foreground: #1c1611;
-    --primary: #d97706;
+    --popover-foreground: #0f172a;
+    --primary: #7c3aed;
     --primary-foreground: #ffffff;
-    --secondary: #f5efe6;
-    --secondary-foreground: #6b5744;
-    --muted: #ede5d8;
-    --muted-foreground: #8c6a47;
-    --accent: #f5efe6;
-    --accent-foreground: #1c1611;
-    --destructive: #dc2626;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #475569;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #f1f5f9;
+    --accent-foreground: #0f172a;
+    --destructive: #e11d48;
     --destructive-foreground: #ffffff;
-    --border: #e8dece;
-    --input: #d8cdb8;
-    --ring: #d97706;
+    --border: #e2e8f0;
+    --input: #cbd5e1;
+    --ring: #7c3aed;
     --radius: 0.75rem;
 
     /* ── APP SHELL (light) ── */
-    --app-bg: #faf8f5;
+    --app-bg: #fafafc;
     --app-sidebar-bg: #ffffff;
-    --app-sidebar-border: #e8dece;
+    --app-sidebar-border: #e2e8f0;
     --app-card-bg: #ffffff;
-    --app-card-border: #e8dece;
-    --app-text-primary: #1c1611;
-    --app-text-secondary: #6b5744;
-    --app-text-muted: #9c836a;
-    --app-nav-hover-bg: #f5efe6;
-    --app-nav-active-bg: rgba(217, 119, 6, 0.12);
-    --app-nav-active-text: #b45309;
-    --app-divider: #e8dece;
+    --app-card-border: #e2e8f0;
+    --app-text-primary: #0f172a;
+    --app-text-secondary: #475569;
+    --app-text-muted: #64748b;
+    --app-nav-hover-bg: #f1f5f9;
+    --app-nav-active-bg: rgba(124, 58, 237, 0.08);
+    --app-nav-active-text: #6d28d9;
+    --app-divider: #e2e8f0;
     --app-input-bg: #ffffff;
-    --app-input-border: #d8cdb8;
-    --app-scrollbar: #d8cdb8;
+    --app-input-border: #cbd5e1;
+    --app-scrollbar: #cbd5e1;
   }
 
   .dark {
-    /* ── DARK APP SHELL ── */
-    --background: #090d16;
-    --foreground: #f1f5f9;
-    --card: #0f172a;
-    --card-foreground: #f1f5f9;
-    --popover: #0f172a;
-    --popover-foreground: #f1f5f9;
-    --primary: #d97706;
+    /* ── DARK: MATTE OBSIDIAN STUDIO (Harmonized with Brand Violet) ── */
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #111115;
+    --card-foreground: #fafafa;
+    --popover: #111115;
+    --popover-foreground: #fafafa;
+    --primary: #8b5cf6;
     --primary-foreground: #ffffff;
-    --secondary: rgba(30, 41, 59, 0.7);
-    --secondary-foreground: #94a3b8;
-    --muted: rgba(30, 41, 59, 0.6);
-    --muted-foreground: #64748b;
-    --accent: rgba(30, 41, 59, 0.6);
-    --accent-foreground: #f1f5f9;
+    --secondary: rgba(39, 39, 42, 0.75);
+    --secondary-foreground: #d4d4d8;
+    --muted: rgba(39, 39, 42, 0.65);
+    --muted-foreground: #a1a1aa;
+    --accent: rgba(39, 39, 42, 0.7);
+    --accent-foreground: #fafafa;
     --destructive: #e11d48;
     --destructive-foreground: #ffffff;
-    --border: rgba(30, 41, 59, 0.8);
-    --input: rgba(30, 41, 59, 0.8);
-    --ring: #d97706;
+    --border: rgba(63, 63, 70, 0.55);
+    --input: rgba(63, 63, 70, 0.7);
+    --ring: #8b5cf6;
 
-    --app-bg: #090d16;
-    --app-sidebar-bg: #0b101d;
-    --app-sidebar-border: rgba(30, 41, 59, 0.8);
-    --app-card-bg: rgba(15, 23, 42, 0.7);
-    --app-card-border: rgba(30, 41, 59, 0.8);
-    --app-text-primary: #f1f5f9;
-    --app-text-secondary: #94a3b8;
-    --app-text-muted: #64748b;
-    --app-nav-hover-bg: rgba(30, 41, 59, 0.6);
-    --app-nav-active-bg: rgba(245, 158, 11, 0.15);
-    --app-nav-active-text: #fcd34d;
-    --app-divider: rgba(30, 41, 59, 0.8);
-    --app-input-bg: rgba(15, 23, 42, 0.8);
-    --app-input-border: rgba(30, 41, 59, 1);
-    --app-scrollbar: #334155;
+    --app-bg: #09090b;
+    --app-sidebar-bg: #0c0c0f;
+    --app-sidebar-border: rgba(63, 63, 70, 0.5);
+    --app-card-bg: rgba(17, 17, 21, 0.9);
+    --app-card-border: rgba(63, 63, 70, 0.55);
+    --app-text-primary: #fafafa;
+    --app-text-secondary: #a1a1aa;
+    --app-text-muted: #71717a;
+    --app-nav-hover-bg: rgba(39, 39, 42, 0.65);
+    --app-nav-active-bg: rgba(139, 92, 246, 0.14);
+    --app-nav-active-text: #c4b5fd;
+    --app-divider: rgba(63, 63, 70, 0.5);
+    --app-input-bg: rgba(15, 15, 19, 0.9);
+    --app-input-border: rgba(63, 63, 70, 0.75);
+    --app-scrollbar: #3f3f46;
   }
 }
 
@@ -102,8 +102,8 @@ body {
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -113,7 +113,7 @@ body {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8c6a47;
+  background: #8b5cf6;
 }
 
 /* ── Perspective utilities ── */
@@ -127,85 +127,61 @@ body {
   backface-visibility: hidden;
 }
 
-/* ── Beige dot pattern (light) / dark dot pattern (dark) ── */
+/* ── Architectural Dot & Grid Patterns ── */
 .bg-dot-pattern {
-  background-size: 28px 28px;
-  background-image: radial-gradient(rgba(92, 61, 34, 0.1) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-image: radial-gradient(
+    rgba(15, 23, 42, 0.08) 1px,
+    transparent 1px
+  );
 }
 .dark .bg-dot-pattern {
   background-image: radial-gradient(
-    rgba(148, 163, 184, 0.07) 1px,
+    rgba(167, 139, 250, 0.08) 1px,
     transparent 1px
   );
 }
 
-/* ── Grid pattern ── */
 .bg-grid-pattern {
-  background-size: 40px 40px;
+  background-size: 44px 44px;
   background-image:
-    linear-gradient(to right, rgba(92, 61, 34, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(92, 61, 34, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
 }
 .dark .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
-/* ── Shimmer ── */
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
-  }
-}
-.animate-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-.animate-shimmer::after {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  transform: translateX(-100%);
-  background-image: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.5) 20%,
-    rgba(255, 255, 255, 0.8) 60%,
-    rgba(255, 255, 255, 0)
+.bg-grid-masked {
+  mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 35%,
+    black 35%,
+    transparent 100%
   );
-  animation: shimmer 2.5s infinite;
-  content: "";
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 35%,
+    black 35%,
+    transparent 100%
+  );
 }
 
-/* ── Fade-up animation ── */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fade-up {
-  animation: fadeUp 0.5s ease forwards;
-}
-
-/* ── Warm card hover ── */
+/* ── Card Hover Elevation ── */
 .card-hover {
   transition:
-    box-shadow 0.22s ease,
-    transform 0.22s ease,
-    border-color 0.22s ease;
+    box-shadow 0.24s ease,
+    transform 0.24s ease,
+    border-color 0.24s ease;
 }
 .card-hover:hover {
-  box-shadow: 0 8px 32px -8px rgba(92, 61, 34, 0.16);
+  box-shadow: 0 12px 34px -10px rgba(15, 23, 42, 0.1);
   transform: translateY(-2px);
-  border-color: #c4b49a;
+  border-color: #cbd5e1;
+}
+.dark .card-hover:hover {
+  box-shadow: 0 16px 38px -12px rgba(139, 92, 246, 0.16);
+  border-color: rgba(139, 92, 246, 0.35);
 }
 
 /* ── Theme toggle smooth transition ── */
@@ -217,7 +193,6 @@ body {
   transition-timing-function: ease;
 }
 
-/* Exclude elements where transition would be disruptive */
 .no-transition,
 .no-transition * {
   transition: none !important;

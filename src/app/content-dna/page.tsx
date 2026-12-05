@@ -219,19 +219,18 @@ export default function ContentDnaPage() {
     <AppLayout>
       <div className="space-y-8 animate-in fade-in duration-300">
         {/* Header */}
-        <div className="pb-3 border-b dark:border-slate-800/80 border-[#e8dece]">
+        <div className="pb-3 border-b dark:border-zinc-800/80 border-[#e2e8f0]">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611] flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-amber-600/20">
+              <h1 className="text-2xl font-bold tracking-tight dark:text-white text-[#0f172a] flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-violet-600 flex items-center justify-center text-white shadow-sm shadow-violet-600/20">
                   <Dna className="w-4 h-4" />
                 </div>
                 Content DNA
               </h1>
-              <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1">
-                Extract and calibrate your unique creator voice. The AI
-                automatically incorporates your DNA into every generated script
-                and post.
+              <p className="text-xs dark:text-zinc-400 text-[#475569] mt-1">
+                Capture your natural creator voice so every draft matches how
+                you actually talk and write.
               </p>
             </div>
 
@@ -263,36 +262,35 @@ export default function ContentDnaPage() {
           /* Visual DNA Profile Display */
           <div className="space-y-6">
             {/* Top Banner Card */}
-            <div className="rounded-2xl dark:bg-[#0F172A] dark:border-amber-500/30 dark:shadow-none bg-gradient-to-br from-amber-50/90 via-white to-amber-50/50 border border-amber-200 p-6 shadow-sm relative overflow-hidden">
+            <div className="rounded-2xl dark:bg-[#121215] dark:border-violet-500/30 dark:shadow-none bg-violet-50/70 border border-violet-200 p-6 shadow-sm relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-                <Dna className="w-64 h-64 text-amber-500" />
+                <Dna className="w-64 h-64 text-violet-500" />
               </div>
 
               <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-                      DNA Voice Active
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-500/15 text-violet-600 dark:text-violet-300 border border-violet-500/25 flex items-center gap-1.5">
+                      Voice Active
                     </span>
-                    <span className="text-xs dark:text-slate-400 text-[#8c6a47]">
-                      Auto-injected into AI Generator
+                    <span className="text-xs dark:text-zinc-400 text-[#64748b]">
+                      Applied automatically to every new draft
                     </span>
                   </div>
-                  <h2 className="text-2xl font-bold dark:text-white text-[#1c1611] tracking-tight">
+                  <h2 className="text-2xl font-bold dark:text-white text-[#0f172a] tracking-tight">
                     {dna.personality}
                   </h2>
-                  <p className="text-xs dark:text-slate-300 text-[#6b5744] max-w-2xl leading-relaxed">
+                  <p className="text-xs dark:text-zinc-300 text-[#475569] max-w-2xl leading-relaxed">
                     Your content communicates with a{" "}
-                    <strong className="dark:text-white text-[#1c1611]">
+                    <strong className="dark:text-white text-[#0f172a]">
                       {dna.tone}
                     </strong>{" "}
                     tone, utilizing{" "}
-                    <strong className="dark:text-white text-[#1c1611]">
+                    <strong className="dark:text-white text-[#0f172a]">
                       {dna.language}
                     </strong>{" "}
                     vernacular and{" "}
-                    <strong className="dark:text-white text-[#1c1611]">
+                    <strong className="dark:text-white text-[#0f172a]">
                       {dna.average_length}
                     </strong>{" "}
                     structure.
@@ -323,21 +321,21 @@ export default function ContentDnaPage() {
             {/* DNA Attributes Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* Tone & Vibe */}
-              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
-                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+              <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider block">
                   Tone & Cadence
                 </span>
-                <p className="text-base font-bold dark:text-white text-[#1c1611]">
+                <p className="text-base font-bold dark:text-white text-[#0f172a]">
                   {dna.tone}
                 </p>
-                <p className="text-xs dark:text-slate-400 text-[#6b5744] leading-relaxed">
+                <p className="text-xs dark:text-zinc-400 text-[#475569] leading-relaxed">
                   Vocabulary Style: <em>{dna.vocabulary_style}</em>
                 </p>
               </div>
 
               {/* Language & Length */}
-              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
-                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+              <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider block">
                   Language & Density
                 </span>
                 <div className="flex items-center gap-2">
@@ -345,42 +343,42 @@ export default function ContentDnaPage() {
                   <Badge variant="secondary">{dna.average_length}</Badge>
                   <Badge variant="outline">Emoji: {dna.emoji_usage}</Badge>
                 </div>
-                <p className="text-xs dark:text-slate-400 text-[#6b5744] leading-relaxed pt-1">
+                <p className="text-xs dark:text-zinc-400 text-[#475569] leading-relaxed pt-1">
                   Formatting habit: {dna.formatting_style}
                 </p>
               </div>
 
               {/* Hook Style */}
-              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
-                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+              <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider block">
                   Hook Methodology
                 </span>
-                <p className="text-sm font-semibold dark:text-amber-400 text-amber-800">
+                <p className="text-sm font-semibold dark:text-violet-400 text-violet-800">
                   {dna.hook_style}
                 </p>
-                <p className="text-xs dark:text-slate-400 text-[#6b5744]">
+                <p className="text-xs dark:text-zinc-400 text-[#475569]">
                   Opening sentences prioritize curiosity and immediate pattern
                   interrupts.
                 </p>
               </div>
 
               {/* CTA Style */}
-              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
-                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+              <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider block">
                   CTA Conversion Formula
                 </span>
-                <p className="text-sm font-semibold dark:text-emerald-400 text-emerald-800">
+                <p className="text-sm font-semibold dark:text-violet-400 text-violet-800">
                   {dna.cta_style}
                 </p>
-                <p className="text-xs dark:text-slate-400 text-[#6b5744]">
+                <p className="text-xs dark:text-zinc-400 text-[#475569]">
                   Naturally guides audience toward engagement or bookmarking
                   without sounding pushy.
                 </p>
               </div>
 
               {/* Preferred Topics */}
-              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
-                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+              <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider block">
                   Core Themes & Topics
                 </span>
                 <div className="flex flex-wrap gap-1.5 pt-1">
@@ -388,13 +386,13 @@ export default function ContentDnaPage() {
                     dna.content_preferences.preferred_topics.map((t, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-lg dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-400 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium"
+                        className="px-2 py-0.5 rounded-lg dark:bg-violet-500/10 dark:border-violet-500/20 dark:text-violet-400 bg-violet-50 border border-violet-200 text-violet-800 text-xs font-medium"
                       >
                         {t}
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs dark:text-slate-500 text-[#8c6a47]">
+                    <span className="text-xs dark:text-zinc-500 text-[#64748b]">
                       None specified
                     </span>
                   )}
@@ -402,8 +400,8 @@ export default function ContentDnaPage() {
               </div>
 
               {/* Banned Words / Clichés */}
-              <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-5 space-y-2 shadow-sm">
-                <span className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider block">
+              <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-5 space-y-2 shadow-sm">
+                <span className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider block">
                   Banned Clichés
                 </span>
                 <div className="flex flex-wrap gap-1.5 pt-1">
@@ -417,7 +415,7 @@ export default function ContentDnaPage() {
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs dark:text-slate-500 text-[#8c6a47]">
+                    <span className="text-xs dark:text-zinc-500 text-[#64748b]">
                       None filtered
                     </span>
                   )}
@@ -427,16 +425,16 @@ export default function ContentDnaPage() {
           </div>
         ) : (
           /* Calibration Form */
-          <div className="rounded-2xl dark:bg-[#0F172A] dark:border-slate-800 bg-white border border-[#e8dece] p-6 sm:p-8 space-y-6 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b dark:border-slate-800 border-[#e8dece]">
+          <div className="rounded-2xl dark:bg-[#121215] dark:border-zinc-800 bg-white border border-[#e2e8f0] p-6 sm:p-8 space-y-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b dark:border-zinc-800 border-[#e2e8f0]">
               <div>
-                <h2 className="text-lg font-bold dark:text-white text-[#1c1611]">
-                  Train Your Content DNA
+                <h2 className="text-lg font-bold dark:text-white text-[#0f172a]">
+                  Set Up Your Voice Profile
                 </h2>
-                <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1 max-w-xl">
-                  Paste 3 to 10 examples of your previous captions, LinkedIn
-                  posts, or video scripts. Our AI engine will inspect your
-                  vocabulary, rhythm, hook construction, and personality.
+                <p className="text-xs dark:text-zinc-400 text-[#475569] mt-1 max-w-xl">
+                  Paste 3 to 10 examples of your own captions, posts, or video
+                  scripts. CreatorFlow reads your wording, pacing, and natural
+                  tone so future drafts match how you actually talk.
                 </p>
               </div>
 
@@ -456,17 +454,17 @@ export default function ContentDnaPage() {
               {samples.map((sample, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl dark:bg-[#090D16] dark:border-slate-800 bg-[#fbf9f6] border border-[#e8dece] p-4 space-y-2"
+                  className="rounded-xl dark:bg-[#09090b] dark:border-zinc-800 bg-[#f8fafc] border border-[#e2e8f0] p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold dark:text-slate-300 text-[#6b5744]">
+                    <label className="text-xs font-semibold dark:text-zinc-300 text-[#475569]">
                       Sample Post #{idx + 1}
                     </label>
                     {samples.length > 2 && (
                       <button
                         type="button"
                         onClick={() => handleRemoveSample(idx)}
-                        className="text-[#8c6a47] dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded transition-colors"
+                        className="text-[#64748b] dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded transition-colors"
                         title="Remove sample"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -477,7 +475,7 @@ export default function ContentDnaPage() {
                     value={sample}
                     onChange={(e) => handleUpdateSample(idx, e.target.value)}
                     placeholder={`Paste sample post #${idx + 1} here (e.g. caption, reel script, LinkedIn post)...`}
-                    className="w-full h-24 p-3 rounded-lg dark:bg-[#0F172A] dark:border-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500 bg-white border border-[#d8cdb8] text-xs text-[#1c1611] placeholder:text-[#9c836a] focus:outline-none focus:border-amber-600 resize-y font-sans transition-colors"
+                    className="w-full h-24 p-3 rounded-lg dark:bg-[#121215] dark:border-zinc-800 dark:text-zinc-200 dark:placeholder:text-zinc-500 bg-white border border-[#cbd5e1] text-xs text-[#0f172a] placeholder:text-[#64748b] focus:outline-none focus:border-violet-600 resize-y font-sans transition-colors"
                   />
                 </div>
               ))}
@@ -501,10 +499,10 @@ export default function ContentDnaPage() {
                 size="lg"
                 isLoading={isAnalyzing}
                 onClick={handleAnalyzeStyle}
-                className="w-full sm:w-auto shadow-amber-600/20"
+                className="w-full sm:w-auto shadow-violet-600/20"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
-                Analyze My Style with AI
+                Learn My Writing Style
               </Button>
             </div>
           </div>
@@ -543,21 +541,21 @@ export default function ContentDnaPage() {
               />
 
               <Input
-                label="Banned Words & Clichés (comma-separated)"
+                label="Words You Never Say (comma-separated)"
                 value={editBannedWords}
                 onChange={(e) => setEditBannedWords(e.target.value)}
                 placeholder="e.g. synergy, unlock, 10x guru, game changer"
-                hint="The AI will avoid using these words in your generations"
+                hint="These words will stay out of your drafts"
               />
 
               <Input
-                label="Preferred Topics & Themes (comma-separated)"
+                label="Topics You Talk About (comma-separated)"
                 value={editPreferredTopics}
                 onChange={(e) => setEditPreferredTopics(e.target.value)}
-                placeholder="e.g. Productivity, AI workflows, Solopreneurship"
+                placeholder="e.g. Filmmaking, Storytelling, Behind the Scenes"
               />
 
-              <div className="flex items-center justify-end gap-2 pt-4 border-t dark:border-slate-800 border-[#f0ebe2]">
+              <div className="flex items-center justify-end gap-2 pt-4 border-t dark:border-zinc-800 border-[#f1f5f9]">
                 <Button
                   variant="ghost"
                   size="sm"

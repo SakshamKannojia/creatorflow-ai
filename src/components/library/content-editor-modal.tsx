@@ -130,7 +130,7 @@ export function ContentEditorModal({
       >
         <div className="space-y-4">
           {/* Top metadata & quick actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b dark:border-slate-800 border-[#e8dece]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b dark:border-zinc-800 border-[#e2e8f0]">
             <div className="flex items-center gap-2">
               <Badge variant="platform" platform={item.platform}>
                 {item.platform}
@@ -141,13 +141,13 @@ export function ContentEditorModal({
                 onClick={() => setIsFavorite(!isFavorite)}
                 className={`p-1.5 rounded-lg border transition-colors ${
                   isFavorite
-                    ? "bg-amber-500/20 text-amber-500 border-amber-500/30"
-                    : "dark:bg-slate-900 dark:text-slate-400 dark:border-slate-800 dark:hover:text-slate-200 bg-[#f5efe6] text-[#8c6a47] border-[#e8dece] hover:text-[#1c1611]"
+                    ? "bg-violet-500/20 text-violet-500 border-violet-500/30"
+                    : "dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800 dark:hover:text-zinc-200 bg-[#f1f5f9] text-[#64748b] border-[#e2e8f0] hover:text-[#0f172a]"
                 }`}
                 title={isFavorite ? "Favorited" : "Mark as Favorite"}
               >
                 <Star
-                  className={`w-3.5 h-3.5 ${isFavorite ? "fill-amber-500" : ""}`}
+                  className={`w-3.5 h-3.5 ${isFavorite ? "fill-violet-500" : ""}`}
                 />
               </button>
             </div>
@@ -156,21 +156,21 @@ export function ContentEditorModal({
               {/* Copy */}
               <Button variant="ghost" size="sm" onClick={handleCopy}>
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  <Check className="w-3.5 h-3.5 text-violet-500" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}
                 <span className="text-xs">{copied ? "Copied" : "Copy"}</span>
               </Button>
 
-              {/* AI Rewrite */}
+              {/* Rewrite */}
               <Button
                 variant="subtle"
                 size="sm"
                 onClick={() => setIsRewriteOpen(true)}
               >
                 <Wand2 className="w-3.5 h-3.5 mr-1" />
-                <span className="text-xs">AI Rewrite</span>
+                <span className="text-xs">Rewrite</span>
               </Button>
 
               {/* Schedule */}
@@ -208,19 +208,19 @@ export function ContentEditorModal({
               </div>
 
               <div>
-                <label className="block text-xs font-medium dark:text-slate-300 text-[#1c1611] mb-1.5">
+                <label className="block text-xs font-medium dark:text-zinc-300 text-[#0f172a] mb-1.5">
                   Pipeline Status
                 </label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ContentStatus)}
-                  className="w-full rounded-xl dark:bg-slate-900/80 bg-white px-3 py-2.5 text-xs dark:text-slate-100 text-[#1c1611] border dark:border-slate-800 border-[#d8cdb8] focus:outline-none focus:border-amber-500 dark:focus:border-amber-500 shadow-sm"
+                  className="w-full rounded-xl dark:bg-zinc-900/80 bg-white px-3 py-2.5 text-xs dark:text-zinc-100 text-[#0f172a] border dark:border-zinc-800 border-[#cbd5e1] focus:outline-none focus:border-violet-500 dark:focus:border-violet-500 shadow-sm"
                 >
                   {STATUS_OPTIONS.map((opt) => (
                     <option
                       key={opt.value}
                       value={opt.value}
-                      className="dark:bg-slate-900 dark:text-white bg-white text-[#1c1611]"
+                      className="dark:bg-zinc-900 dark:text-white bg-white text-[#0f172a]"
                     >
                       {opt.label}
                     </option>
@@ -267,7 +267,7 @@ export function ContentEditorModal({
           </div>
 
           {/* Bottom Save Footer */}
-          <div className="flex items-center justify-end gap-2 pt-4 border-t dark:border-slate-800 border-[#e8dece]">
+          <div className="flex items-center justify-end gap-2 pt-4 border-t dark:border-zinc-800 border-[#e2e8f0]">
             <Button variant="ghost" size="sm" onClick={onClose}>
               Cancel
             </Button>

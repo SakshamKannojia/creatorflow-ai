@@ -84,17 +84,17 @@ export default function DashboardPage() {
     <AppLayout>
       <div className="space-y-8 animate-in fade-in duration-300">
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b dark:border-slate-800/60 border-[#e8dece]">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b dark:border-zinc-800/60 border-[#e2e8f0]">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-medium dark:text-slate-400 dark:bg-slate-800/80 dark:border-slate-700/60 text-[#6b5744] bg-[#f5efe6] border border-[#e8dece] px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-medium dark:text-zinc-400 dark:bg-zinc-800/80 dark:border-zinc-700/60 text-[#475569] bg-[#f1f5f9] border border-[#e2e8f0] px-2.5 py-0.5 rounded-full">
                 {currentDate}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight dark:text-white text-[#1c1611]">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight dark:text-white text-[#0f172a]">
               Good to see you, {displayName}.
             </h1>
-            <p className="text-xs sm:text-sm dark:text-slate-400 text-[#6b5744] mt-1">
+            <p className="text-xs sm:text-sm dark:text-zinc-400 text-[#475569] mt-1">
               Here is your content pipeline summary and latest generations.
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function DashboardPage() {
             <Button
               variant="primary"
               size="md"
-              className="shrink-0 shadow-amber-500/20"
+              className="shrink-0 shadow-violet-500/20"
             >
               <Sparkles className="w-4 h-4 mr-1.5" />
               New Content
@@ -113,64 +113,64 @@ export default function DashboardPage() {
 
         {/* Quick Actions */}
         <div>
-          <h2 className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider mb-3">
+          <h2 className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider mb-3">
             Quick Actions
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             <Link href="/generate?type=Caption" className="group">
-              <div className="rounded-xl dark:bg-slate-900/60 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 dark:hover:border-amber-500/30 hover:border-amber-400 hover:shadow-sm transition-all duration-200 flex items-center justify-between">
+              <div className="rounded-xl dark:bg-zinc-900/60 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 dark:hover:border-violet-500/30 hover:border-violet-400 hover:shadow-sm transition-all duration-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl dark:bg-violet-500/10 dark:text-violet-400 dark:border-violet-500/20 bg-violet-50 text-violet-600 border border-violet-200 flex items-center justify-center group-hover:scale-105 transition-transform">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold dark:text-white text-[#1c1611]">
+                    <h3 className="text-sm font-semibold dark:text-white text-[#0f172a]">
                       Generate Caption
                     </h3>
-                    <p className="text-[11px] dark:text-slate-400 text-[#6b5744]">
+                    <p className="text-[11px] dark:text-zinc-400 text-[#475569]">
                       Instagram &amp; YouTube
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#8c6a47] dark:text-slate-500 dark:group-hover:text-amber-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-4 h-4 text-[#64748b] dark:text-zinc-500 dark:group-hover:text-violet-400 group-hover:text-violet-600 group-hover:translate-x-1 transition-all" />
               </div>
             </Link>
 
             <Link href="/generate?type=Reel+Script" className="group">
-              <div className="rounded-xl dark:bg-slate-900/60 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 dark:hover:border-amber-500/40 hover:border-amber-400 hover:shadow-sm transition-all duration-200 flex items-center justify-between">
+              <div className="rounded-xl dark:bg-zinc-900/60 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 dark:hover:border-violet-500/40 hover:border-violet-400 hover:shadow-sm transition-all duration-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl dark:bg-violet-500/10 dark:text-violet-400 dark:border-violet-500/20 bg-violet-50 text-violet-600 border border-violet-200 flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Video className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold dark:text-white text-[#1c1611]">
+                    <h3 className="text-sm font-semibold dark:text-white text-[#0f172a]">
                       Create Reel Script
                     </h3>
-                    <p className="text-[11px] dark:text-slate-400 text-[#6b5744]">
+                    <p className="text-[11px] dark:text-zinc-400 text-[#475569]">
                       15s, 30s, 60s Breakdown
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#8c6a47] dark:text-slate-500 dark:group-hover:text-amber-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-4 h-4 text-[#64748b] dark:text-zinc-500 dark:group-hover:text-violet-400 group-hover:text-violet-600 group-hover:translate-x-1 transition-all" />
               </div>
             </Link>
 
             <Link href="/generate?type=Content+Idea" className="group">
-              <div className="rounded-xl dark:bg-slate-900/60 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 dark:hover:border-amber-500/40 hover:border-amber-400 hover:shadow-sm transition-all duration-200 flex items-center justify-between">
+              <div className="rounded-xl dark:bg-zinc-900/60 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 dark:hover:border-violet-500/40 hover:border-violet-400 hover:shadow-sm transition-all duration-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-10 h-10 rounded-xl dark:bg-violet-500/10 dark:text-violet-400 dark:border-violet-500/20 bg-violet-50 text-violet-600 border border-violet-200 flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Lightbulb className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold dark:text-white text-[#1c1611]">
+                    <h3 className="text-sm font-semibold dark:text-white text-[#0f172a]">
                       Generate Content Idea
                     </h3>
-                    <p className="text-[11px] dark:text-slate-400 text-[#6b5744]">
+                    <p className="text-[11px] dark:text-zinc-400 text-[#475569]">
                       Angles, Hooks & Formats
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#8c6a47] dark:text-slate-500 dark:group-hover:text-amber-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-4 h-4 text-[#64748b] dark:text-zinc-500 dark:group-hover:text-violet-400 group-hover:text-violet-600 group-hover:translate-x-1 transition-all" />
               </div>
             </Link>
           </div>
@@ -178,86 +178,86 @@ export default function DashboardPage() {
 
         {/* Stats Grid */}
         <div>
-          <h2 className="text-xs font-semibold dark:text-slate-400 text-[#8c6a47] uppercase tracking-wider mb-3">
+          <h2 className="text-xs font-semibold dark:text-zinc-400 text-[#64748b] uppercase tracking-wider mb-3">
             Overview
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {/* Total Content */}
-            <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
-              <div className="flex items-center justify-between dark:text-slate-400 text-[#6b5744] mb-2">
+            <div className="rounded-2xl dark:bg-[#121215]/70 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
+              <div className="flex items-center justify-between dark:text-zinc-400 text-[#475569] mb-2">
                 <span className="text-xs font-medium">Total Content</span>
-                <div className="p-1.5 rounded-lg dark:bg-amber-500/10 dark:text-amber-400 bg-amber-50 text-amber-600">
+                <div className="p-1.5 rounded-lg dark:bg-violet-500/10 dark:text-violet-400 bg-violet-50 text-violet-600">
                   <Bookmark className="w-4 h-4" />
                 </div>
               </div>
               {isLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold dark:text-white text-[#1c1611] tracking-tight">
+                <div className="text-2xl font-bold dark:text-white text-[#0f172a] tracking-tight">
                   {stats?.totalContent ?? 0}
                 </div>
               )}
-              <p className="text-[11px] dark:text-slate-500 text-[#8c6a47] mt-1">
+              <p className="text-[11px] dark:text-zinc-500 text-[#64748b] mt-1">
                 Across all platforms
               </p>
             </div>
 
             {/* Drafts */}
-            <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
-              <div className="flex items-center justify-between dark:text-slate-400 text-[#6b5744] mb-2">
+            <div className="rounded-2xl dark:bg-[#121215]/70 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
+              <div className="flex items-center justify-between dark:text-zinc-400 text-[#475569] mb-2">
                 <span className="text-xs font-medium">Drafts</span>
-                <div className="p-1.5 rounded-lg dark:bg-amber-500/10 dark:text-amber-400 bg-amber-50 text-amber-600">
+                <div className="p-1.5 rounded-lg dark:bg-violet-500/10 dark:text-violet-400 bg-violet-50 text-violet-600">
                   <Clock className="w-4 h-4" />
                 </div>
               </div>
               {isLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold dark:text-white text-[#1c1611] tracking-tight">
+                <div className="text-2xl font-bold dark:text-white text-[#0f172a] tracking-tight">
                   {stats?.drafts ?? 0}
                 </div>
               )}
-              <p className="text-[11px] dark:text-slate-500 text-[#8c6a47] mt-1">
+              <p className="text-[11px] dark:text-zinc-500 text-[#64748b] mt-1">
                 In progress & editing
               </p>
             </div>
 
             {/* Published / Ready */}
-            <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
-              <div className="flex items-center justify-between dark:text-slate-400 text-[#6b5744] mb-2">
+            <div className="rounded-2xl dark:bg-[#121215]/70 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
+              <div className="flex items-center justify-between dark:text-zinc-400 text-[#475569] mb-2">
                 <span className="text-xs font-medium">Published</span>
-                <div className="p-1.5 rounded-lg dark:bg-emerald-500/10 dark:text-emerald-400 bg-emerald-50 text-emerald-600">
+                <div className="p-1.5 rounded-lg dark:bg-violet-500/15 dark:text-violet-400 bg-violet-50 text-violet-700">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
               </div>
               {isLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold dark:text-white text-[#1c1611] tracking-tight">
+                <div className="text-2xl font-bold dark:text-white text-[#0f172a] tracking-tight">
                   {stats?.published ?? 0}
                 </div>
               )}
-              <p className="text-[11px] dark:text-slate-500 text-[#8c6a47] mt-1">
+              <p className="text-[11px] dark:text-zinc-500 text-[#64748b] mt-1">
                 Posted to channels
               </p>
             </div>
 
             {/* Saved Ideas */}
-            <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
-              <div className="flex items-center justify-between dark:text-slate-400 text-[#6b5744] mb-2">
+            <div className="rounded-2xl dark:bg-[#121215]/70 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 sm:p-5 backdrop-blur-sm shadow-sm">
+              <div className="flex items-center justify-between dark:text-zinc-400 text-[#475569] mb-2">
                 <span className="text-xs font-medium">Saved Ideas</span>
-                <div className="p-1.5 rounded-lg dark:bg-amber-500/10 dark:text-amber-400 bg-amber-50 text-amber-600">
+                <div className="p-1.5 rounded-lg dark:bg-violet-500/10 dark:text-violet-400 bg-violet-50 text-violet-600">
                   <Lightbulb className="w-4 h-4" />
                 </div>
               </div>
               {isLoading ? (
                 <Skeleton className="h-8 w-16" />
               ) : (
-                <div className="text-2xl font-bold dark:text-white text-[#1c1611] tracking-tight">
+                <div className="text-2xl font-bold dark:text-white text-[#0f172a] tracking-tight">
                   {stats?.savedIdeas ?? 0}
                 </div>
               )}
-              <p className="text-[11px] dark:text-slate-500 text-[#8c6a47] mt-1">
+              <p className="text-[11px] dark:text-zinc-500 text-[#64748b] mt-1">
                 Concepts to produce
               </p>
             </div>
@@ -265,31 +265,31 @@ export default function DashboardPage() {
         </div>
 
         {/* Content DNA Status Banner */}
-        <div className="rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-5 backdrop-blur-sm shadow-xs">
+        <div className="rounded-2xl dark:bg-[#121215]/70 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-5 backdrop-blur-sm shadow-xs">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl dark:bg-violet-500/10 dark:text-violet-400 dark:border-violet-500/20 bg-violet-50 text-violet-600 border border-violet-200 flex items-center justify-center shrink-0">
                 <Dna className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-semibold dark:text-white text-[#1c1611]">
-                    Content DNA Engine
+                  <h3 className="text-sm font-semibold dark:text-white text-[#0f172a]">
+                    Your Voice Profile
                   </h3>
                   {dna ? (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/25">
                       Active Voice Profile
                     </span>
                   ) : (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
-                      Not Calibrated Yet
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/10 text-violet-700 dark:text-violet-400 border border-violet-500/20">
+                      Not set up yet
                     </span>
                   )}
                 </div>
-                <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1 max-w-xl">
+                <p className="text-xs dark:text-zinc-400 text-[#475569] mt-1 max-w-xl">
                   {dna
                     ? `Configured: Tone: "${dna.tone}" • Style: "${dna.vocabulary_style}" • Language: "${dna.language}". All future generations automatically reflect your distinct voice.`
-                    : "Paste 5-10 past posts so the AI engine can extract your hook style, vocabulary, and formatting habits."}
+                    : "Paste 5-10 past posts so CreatorFlow can learn your opening style, vocabulary, and pacing."}
                 </p>
               </div>
             </div>
@@ -297,7 +297,7 @@ export default function DashboardPage() {
             <Link href="/content-dna" className="shrink-0">
               <Button variant={dna ? "outline" : "primary"} size="sm">
                 <Dna className="w-3.5 h-3.5 mr-1.5" />
-                {dna ? "Manage Voice DNA" : "Calibrate Voice DNA"}
+                {dna ? "Edit Voice Profile" : "Set Up Your Voice"}
               </Button>
             </Link>
           </div>
@@ -307,16 +307,16 @@ export default function DashboardPage() {
         <div>
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-semibold dark:text-white text-[#1c1611]">
+              <h2 className="text-base font-semibold dark:text-white text-[#0f172a]">
                 Recent Generations
               </h2>
-              <p className="text-xs dark:text-slate-400 text-[#6b5744]">
+              <p className="text-xs dark:text-zinc-400 text-[#475569]">
                 Recently saved posts, reel scripts, and ideas
               </p>
             </div>
             <Link
               href="/library"
-              className="text-xs font-medium dark:text-amber-400 dark:hover:text-amber-300 text-amber-700 hover:text-amber-600 flex items-center gap-1 group"
+              className="text-xs font-medium dark:text-violet-400 dark:hover:text-violet-300 text-violet-700 hover:text-violet-600 flex items-center gap-1 group"
             >
               <span>View all in Library</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -328,7 +328,7 @@ export default function DashboardPage() {
               {[1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="rounded-xl dark:bg-slate-900/60 dark:border-slate-800 bg-white border border-[#e8dece] p-4 space-y-2"
+                  className="rounded-xl dark:bg-zinc-900/60 dark:border-zinc-800 bg-white border border-[#e2e8f0] p-4 space-y-2"
                 >
                   <Skeleton className="h-5 w-1/3" />
                   <Skeleton className="h-4 w-2/3" />
@@ -337,14 +337,14 @@ export default function DashboardPage() {
             </div>
           ) : recentContent.length === 0 ? (
             /* Empty State */
-            <div className="rounded-2xl dark:bg-slate-900/40 dark:border-slate-800 bg-[#fbf9f6] border border-dashed border-[#e8dece] p-10 text-center flex flex-col items-center">
-              <div className="w-12 h-12 rounded-2xl dark:bg-slate-800/80 dark:border-slate-700 bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-3">
-                <Sparkles className="w-6 h-6 dark:text-amber-400 text-amber-600" />
+            <div className="rounded-2xl dark:bg-zinc-900/40 dark:border-zinc-800 bg-[#f8fafc] border border-dashed border-[#e2e8f0] p-10 text-center flex flex-col items-center">
+              <div className="w-12 h-12 rounded-2xl dark:bg-zinc-800/80 dark:border-zinc-700 bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-600 mb-3">
+                <Sparkles className="w-6 h-6 dark:text-violet-400 text-violet-600" />
               </div>
-              <h3 className="text-sm font-semibold dark:text-white text-[#1c1611]">
+              <h3 className="text-sm font-semibold dark:text-white text-[#0f172a]">
                 No content generated yet
               </h3>
-              <p className="text-xs dark:text-slate-400 text-[#6b5744] mt-1 max-w-sm">
+              <p className="text-xs dark:text-zinc-400 text-[#475569] mt-1 max-w-sm">
                 Get started by creating your first caption, reel breakdown, or
                 carousel idea.
               </p>
@@ -360,7 +360,7 @@ export default function DashboardPage() {
               {recentContent.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-4 dark:hover:border-slate-700 hover:border-[#c4b49a] transition-all duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
+                  className="rounded-xl dark:bg-[#121215]/70 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-4 dark:hover:border-zinc-700 hover:border-[#94a3b8] transition-all duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
                 >
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -381,16 +381,16 @@ export default function DashboardPage() {
                       >
                         {item.status}
                       </Badge>
-                      <span className="text-[11px] dark:text-slate-500 text-[#8c6a47]">
+                      <span className="text-[11px] dark:text-zinc-500 text-[#64748b]">
                         {formatDate(item.created_at)}
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-semibold dark:text-white text-[#1c1611] truncate">
+                    <h4 className="text-sm font-semibold dark:text-white text-[#0f172a] truncate">
                       {item.title}
                     </h4>
 
-                    <p className="text-xs dark:text-slate-400 text-[#6b5744] line-clamp-1">
+                    <p className="text-xs dark:text-zinc-400 text-[#475569] line-clamp-1">
                       {item.hook || item.content}
                     </p>
                   </div>
@@ -403,7 +403,7 @@ export default function DashboardPage() {
                       title="Copy content"
                     >
                       {copiedId === item.id ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-violet-400" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}

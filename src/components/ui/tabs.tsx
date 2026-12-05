@@ -22,7 +22,7 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
     <div
       role="tablist"
       className={cn(
-        "flex items-center gap-1.5 p-1 dark:bg-slate-900/80 dark:border-slate-800 bg-[#f5efe6] border border-[#e8dece] rounded-xl overflow-x-auto",
+        "flex items-center gap-1.5 p-1 dark:bg-zinc-900/80 dark:border-zinc-800 bg-[#f1f5f9] border border-[#e2e8f0] rounded-xl overflow-x-auto",
         className,
       )}
     >
@@ -35,10 +35,10 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
             className={cn(
-              "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 whitespace-nowrap select-none",
+              "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 whitespace-nowrap select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500",
               isActive
-                ? "dark:bg-amber-600 dark:text-white bg-amber-600 text-white shadow-sm font-semibold"
-                : "dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60 text-[#6b5744] hover:text-[#1c1611] hover:bg-[#ede5d8]",
+                ? "dark:bg-violet-600 dark:text-white bg-violet-600 text-white shadow-sm font-semibold"
+                : "dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800/60 text-[#475569] hover:text-[#0f172a] hover:bg-[#e2e8f0]",
             )}
           >
             {tab.icon && (
@@ -51,7 +51,7 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
                   "px-1.5 py-0.2 rounded-full text-[10px] font-semibold",
                   isActive
                     ? "bg-white/20 text-white"
-                    : "dark:bg-slate-800 dark:text-slate-300 bg-[#e8dece] text-[#6b5744]",
+                    : "dark:bg-zinc-800 dark:text-zinc-300 bg-[#e2e8f0] text-[#475569]",
                 )}
               >
                 {tab.count}

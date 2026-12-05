@@ -73,14 +73,13 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen dark:bg-[#090D16] bg-[#faf8f5] flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen dark:bg-[#09090b] bg-[#fafafc] flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Theme Toggle */}
       <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
       </div>
-      {/* Background glowing ambient orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-72 h-72 bg-amber-500/8 rounded-full blur-3xl pointer-events-none" />
+      {/* Subtle ambient focus light */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 dark:bg-violet-500/8 bg-violet-500/8 rounded-full blur-3xl pointer-events-none" />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
         {/* Brand Header */}
@@ -91,16 +90,16 @@ export default function SignUpPage() {
           >
             <Logo size={36} textSize="base" />
           </Link>
-          <h2 className="text-2xl font-bold tracking-tight dark:text-white text-[#1c1611]">
+          <h2 className="text-2xl font-bold tracking-tight dark:text-white text-[#0f172a]">
             Create your CreatorFlow account
           </h2>
-          <p className="mt-1.5 text-xs dark:text-slate-400 text-[#6b5744]">
-            Start generating high-converting content with your unique voice
+          <p className="mt-1.5 text-xs dark:text-zinc-400 text-[#475569]">
+            Write scripts, captions, and plans that actually sound like you
           </p>
         </div>
 
         {/* Card Form */}
-        <div className="mt-8 rounded-2xl dark:bg-[#0F172A]/80 dark:border-slate-800/80 bg-white border border-[#e8dece] backdrop-blur-xl p-6 sm:p-8 shadow-2xl">
+        <div className="mt-8 rounded-2xl dark:bg-[#121215]/80 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] backdrop-blur-xl p-6 sm:p-8 shadow-2xl">
           {errorMessage && (
             <div className="mb-5 p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 flex items-start gap-2 text-rose-300 text-xs">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
@@ -159,17 +158,16 @@ export default function SignUpPage() {
             <div className="py-1 space-y-1">
               <div className="flex items-center gap-1.5 text-[11px]">
                 <CheckCircle2
-                  className={`w-3.5 h-3.5 ${
-                    isPasswordLong
-                      ? "text-emerald-400"
-                      : "dark:text-slate-600 text-[#c4b49a]"
-                  }`}
+                  className={`w-3.5 h-3.5 ${isPasswordLong
+                    ? "text-violet-400"
+                    : "dark:text-zinc-600 text-[#94a3b8]"
+                    }`}
                 />
                 <span
                   className={
                     isPasswordLong
-                      ? "dark:text-slate-300 text-[#6b5744]"
-                      : "dark:text-slate-500 text-[#9c836a]"
+                      ? "dark:text-zinc-300 text-[#475569]"
+                      : "dark:text-zinc-500 text-[#64748b]"
                   }
                 >
                   Minimum 6 characters
@@ -177,17 +175,16 @@ export default function SignUpPage() {
               </div>
               <div className="flex items-center gap-1.5 text-[11px]">
                 <CheckCircle2
-                  className={`w-3.5 h-3.5 ${
-                    isPasswordMatching
-                      ? "text-emerald-400"
-                      : "dark:text-slate-600 text-[#c4b49a]"
-                  }`}
+                  className={`w-3.5 h-3.5 ${isPasswordMatching
+                    ? "text-violet-400"
+                    : "dark:text-zinc-600 text-[#94a3b8]"
+                    }`}
                 />
                 <span
                   className={
                     isPasswordMatching
-                      ? "dark:text-slate-300 text-[#6b5744]"
-                      : "dark:text-slate-500 text-[#9c836a]"
+                      ? "dark:text-zinc-300 text-[#475569]"
+                      : "dark:text-zinc-500 text-[#64748b]"
                   }
                 >
                   Passwords match
@@ -207,18 +204,18 @@ export default function SignUpPage() {
             </Button>
           </form>
 
-          <div className="mt-6 text-center text-xs dark:text-slate-400 text-[#6b5744]">
+          <div className="mt-6 text-center text-xs dark:text-zinc-400 text-[#475569]">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-medium dark:text-amber-400 dark:hover:text-amber-300 text-amber-700 hover:text-amber-600 underline underline-offset-4 transition-colors"
+              className="font-medium dark:text-violet-400 dark:hover:text-violet-300 text-violet-700 hover:text-violet-600 underline underline-offset-4 transition-colors"
             >
               Sign in here
             </Link>
           </div>
         </div>
 
-        <p className="mt-6 text-center text-[11px] dark:text-slate-500 text-[#9c836a] flex items-center justify-center gap-1.5">
+        <p className="mt-6 text-center text-[11px] dark:text-zinc-500 text-[#64748b] flex items-center justify-center gap-1.5">
           <Lock className="w-3 h-3" />
           No credit card required. Free creator tier included.
         </p>

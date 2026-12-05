@@ -14,9 +14,9 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl dark:bg-[#0F172A]/70 dark:border-slate-800/80 bg-white border border-[#e8dece] p-5 dark:text-slate-100 text-[#1c1611]",
+        "rounded-2xl dark:bg-[#121215]/70 dark:border-zinc-800/80 bg-white border border-[#e2e8f0] p-5 dark:text-zinc-100 text-[#0f172a]",
         hover &&
-          "transition-all duration-200 dark:hover:border-slate-700 dark:hover:bg-[#0F172A]/90 dark:hover:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.4)] hover:border-[#c4b49a] hover:bg-[#faf8f5] hover:shadow-[0_8px_32px_-8px_rgba(107,66,38,0.12)] hover:-translate-y-0.5",
+          "transition-all duration-200 dark:hover:border-zinc-700 dark:hover:bg-[#121215]/90 dark:hover:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.4)] hover:border-[#94a3b8] hover:bg-[#fafafc] hover:shadow-[0_8px_32px_-8px_rgba(107,66,38,0.12)] hover:-translate-y-0.5",
         className,
       )}
       {...props}
@@ -34,7 +34,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-col space-y-1.5 pb-4 border-b dark:border-slate-800 border-[#f0ebe2]",
+        "flex flex-col space-y-1.5 pb-4 border-b dark:border-zinc-800 border-[#f1f5f9]",
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "text-base font-semibold leading-none tracking-tight dark:text-white text-[#1c1611]",
+        "text-base font-semibold leading-none tracking-tight dark:text-white text-[#0f172a]",
         className,
       )}
       {...props}
@@ -70,7 +70,7 @@ export function CardDescription({
   return (
     <p
       className={cn(
-        "text-xs dark:text-slate-400 text-[#9c836a] leading-relaxed",
+        "text-xs dark:text-zinc-400 text-[#64748b] leading-relaxed",
         className,
       )}
       {...props}
@@ -100,7 +100,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        "flex items-center pt-4 border-t dark:border-slate-800 border-[#f0ebe2]",
+        "flex items-center pt-4 border-t dark:border-zinc-800 border-[#f1f5f9]",
         className,
       )}
       {...props}

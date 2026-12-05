@@ -7,8 +7,8 @@ import { Logo } from "@/components/ui/logo";
 
 export default function TermsAndConditions() {
   return (
-    <div className="min-h-screen dark:bg-[#090D16] bg-[#faf8f5] dark:text-slate-200 text-[#1c1611] transition-colors duration-200">
-      <header className="sticky top-0 z-50 dark:bg-[#090D16]/85 bg-[#faf8f5]/85 backdrop-blur-md border-b dark:border-slate-800 border-[#e8dece]">
+    <div className="min-h-screen dark:bg-[#09090b] bg-[#fafafc] dark:text-zinc-200 text-[#0f172a] transition-colors duration-200">
+      <header className="sticky top-0 z-50 dark:bg-[#09090b]/85 bg-[#fafafc]/85 backdrop-blur-md border-b dark:border-zinc-800 border-[#e2e8f0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="group">
             <Logo size={32} textSize="base" />
@@ -26,16 +26,16 @@ export default function TermsAndConditions() {
       </header>
 
       <main className="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold dark:text-white text-[#1c1611] mb-2">
+        <h1 className="text-3xl font-bold dark:text-white text-[#0f172a] mb-2">
           Terms and Conditions
         </h1>
-        <p className="text-xs dark:text-slate-500 text-[#8c6a47] mb-8">
+        <p className="text-xs dark:text-zinc-500 text-[#64748b] mb-8">
           Effective Date: {new Date().toLocaleDateString()}
         </p>
 
-        <div className="space-y-6 text-sm dark:text-slate-300 text-[#6b5744] leading-relaxed">
-          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
-            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+        <div className="space-y-6 text-sm dark:text-zinc-300 text-[#475569] leading-relaxed">
+          <section className="p-6 rounded-2xl dark:bg-[#121215]/70 bg-white border dark:border-zinc-800 border-[#e2e8f0] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#0f172a] mb-2">
               1. Acceptance of Terms
             </h2>
             <p>
@@ -45,8 +45,8 @@ export default function TermsAndConditions() {
             </p>
           </section>
 
-          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
-            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+          <section className="p-6 rounded-2xl dark:bg-[#121215]/70 bg-white border dark:border-zinc-800 border-[#e2e8f0] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#0f172a] mb-2">
               2. Use License
             </h2>
             <p>
@@ -56,8 +56,8 @@ export default function TermsAndConditions() {
             </p>
           </section>
 
-          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
-            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+          <section className="p-6 rounded-2xl dark:bg-[#121215]/70 bg-white border dark:border-zinc-800 border-[#e2e8f0] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#0f172a] mb-2">
               3. User Obligations
             </h2>
             <p>
@@ -67,8 +67,8 @@ export default function TermsAndConditions() {
             </p>
           </section>
 
-          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
-            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+          <section className="p-6 rounded-2xl dark:bg-[#121215]/70 bg-white border dark:border-zinc-800 border-[#e2e8f0] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#0f172a] mb-2">
               4. Limitations
             </h2>
             <p>
@@ -79,8 +79,8 @@ export default function TermsAndConditions() {
             </p>
           </section>
 
-          <section className="p-6 rounded-2xl dark:bg-[#0F172A]/70 bg-white border dark:border-slate-800 border-[#e8dece] shadow-sm">
-            <h2 className="text-base font-semibold dark:text-white text-[#1c1611] mb-2">
+          <section className="p-6 rounded-2xl dark:bg-[#121215]/70 bg-white border dark:border-zinc-800 border-[#e2e8f0] shadow-sm">
+            <h2 className="text-base font-semibold dark:text-white text-[#0f172a] mb-2">
               5. Revisions and Errata
             </h2>
             <p>
