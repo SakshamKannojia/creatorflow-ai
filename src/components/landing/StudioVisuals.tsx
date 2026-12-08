@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Video, Mic, Film, CalendarDays } from "lucide-react";
 import { CurtainImageReveal, ParallaxFloat } from "./ScrollMotion";
 
@@ -278,6 +278,166 @@ export function StoryboardVisual() {
           </div>
         </motion.div>
       ))}
+    </div>
+  );
+}
+
+const TUNNEL_FRAMES = [
+  {
+    id: 0,
+    x: "-26%",
+    y: "-18%",
+    rotate: -4,
+    start: 0.0,
+    peak: 0.35,
+    end: 0.65,
+    src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+    alt: "Camera lens for filming content",
+  },
+  {
+    id: 1,
+    x: "26%",
+    y: "-14%",
+    rotate: 5,
+    start: 0.1,
+    peak: 0.45,
+    end: 0.75,
+    src: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
+    alt: "Studio microphone for voice recording",
+  },
+  {
+    id: 2,
+    x: "-24%",
+    y: "18%",
+    rotate: 3,
+    start: 0.2,
+    peak: 0.55,
+    end: 0.85,
+    src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80",
+    alt: "Video editing desk setup",
+  },
+  {
+    id: 3,
+    x: "24%",
+    y: "16%",
+    rotate: -5,
+    start: 0.3,
+    peak: 0.65,
+    end: 0.95,
+    src: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+    alt: "Writing notes and learning",
+  },
+  {
+    id: 4,
+    x: "0%",
+    y: "-20%",
+    rotate: 2,
+    start: 0.42,
+    peak: 0.75,
+    end: 1.0,
+    src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
+    alt: "Creator filming on location",
+  },
+];
+
+function TunnelFramePlate({
+  frame,
+  progress,
+}: {
+  frame: (typeof TUNNEL_FRAMES)[number];
+  progress: ReturnType<typeof useSpring>;
+}) {
+  const scale = useTransform(
+    progress,
+    [frame.start, frame.peak, frame.end],
+    [0.32, 1.02, 1.75],
+  );
+  const opacity = useTransform(
+    progress,
+    [frame.start, frame.start + 0.12, frame.peak, frame.end - 0.1, frame.end],
+    [0, 0.95, 1, 0.75, 0],
+  );
+  const z = useTransform(
+    progress,
+    [frame.start, frame.peak, frame.end],
+    [-420, 0, 260],
+  );
+
+  return (
+    <motion.div
+      style={{
+        left: "50%",
+        top: "50%",
+        x: `calc(-50% + ${frame.x})`,
+        y: `calc(-50% + ${frame.y})`,
+        scale,
+        opacity,
+        z,
+        rotateZ: frame.rotate,
+      }}
+      className="absolute w-[220px] sm:w-[290px] aspect-[4/3] rounded-2xl border dark:border-white/15 border-slate-200/90 dark:bg-[#111115] bg-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden pointer-events-none"
+    >
+      <div className="relative w-full h-full">
+        <img
+          src={frame.src}
+          alt={frame.alt}
+          loading="eager"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-violet-950/15" />
+      </div>
+    </motion.div>
+  );
+}
+
+/**
+ * Scroll-driven 3D Photo Tunnel — pure visual depth with zero extra text.
+ */
+export function PhotoTunnel() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    mass: 0.5,
+  });
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden
+      className="relative h-[160vh] w-full select-none"
+    >
+      <div
+        style={{ perspective: 1100 }}
+        className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center"
+      >
+        {/* Subtle radial tunnel vignette */}
+        <div className="pointer-events-none absolute inset-0 dark:bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.10)_0%,transparent_65%)] bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.06)_0%,transparent_65%)]" />
+
+        {/* Center cinema crosshair */}
+        <div className="pointer-events-none relative z-0 w-10 h-10 rounded-full border dark:border-zinc-800 border-slate-200/80 flex items-center justify-center">
+          <div className="w-1.5 h-1.5 rounded-full bg-violet-500/60" />
+        </div>
+
+        {/* 3D Z-axis flying studio plates */}
+        <div
+          style={{ transformStyle: "preserve-3d" }}
+          className="absolute inset-0"
+        >
+          {TUNNEL_FRAMES.map((frame) => (
+            <TunnelFramePlate
+              key={frame.id}
+              frame={frame}
+              progress={smoothProgress}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

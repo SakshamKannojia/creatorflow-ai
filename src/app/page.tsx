@@ -14,7 +14,10 @@ import {
   Feather,
 } from "lucide-react";
 
-import { HeroStudioVisual } from "@/components/landing/StudioVisuals";
+import {
+  HeroStudioVisual,
+  PhotoTunnel,
+} from "@/components/landing/StudioVisuals";
 import InteractiveWorkflowSimulator from "@/components/landing/InteractiveWorkflowSimulator";
 import Bento3DShowcase from "@/components/landing/Bento3DShowcase";
 import {
@@ -22,7 +25,6 @@ import {
   ScrollScaleSection,
   MaskedReveal,
   ScrollParallaxGlow,
-  ScrollDrawnWave,
 } from "@/components/landing/ScrollMotion";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "@/components/ui/logo";
@@ -220,9 +222,19 @@ export default function Home() {
               <AnimatePresence mode="wait">
                 <motion.span
                   key={wordIndex}
-                  initial={{ opacity: 0, y: 24, filter: "blur(6px)", scale: 0.96 }}
+                  initial={{
+                    opacity: 0,
+                    y: 24,
+                    filter: "blur(6px)",
+                    scale: 0.96,
+                  }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
-                  exit={{ opacity: 0, y: -24, filter: "blur(6px)", scale: 0.96 }}
+                  exit={{
+                    opacity: 0,
+                    y: -24,
+                    filter: "blur(6px)",
+                    scale: 0.96,
+                  }}
                   transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-block"
                 >
@@ -235,7 +247,11 @@ export default function Home() {
           <motion.p
             initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.5,
+              delay: 0.14,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="text-base sm:text-lg dark:text-zinc-400 text-[#475569] max-w-xl mx-auto leading-relaxed"
           >
             Turn rough voice notes and scattered ideas into ready-to-film video
@@ -245,7 +261,11 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.5,
+              delay: 0.22,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1"
           >
             <Link
@@ -269,12 +289,10 @@ export default function Home() {
         <div className="relative z-10">
           <HeroStudioVisual />
         </div>
-
-        {/* Scroll-drawn studio SVG wave */}
-        <div className="max-w-5xl mx-auto mt-12">
-          <ScrollDrawnWave />
-        </div>
       </section>
+
+      {/* ── 3D PHOTO TUNNEL ── */}
+      <PhotoTunnel />
 
       {/* ── INTERACTIVE WALKTHROUGH ── */}
       <section
