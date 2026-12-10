@@ -197,3 +197,12 @@ body {
 .no-transition * {
   transition: none !important;
 }
+
+@keyframes shiny-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

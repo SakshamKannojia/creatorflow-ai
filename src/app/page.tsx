@@ -26,6 +26,7 @@ import {
   MaskedReveal,
   ScrollParallaxGlow,
 } from "@/components/landing/ScrollMotion";
+import { BlurText, ShinyText, Magnet } from "@/components/landing/ReactBits";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "@/components/ui/logo";
 
@@ -245,17 +246,15 @@ export default function Home() {
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{
-              duration: 0.5,
-              delay: 0.14,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
             className="text-base sm:text-lg dark:text-zinc-400 text-[#475569] max-w-xl mx-auto leading-relaxed"
           >
-            Turn rough voice notes and scattered ideas into ready-to-film video
-            scripts that sound genuinely like you.
+            <BlurText
+              text="Turn rough voice notes and scattered ideas into ready-to-film video scripts that sound genuinely like you."
+              delay={0.03}
+            />
           </motion.p>
 
           <motion.div
@@ -268,19 +267,21 @@ export default function Home() {
             }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1"
           >
-            <Link
-              href="/signup"
-              className="group w-full sm:w-auto px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2"
-            >
-              <span>Start writing free</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+            <Magnet strength={0.2}>
+              <Link
+                href="/signup"
+                className="group w-full sm:w-auto px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2"
+              >
+                <span>Start writing free</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            </Magnet>
             <a
               href="#simulator"
               className="w-full sm:w-auto px-6 py-3 dark:bg-[#121215] dark:hover:bg-[#18181c] dark:text-zinc-200 dark:border-zinc-800 dark:hover:border-violet-500/40 bg-white hover:bg-[#f8fafc] text-[#334155] text-sm font-semibold rounded-xl border border-[#e2e8f0] transition-all flex items-center justify-center gap-2 shadow-xs hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <Play className="w-4 h-4 text-violet-600 dark:text-violet-400 fill-violet-600 dark:fill-violet-400" />
-              See a live walkthrough
+              <ShinyText>See a live walkthrough</ShinyText>
             </a>
           </motion.div>
         </div>
