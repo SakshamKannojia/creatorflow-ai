@@ -25,6 +25,8 @@ import {
   ScrollScaleSection,
   MaskedReveal,
   ScrollParallaxGlow,
+  HeroScrollStage,
+  ScrollVelocityStrip,
 } from "@/components/landing/ScrollMotion";
 import {
   BlurText,
@@ -229,7 +231,7 @@ export default function Home() {
         />
         <ScrollParallaxGlow className="top-10" />
 
-        <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
+        <HeroScrollStage className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -309,7 +311,7 @@ export default function Home() {
               <ShinyText>See a live walkthrough</ShinyText>
             </a>
           </motion.div>
-        </div>
+        </HeroScrollStage>
 
         {/* Bespoke Animated Studio Visual */}
         <div className="relative z-10">
@@ -319,6 +321,18 @@ export default function Home() {
 
       {/* ── 3D PHOTO TUNNEL ── */}
       <PhotoTunnel />
+
+      {/* ── SCROLL-VELOCITY KINETIC STRIP ── */}
+      <ScrollVelocityStrip
+        items={[
+          "IG Reels",
+          "YouTube Shorts",
+          "Longform Outlines",
+          "Your Voice",
+          "Shot Notes",
+          "Weekly Calendar",
+        ]}
+      />
 
       {/* ── INTERACTIVE WALKTHROUGH ── */}
       <section
@@ -385,7 +399,17 @@ export default function Home() {
               {faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={idx}>
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{
+                      duration: 0.4,
+                      delay: idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
@@ -420,7 +444,7 @@ export default function Home() {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

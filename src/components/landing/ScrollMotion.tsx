@@ -6,6 +6,9 @@ import {
   useScroll,
   useTransform,
   useSpring,
+  useVelocity,
+  useMotionValue,
+  useAnimationFrame,
 } from "framer-motion";
 
 /**
@@ -122,15 +125,15 @@ export function ScrollScaleSection({
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
+    stiffness: 180,
     damping: 24,
-    mass: 0.6,
+    mass: 0.45,
   });
 
-  const y = useTransform(smoothProgress, [0, 1], [44, 0]);
-  const scale = useTransform(smoothProgress, [0, 1], [0.95, 1]);
-  const rotateX = useTransform(smoothProgress, [0, 1], [4, 0]);
-  const opacity = useTransform(smoothProgress, [0, 0.3, 1], [0.2, 0.85, 1]);
+  const y = useTransform(smoothProgress, [0, 1], [64, 0]);
+  const scale = useTransform(smoothProgress, [0, 1], [0.92, 1]);
+  const rotateX = useTransform(smoothProgress, [0, 1], [6, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.25, 1], [0.15, 0.85, 1]);
 
   return (
     <div ref={ref} style={{ perspective: 1200 }} className={className}>
@@ -271,6 +274,97 @@ export function SpotlightCard({
         }}
       />
       {children}
+    </div>
+  );
+}
+
+/**
+ * Scroll-linked Hero exit transition — scales and lifts hero copy smoothly
+ * as the user scrolls down into the PhotoTunnel.
+ */
+export function HeroScrollStage({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
+  const y = useTransform(smooth, [0, 1], [0, -48]);
+  const scale = useTransform(smooth, [0, 1], [1, 0.94]);
+  const opacity = useTransform(smooth, [0, 0.85], [1, 0.2]);
+
+  return (
+    <motion.div ref={ref} style={{ y, scale, opacity }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Scroll-velocity-reactive horizontal kinetic strip — accelerates & reacts
+ * dynamically to scroll speed.
+ */
+export function ScrollVelocityStrip({
+  items,
+  baseVelocity = -28,
+}: {
+  items: string[];
+  baseVelocity?: number;
+}) {
+  const baseX = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, {
+    damping: 50,
+    stiffness: 400,
+  });
+  const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 4], {
+    clamp: false,
+  });
+
+  const directionFactor = useRef(1);
+
+  useAnimationFrame((_, delta) => {
+    let moveBy = directionFactor.current * baseVelocity * (delta / 1000);
+    const vf = velocityFactor.get();
+    if (vf < 0) {
+      directionFactor.current = -1;
+    } else if (vf > 0) {
+      directionFactor.current = 1;
+    }
+    moveBy += directionFactor.current * moveBy * Math.abs(vf);
+
+    let next = baseX.get() + moveBy;
+    if (next <= -50) next += 50;
+    if (next >= 0) next -= 50;
+    baseX.set(next);
+  });
+
+  const x = useTransform(baseX, (v) => `${v}%`);
+  const repeated = [...items, ...items, ...items, ...items];
+
+  return (
+    <div className="w-full overflow-hidden py-4 border-y dark:border-zinc-800/70 border-[#e2e8f0] dark:bg-[#0b0b0e] bg-[#f8fafc] select-none">
+      <motion.div
+        style={{ x }}
+        className="flex items-center gap-8 whitespace-nowrap will-change-transform"
+      >
+        {repeated.map((label, i) => (
+          <span
+            key={`${label}-${i}`}
+            className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-wide uppercase dark:text-zinc-400 text-[#64748b]"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-violet-500/80" />
+            {label}
+          </span>
+        ))}
+      </motion.div>
     </div>
   );
 }
