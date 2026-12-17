@@ -26,7 +26,12 @@ import {
   MaskedReveal,
   ScrollParallaxGlow,
 } from "@/components/landing/ScrollMotion";
-import { BlurText, ShinyText, Magnet } from "@/components/landing/ReactBits";
+import {
+  BlurText,
+  ShinyText,
+  Magnet,
+  StarBorder,
+} from "@/components/landing/ReactBits";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "@/components/ui/logo";
 
@@ -91,13 +96,15 @@ export default function Home() {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-          scrolled
-            ? "dark:bg-[#09090b]/90 dark:border-zinc-800/80 dark:shadow-[0_4px_24px_rgba(0,0,0,0.65)] bg-[#fafafc]/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_10px_rgba(15,23,42,0.05)]"
-            : "dark:bg-[#09090b]/70 bg-[#fafafc]/80 backdrop-blur-sm"
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 transition-all duration-300"
       >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div
+          className={`mx-auto transition-all duration-300 flex items-center justify-between ${
+            scrolled
+              ? "max-w-4xl mt-3 px-5 h-14 rounded-2xl dark:bg-[#0c0c0f]/85 dark:border dark:border-zinc-800/90 dark:shadow-[0_12px_40px_rgba(0,0,0,0.65)] bg-white/85 backdrop-blur-xl border border-[#e2e8f0] shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
+              : "max-w-6xl px-2 h-16 bg-transparent"
+          }`}
+        >
           <Link href="/" className="group">
             <Logo size={32} textSize="base" />
           </Link>
@@ -217,6 +224,16 @@ export default function Home() {
         <ScrollParallaxGlow className="top-10" />
 
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full dark:bg-[#121215]/90 dark:border-zinc-800 bg-white border border-[#e2e8f0] text-xs font-medium shadow-xs"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-violet-500" />
+            <ShinyText>Built for Reels, Shorts &amp; Longform</ShinyText>
+          </motion.div>
+
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-[-0.03em] dark:text-white text-[#0f172a] leading-[1.08]">
             <MaskedReveal>Write like you talk</MaskedReveal>
             <span className="relative inline-block min-w-[280px] sm:min-w-[440px] text-violet-600 dark:text-violet-400 mt-1">
@@ -268,13 +285,15 @@ export default function Home() {
             className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1"
           >
             <Magnet strength={0.2}>
-              <Link
-                href="/signup"
-                className="group w-full sm:w-auto px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2"
-              >
-                <span>Start writing free</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
+              <StarBorder>
+                <Link
+                  href="/signup"
+                  className="group w-full sm:w-auto px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-[10.5px] transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] active:scale-[0.98] flex items-center justify-center gap-2"
+                >
+                  <span>Start writing free</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </StarBorder>
             </Magnet>
             <a
               href="#simulator"
@@ -408,13 +427,17 @@ export default function Home() {
               clean, natural script.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <Link
-                href="/signup"
-                className="w-full sm:w-auto px-7 py-3.5 bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm rounded-xl transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2"
-              >
-                Start writing free
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <Magnet strength={0.2}>
+                <StarBorder>
+                  <Link
+                    href="/signup"
+                    className="w-full sm:w-auto px-7 py-3.5 bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm rounded-[10.5px] transition-all shadow-sm hover:shadow-[0_0_28px_rgba(139,92,246,0.45)] active:scale-[0.98] flex items-center justify-center gap-2"
+                  >
+                    Start writing free
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </StarBorder>
+              </Magnet>
               <Link
                 href="/login"
                 className="w-full sm:w-auto px-7 py-3.5 dark:text-zinc-400 text-[#94a3b8] font-semibold text-sm transition-colors hover:text-white dark:hover:text-white flex items-center justify-center"

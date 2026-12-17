@@ -98,3 +98,32 @@ export function Magnet({
     </motion.div>
   );
 }
+
+/**
+ * React Bits-style StarBorder — subtle traveling light beam along a container's border.
+ */
+export function StarBorder({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative inline-flex p-[1.5px] rounded-xl overflow-hidden ${className}`}
+    >
+      <motion.div
+        aria-hidden
+        animate={{ rotate: 360 }}
+        transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+        style={{
+          background:
+            "conic-gradient(from 0deg, transparent 0deg, transparent 280deg, rgba(167,139,250,0.9) 320deg, rgba(255,255,255,0.8) 340deg, transparent 360deg)",
+        }}
+        className="pointer-events-none absolute -inset-[120%]"
+      />
+      <div className="relative z-10 w-full rounded-[10.5px]">{children}</div>
+    </div>
+  );
+}

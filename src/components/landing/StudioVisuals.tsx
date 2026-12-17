@@ -406,6 +406,13 @@ export function PhotoTunnel() {
     mass: 0.5,
   });
 
+  const titleOpacity = useTransform(
+    smoothProgress,
+    [0.2, 0.45, 0.65, 0.85],
+    [0, 1, 1, 0]
+  );
+  const titleScale = useTransform(smoothProgress, [0.2, 0.5, 0.85], [0.9, 1, 1.08]);
+
   return (
     <div
       ref={containerRef}
@@ -417,12 +424,20 @@ export function PhotoTunnel() {
         className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center"
       >
         {/* Subtle radial tunnel vignette */}
-        <div className="pointer-events-none absolute inset-0 dark:bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.10)_0%,transparent_65%)] bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.06)_0%,transparent_65%)]" />
+        <div className="pointer-events-none absolute inset-0 dark:bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.12)_0%,transparent_65%)] bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.06)_0%,transparent_65%)]" />
 
-        {/* Center cinema crosshair */}
-        <div className="pointer-events-none relative z-0 w-10 h-10 rounded-full border dark:border-zinc-800 border-slate-200/80 flex items-center justify-center">
-          <div className="w-1.5 h-1.5 rounded-full bg-violet-500/60" />
-        </div>
+        {/* Center cinema crosshair & scroll-fading minimal label */}
+        <motion.div
+          style={{ opacity: titleOpacity, scale: titleScale }}
+          className="pointer-events-none relative z-10 text-center space-y-2"
+        >
+          <div className="mx-auto w-9 h-9 rounded-full border dark:border-zinc-800 border-slate-200/80 flex items-center justify-center">
+            <div className="w-1.5 h-1.5 rounded-full bg-violet-500" />
+          </div>
+          <p className="text-xs font-medium tracking-widest uppercase dark:text-zinc-400 text-slate-500">
+            Every frame, planned
+          </p>
+        </motion.div>
 
         {/* 3D Z-axis flying studio plates */}
         <div
