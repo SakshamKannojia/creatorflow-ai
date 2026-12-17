@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Dna, Film, Sliders, Zap } from "lucide-react";
 import Card3DTilt from "./Card3DTilt";
 import { VoiceWaveVisual, StoryboardVisual } from "./StudioVisuals";
+import { SpotlightCard } from "./ScrollMotion";
 
 export default function Bento3DShowcase() {
   const [toneValue, setToneValue] = useState(55);
@@ -39,7 +40,7 @@ export default function Bento3DShowcase() {
         className="lg:col-span-7"
       >
         <Card3DTilt intensity={5} glareOpacity={0.04} className="h-full">
-          <div className="h-full rounded-2xl border dark:border-[#27272a] border-[#e2e8f0] dark:bg-[#121215] bg-white p-7 flex flex-col justify-between gap-5 card-hover overflow-hidden">
+          <SpotlightCard className="h-full rounded-2xl border dark:border-[#27272a] border-[#e2e8f0] dark:bg-[#121215] bg-white p-7 flex flex-col justify-between gap-5 card-hover">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2.5">
@@ -85,7 +86,7 @@ export default function Bento3DShowcase() {
                 className="w-full accent-violet-600 dark:accent-violet-500 cursor-pointer h-1.5 dark:bg-[#27272a] bg-[#e2e8f0] rounded-lg appearance-none"
               />
             </div>
-          </div>
+          </SpotlightCard>
         </Card3DTilt>
       </motion.div>
 
@@ -98,7 +99,7 @@ export default function Bento3DShowcase() {
         className="lg:col-span-5"
       >
         <Card3DTilt intensity={5} glareOpacity={0.04} className="h-full">
-          <div className="h-full rounded-2xl border dark:border-[#27272a] border-[#e2e8f0] dark:bg-[#121215] bg-white p-7 flex flex-col justify-between gap-4 card-hover overflow-hidden">
+          <SpotlightCard className="h-full rounded-2xl border dark:border-[#27272a] border-[#e2e8f0] dark:bg-[#121215] bg-white p-7 flex flex-col justify-between gap-4 card-hover">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl dark:bg-[#1c1c21] dark:text-violet-400 bg-[#f1f5f9] flex items-center justify-center text-[#475569]">
@@ -164,7 +165,7 @@ export default function Bento3DShowcase() {
                 );
               })}
             </div>
-          </div>
+          </SpotlightCard>
         </Card3DTilt>
       </motion.div>
 
@@ -177,7 +178,7 @@ export default function Bento3DShowcase() {
         className="md:col-span-2 lg:col-span-12"
       >
         <Card3DTilt intensity={4} glareOpacity={0.04} className="h-full">
-          <div className="rounded-2xl border dark:border-[#27272a] border-[#e2e8f0] dark:bg-[#121215] bg-white p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center card-hover overflow-hidden">
+          <SpotlightCard className="rounded-2xl border dark:border-[#27272a] border-[#e2e8f0] dark:bg-[#121215] bg-white p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center card-hover">
             <div className="lg:col-span-5 space-y-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-violet-600 flex items-center justify-center text-white shadow-sm">
@@ -195,7 +196,7 @@ export default function Bento3DShowcase() {
             <div className="lg:col-span-7">
               <StoryboardVisual />
             </div>
-          </div>
+          </SpotlightCard>
         </Card3DTilt>
       </motion.div>
     </div>

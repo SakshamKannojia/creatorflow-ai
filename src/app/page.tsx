@@ -31,6 +31,7 @@ import {
   ShinyText,
   Magnet,
   StarBorder,
+  CursorSpotlight,
 } from "@/components/landing/ReactBits";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "@/components/ui/logo";
@@ -90,6 +91,7 @@ export default function Home() {
   return (
     <div className="min-h-screen dark:bg-[#09090b] dark:text-zinc-100 bg-[#fafafc] text-[#0f172a] font-sans selection:bg-violet-200 selection:text-violet-950 dark:selection:bg-violet-950 dark:selection:text-violet-200 overflow-x-hidden transition-colors duration-200">
       <ScrollProgressBar />
+      <CursorSpotlight />
 
       {/* ── NAV ── */}
       <motion.nav
@@ -221,6 +223,10 @@ export default function Home() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-grid-pattern bg-grid-masked opacity-90"
         />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] dark:bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(139,92,246,0.22),transparent_75%)] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(124,58,237,0.09),transparent_75%)]"
+        />
         <ScrollParallaxGlow className="top-10" />
 
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
@@ -317,8 +323,12 @@ export default function Home() {
       {/* ── INTERACTIVE WALKTHROUGH ── */}
       <section
         id="simulator"
-        className="py-20 px-6 dark:bg-[#0d0d10] dark:border-t dark:border-zinc-800/70 bg-white border-t border-[#e2e8f0] overflow-hidden"
+        className="relative py-20 px-6 dark:bg-[#0d0d10] dark:border-t dark:border-zinc-800/70 bg-white border-t border-[#e2e8f0] overflow-hidden"
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-violet-500/45 to-transparent"
+        />
         <ScrollScaleSection>
           <div className="max-w-6xl mx-auto space-y-10">
             <div className="space-y-3 max-w-xl">
@@ -338,8 +348,12 @@ export default function Home() {
       {/* ── VISUAL CRAFT GRID ── */}
       <section
         id="features"
-        className="py-20 px-6 dark:bg-[#09090b] dark:border-t dark:border-zinc-800/70 bg-[#fafafc] border-t border-[#e2e8f0] overflow-hidden"
+        className="relative py-20 px-6 dark:bg-[#09090b] dark:border-t dark:border-zinc-800/70 bg-[#fafafc] border-t border-[#e2e8f0] overflow-hidden"
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-violet-500/45 to-transparent"
+        />
         <ScrollScaleSection>
           <div className="max-w-6xl mx-auto space-y-10">
             <div className="space-y-3 max-w-xl">
